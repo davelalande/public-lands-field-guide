@@ -4,6 +4,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 
 ## Claude Code plugin
 
+### 1.1.1 (2026-11-25)
+- Free Camping Near a Town 1.0.1: a town written with its state ("Bozeman, MT", "Sisters OR", "Moab, Utah") is found. Nothing else changed.
+
 ### 1.1.0 (2026-11-24)
 - Two new skills join the plugin, so it now carries four skills and one connector: **Free Camping Near a Town** and **Play Dispersed 3D**. The Field Guide moves to 1.4.3 (a stay limit only when asked or on record; posted orders show their read date; `--summary orders` fixed) and the Trip Kit stays at 1.0.3. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
 
@@ -11,6 +14,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 - The repo is now a Claude Code plugin and marketplace, `national-forest-overlanding`: one command installs both skills (as they sit in `skills/`, no second copy) and the American Adventurer connector (`https://davelalande.com/mcp`, no sign-in). The skills themselves are unchanged.
 
 ## Free Camping Near a Town
+
+### 1.0.1 (2026-11-25)
+- `scripts/near_town.py` now finds a town written the way people write it: "Bozeman, MT", "Sisters OR", "Moab, Utah", "West Yellowstone, Montana". It used to answer "town not found" and ask for the state the person had already given. A whole name that is itself a town, or a separate `--state`, still wins. Found by Grok Bot's review 6. Two new live checks (10 in all).
 
 ### 1.0.0 (2026-11-24)
 - New. One question, one short answer: "where can I camp for free near <town>?" The free camps on record within 25 miles, nearest first, each with its record link, source and record date; "unrecorded" for anything the record does not hold. For dates, water, roads or a whole trip it hands off to the Field Guide.

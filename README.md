@@ -83,7 +83,7 @@ It never says "enough," and it never says a trip is safe.
 | `skills/free-camping-near-a-town/SKILL.md` | The town skill's instructions |
 | `.../scripts/near_town.py` | Free camps on record near a town, nearest first. Python 3.8+, standard library only |
 | `.../references/` | The answer shape, honesty rules |
-| `.../checks/` | 8 live checks of the data path (needs internet) |
+| `.../checks/` | 10 live checks of the data path (needs internet) |
 | `skills/play-dispersed-3d/SKILL.md` | The game skill's instructions |
 | `.../scripts/call.py` | Makes the day's Call and its reveal link. Python 3.8+, standard library only, read-only |
 | `.../references/` | The three ways in, how a careful overlander plays |
@@ -99,7 +99,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.0.0`, Public Lands Field Guide `1.4.3`, Overland Trip Kit `1.0.3`, Play Dispersed 3D `1.0.0`. Plugin `1.1.0`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.0.1`, Public Lands Field Guide `1.4.3`, Overland Trip Kit `1.0.3`, Play Dispersed 3D `1.0.0`. Plugin `1.1.1`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 

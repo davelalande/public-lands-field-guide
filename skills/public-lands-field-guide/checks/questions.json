@@ -195,7 +195,7 @@
     "contains": "OpenStreetMap"
    },
    "right_answer": "OpenStreetMap, via the Overpass API; credit (c) OpenStreetMap contributors (ODbL)",
-   "record_url": "https://davelalande.com/api/near?type=poi&cat=fuel"
+   "record_url": "https://davelalande.com/api/near?lat=45.68&lon=-111.04&type=poi&cat=fuel"
   },
   {
    "id": "q14",

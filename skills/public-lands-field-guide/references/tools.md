@@ -30,7 +30,7 @@ Live since November 11, 2026: `changes_since` (what is new since a date for up t
 
 ## land_at
 
-`land_at` ("whose land is this point", live since November 11, 2026) answers for **national forests only**: by the record, the Forest Service unit and ranger district at a point. Anywhere else it says the point is not on national forest land and names no manager; then do not name one yourself, and do not call the ground public or private. Point the person to the office that manages that land.
+`land_at` ("whose land is this point", live since November 11, 2026) answers for **national forests and BLM land**: by the record, the Forest Service unit and ranger district, or the BLM field office, at a point. Anywhere else it says the point is not on national forest or BLM land and names no manager; then do not name one yourself, and do not call the ground public or private. Point the person to the office that manages that land.
 
 `aa.py land-at LAT LON`
 

@@ -26,7 +26,7 @@ inside a small envelope.
   aa.py rig WATER_GAL GAS_GAL PEOPLE [--nights N] [--mpg N] [--water-gal-per-person-per-day N]
   aa.py orders FOREST
   aa.py road SLUG RIG [--date YYYY-MM-DD]       (RIG: car, SUV, high-clearance, van, truck)
-  aa.py land-at LAT LON                         (national forests only)
+  aa.py land-at LAT LON                         (national forests and BLM land)
   aa.py changes CAMP [CAMP ...] --since YYYY-MM-DD   (one to three camps)
   aa.py coverage [--job WORD]
 

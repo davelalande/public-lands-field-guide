@@ -7,8 +7,8 @@ This is a dated copy, written 2026-11-11. Counts are from the live API that day 
 
 | Job | What we hold today | Count (live API, 2026-11-11) | Gap, and who to ask |
 |---|---|---|---|
-| Pick a place | Camp records on national forest, BLM and some state and other public land | 19,179 camps; 130 forests and grasslands | National parks are out by design. State lands are named only. |
-| Where can I go (any point) | `land_at` (live 2026-11-11), national forests only: the Forest Service unit and ranger district by the record. Elsewhere it names no manager. | any point | The ranger district it names; elsewhere the managing office |
+| Pick a place | Camp records on national forest, BLM and some state and other public land | 19,286 camps; 130 forests and grasslands | National parks are out by design. State lands are named only. |
+| Where can I go (any point) | `land_at` (live 2026-11-11), national forests and BLM land: the Forest Service unit and ranger district, or the BLM field office, by the record. Elsewhere it names no manager. | any point | The ranger district it names; elsewhere the managing office |
 | Who manages it | Per camp: `land_manager` and forest | per camp | Edges and private parcels inside a forest are not in the records |
 | Cost | A three-state verdict: free, fee or unpriced, with the evidence | 12,827 free; 1,318 unpriced | Permit prices are not recorded. Name the office. |
 | Rules and stay limits | Partly | 5,067 camps (26%) carry a `rules` object | The other camps are unrecorded. Rules are a snapshot, not today's order. |

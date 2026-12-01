@@ -8,7 +8,7 @@ Commands below use `scripts/aa.py`. With the MCP connector, the matching tool is
 
 - Start from a camp record: `aa.py find "<place>" --state XX` [`find_camps`], or a town: `aa.py town "<town>" --state XX` [`free_camping_near_town`].
 - Read `land_manager` (USFS, BLM, a state or county agency) and `forest` (name and link).
-- For a point that is not a camp record, call `land_at`. It answers inside national forests only. If it says the point is not on national forest land, say so, name no manager, and name an office only if a record names it.
+- For a point that is not a camp record, call `land_at`. It answers inside national forests and on BLM land. If it says the point is not on national forest or BLM land, say so, name no manager, and name an office only if a record names it.
 - National parks are outside the records by design. State and other named lands are in `aa.py land "<name>"`.
 
 ## 2. Rules: lead with them

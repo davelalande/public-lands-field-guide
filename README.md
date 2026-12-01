@@ -169,7 +169,7 @@ Without the connector, the Field Guide falls back to `scripts/aa.py` (run `pytho
 Live today (18 tools): `find_camps`, `camp_detail`, `camps_near`, `free_camping_near_town`, `plan_four_nights`, `forest_weather`, `changes_since`, `what_we_cover`, `land_at`, `rig_math`, `trip_check`, `posted_orders`, `road_to_camp`, `water_near` (springs, lakes, creeks and fill points near a point), `nearby` (toilets, drinking water, showers, dump stations, fuel, groceries, propane, laundry, chargers, and coffee within 25 miles of a camp), plus three that serve the free camping game Dispersed 3D (`game_leaderboard`, `one_call`, `trip_status`).
 
 Limits, stated plainly:
-- `land_at` answers for national forests only. Anywhere else it says so and names no manager.
+- `land_at` answers for national forests and BLM land. Anywhere else (National Park Service, state, private, no record) it says so and names no manager.
 - `posted_orders` quotes what a forest posted on its own alerts page, for the forests we read. "Nothing posted when we read it" is not "no fire ban," and "could not read" is never "none."
 - `road_to_camp` gives the Forest Service's recorded road to a camp in 20 national forests. It is the record, not today's condition. Anywhere else roads are not in the records, and the skill sends you to the office.
 - Distances are straight-line miles, not drive time.

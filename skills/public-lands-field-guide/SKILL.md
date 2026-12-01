@@ -26,7 +26,7 @@ What each tool reads, and the words to keep, are in [references/tools.md](refere
 - `posted_orders`: a national forest's own alerts page, word for word, with our read time. "Nothing posted when we read it" is not "no fire ban." "Could not read" is never "none."
 - `road_to_camp`: the Forest Service record of the road nearest a camp's pin, in 20 national forests. Not today's condition. Never say a rig can make it.
 - `changes_since`: what is new since a date. A failed read is never "nothing new."
-- `land_at`: national forests only. Elsewhere it names no manager, and neither do you.
+- `land_at`: national forests (grasslands included) and BLM land. By the record it names the Forest Service unit and ranger district, or the BLM field office. Everywhere else (National Park Service, state, private, no record) it names no manager, and neither do you.
 
 ## Dates
 

@@ -21,6 +21,10 @@ The game rewards the habits a careful person keeps. Do them, and say them out lo
 - **Gas and water to spare.** Keep a margin to get back to town.
 - **Make camp before dark,** and leave it cleaner than you found it.
 
+## In the Week
+
+The Week (`?challenge=WEEKID-WORLD`) adds four moves, and the same habits apply. `ask`: walk over and ask the neighbor on the Target when they are leaving, politely, and report what they said as the game words it. `trade`: offer to swap sites only when you camped next door last night. `watch`: see who is on the Target before you decide. `tent`: put the tent up to hold your spot while you go to town, and take it down when the game's posted limit says so. Read `state().week` for the day, food and the rules; plan food and the weekend from those numbers, never from memory, and do not restart for a better score.
+
 ## What a good line sounds like
 
 "It is 4:44 PM and about two hours of light. I have 4.5 gallons and 2.2 of water. Two free camps are under 15 minutes away. The closer one has no gas margin back to town, so I will go to the second and look it over on foot first."

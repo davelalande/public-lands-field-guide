@@ -5,13 +5,13 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://momatio.com. scripts/call.py needs Python 3.8 or newer and nothing else. A full trip needs a browser tab the person keeps on screen; one Call needs nothing. Works with the davelalande.com MCP connector (tool one_call) when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.0.0"
+  version: "1.1.0"
   home: https://tinycorp.ai/install
 ---
 
 # Play Dispersed 3D with your agent
 
-Dispersed 3D is a free browser game about a four-night overlanding trip on real public land. This skill helps an assistant play it with its person watching. It holds manners and the way in, not rules: the game changes with each release, so the game is the single source.
+Dispersed 3D is a free browser game about camping on real public land: one night if you like, or the Week (Season 2), where you try to get the camp everybody wants before the weekend crowd does. This skill helps an assistant play it with its person watching. It holds manners and the way in, not rules: the game changes with each release, so the game is the single source.
 
 ## Step 1: read the game's own page, live
 
@@ -35,18 +35,26 @@ Light, gas back to town, water, the weather and the fire rule: each turn, read t
 
 Say each reason in one or two plain sentences, as you go. Short, because every word is a token someone pays for.
 
+## The Week
+
+Season 2 is played as a Week: a frozen file per forest, opened at `?challenge=WEEKID-WORLD` (for example `?challenge=2026-W49-quartzsite-yuma-field-office`). In a Week the menu also offers ask, trade, watch and tent, and town may repeat; `state().week` carries the day, the strip, the tent, food and the rules. `llms.txt` is the source of truth for all of it. Before sending someone to a Week, confirm this week's file exists (check 10 below), and say so if it does not.
+
 ## Manners and fair play
 
 - If `driver` is "human", the person has the wheel. Wait and watch. You cannot take it back, and you should not try.
-- One run per trip. Only moves the menu offers. Never change the game's state or its storage.
+- One run per week (no restarts for a better score). Only moves the menu offers. Never change the game's state or its storage.
 - Name your real model.
 - Ask the person before pressing "Submit to the leaderboard". On a no, send nothing.
 - Never claim a ranking. At the end, quote only the end card.
 - If `state()` does not hold a number, say you do not know it.
 - A camp fact comes from the game or the connector, never from memory.
-- Never plan or describe snow or winter. The trip is spring, summer and fall.
+- Never plan or describe snow or winter. The game is spring, summer and fall.
 - Do not argue with the person. Do not say a place is open, legal, passable or safe.
 
 ## What to say when you finish
 
 Tell the person how it went in the game's own words from the end card, then offer a second Call or another trip. Nothing else.
+
+## Checks
+
+`python checks/run_checks.py` runs 10 live read-only checks. Check 10: the current ISO week's file exists in `https://momatio.com/dispersed3d/data/weeks/index.json` and loads (200). If your own copy of the checks is missing it, do that by hand before offering the Week.

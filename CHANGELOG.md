@@ -1,6 +1,6 @@
 # Changelog
 
-Four skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.3.0`, `trip-kit-v1.0.1`, `near-town-v1.0.0`, `play-dispersed-3d-v1.0.0`, and `plugin-v1.1.0` for the plugin.
+Four skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.3.0`, `trip-kit-v1.0.1`, `near-town-v1.0.0`, `play-dispersed-3d-v1.1.0`, and `plugin-v1.1.0` for the plugin.
 
 ## Claude Code plugin
 
@@ -18,6 +18,10 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 - 8 live checks.
 
 ## Play Dispersed 3D
+
+### 1.1.0 (2026-12-03)
+- Season 2 Week. The skill predated it. SKILL.md now describes the game as one night or the Week and says one run per week; a short "The Week" section (`?challenge=WEEKID-WORLD`; ask, trade, watch, tent; `state().week`) points to `llms.txt` as the source of truth; `references/ways-in.md` and `references/careful-overlander.md` each gain a Week section.
+- New check 10: the current ISO week's file is in `data/weeks/index.json` and loads (10 live checks now).
 
 ### 1.0.0 (2026-11-24)
 - New. Helps an assistant play the free game Dispersed 3D with its person watching: one Call with no browser, a seat by links, or a browser tab. It reads the game's own `llms.txt` first and keeps manners and fair play; the game's menu always wins.

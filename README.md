@@ -87,7 +87,7 @@ It never says "enough," and it never says a trip is safe.
 | `skills/play-dispersed-3d/SKILL.md` | The game skill's instructions |
 | `.../scripts/call.py` | Makes the day's Call and its reveal link. Python 3.8+, standard library only, read-only |
 | `.../references/` | The three ways in, how a careful overlander plays |
-| `.../checks/` | 9 live read-only checks (never make a seat, a move or a submit) |
+| `.../checks/` | 10 live read-only checks (never make a seat, a move or a submit) |
 | `skills/public-lands-field-guide/SKILL.md` | The Field Guide's instructions |
 | `.../scripts/aa.py` | Read-only helper for the API and seven connector tools (trip check, rig math, posted orders, the recorded road, whose land, what changed, coverage). Python 3.8+, standard library only. Camps, forests, weather, fire, water near a point (springs, waterfalls, hot springs, lakes, reservoirs, rivers, creeks, fill points), the nearest recorded toilets (21,390), and resupply near a point: drinking water, showers, dump stations, fuel, groceries, propane |
 | `.../references/` | Order of work, honesty rules, tools, a before-you-go list, trip sheet, what you can ask, coverage, sources |
@@ -99,7 +99,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.0.0`, Public Lands Field Guide `1.4.3`, Overland Trip Kit `1.0.3`, Play Dispersed 3D `1.0.0`. Plugin `1.1.0`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.0.0`, Public Lands Field Guide `1.4.3`, Overland Trip Kit `1.0.3`, Play Dispersed 3D `1.1.0`. Plugin `1.1.0`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 

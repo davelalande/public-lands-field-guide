@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""run_checks.py - 9 live, read-only checks of the way into Dispersed 3D that this skill teaches.
+"""run_checks.py - 10 live, read-only checks of the way into Dispersed 3D that this skill teaches.
 
 These check OUR PATH (the game's public files, the seat page, scripts/call.py and the connector), not a language model.
 They never make a seat, never make a move and never submit to the leaderboard: every request is a plain GET of a public
 file, plus the connector's read-only tools/list and one_call. One fixed User-Agent. Python 3.8+, standard library only.
 
-  python run_checks.py          run all 9
+  python run_checks.py          run all 10
   python run_checks.py c3 c7    run only those
 Exit code 0 = all passed, 1 = at least one failed.
 """
@@ -216,6 +216,21 @@ def c9():
     return [] if not missing else ["tools/list is missing %s" % missing]
 
 
+def c10():
+    y, w, _ = dt.datetime.now(dt.timezone.utc).isocalendar()
+    wid = "%d-W%02d" % (y, w)
+    s, d = get_json(GAME + "/data/weeks/index.json")
+    ent = [x for x in (d or {}).get("weeks", []) if x.get("id") == wid]
+    if s != 200 or not ent or not ent[0].get("worlds"):
+        return ["%s is not in data/weeks/index.json (status %s)" % (wid, s)]
+    bad = []
+    for world in ent[0]["worlds"]:
+        s2, d2 = get_json("%s/data/weeks/%s/%s.json" % (GAME, wid, world))
+        if s2 != 200 or not isinstance(d2, dict):
+            bad.append("%s/%s.json: status %s" % (wid, world, s2))
+    return bad
+
+
 CHECKS = [("c1", "llms.txt answers 200 and holds ?ai=1, D3.ai.state, /agent/ and the four tool names", c1),
           ("c2", "features.json holds both for_agents links", c2),
           ("c3", "/dispersed3d/agent/ answers 200", c3),
@@ -224,7 +239,8 @@ CHECKS = [("c1", "llms.txt answers 200 and holds ?ai=1, D3.ai.state, /agent/ and
           ("c6", "a calls.json reads as d3-calls-1 with a call_ok turn", c6),
           ("c7", "call.py today matches the connector's one_call (challenge, run, turn)", c7),
           ("c8", "call.py link output matches the link pattern and shows no pick", c8),
-          ("c9", "the connector's tools/list names one_call, game_leaderboard, trip_status", c9)]
+          ("c9", "the connector's tools/list names one_call, game_leaderboard, trip_status", c9),
+          ("c10", "the current ISO week's file is in data/weeks/index.json and loads (200)", c10)]
 
 
 def main():

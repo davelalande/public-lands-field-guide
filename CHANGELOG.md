@@ -4,6 +4,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 
 ## Claude Code plugin
 
+### 1.1.2 (2026-12-04)
+- The Field Guide moves to 1.4.4: its counts are corrected (19,286 camp records, 20,621 toilets). Nothing else changed. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
+
 ### 1.1.0 (2026-11-24)
 - Two new skills join the plugin, so it now carries four skills and one connector: **Free Camping Near a Town** and **Play Dispersed 3D**. The Field Guide moves to 1.4.3 (a stay limit only when asked or on record; posted orders show their read date; `--summary orders` fixed) and the Trip Kit stays at 1.0.3. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
 
@@ -29,6 +32,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.4.4 (2026-12-04)
+- Counts corrected to 19,286 camp records and 20,621 toilets, in SKILL.md, the reference notes and the helper script's comments. Nothing else changed.
 
 ### 1.4.3 (2026-11-24)
 - `aa.py --summary orders <forest>` no longer crashes (found by Grok Bot's review 5). A posted-orders answer names the forest as plain text, so the summary now prints its own lines: the forest's summary, up to 8 orders (title, kind, start as posted), the read time and the alerts page. `--summary forest` is unchanged.

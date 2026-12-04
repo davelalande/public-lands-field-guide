@@ -89,7 +89,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../references/` | The three ways in, how a careful overlander plays |
 | `.../checks/` | 10 live read-only checks (never make a seat, a move or a submit) |
 | `skills/public-lands-field-guide/SKILL.md` | The Field Guide's instructions |
-| `.../scripts/aa.py` | Read-only helper for the API and seven connector tools (trip check, rig math, posted orders, the recorded road, whose land, what changed, coverage). Python 3.8+, standard library only. Camps, forests, weather, fire, water near a point (springs, waterfalls, hot springs, lakes, reservoirs, rivers, creeks, fill points), the nearest recorded toilets (21,390), and resupply near a point: drinking water, showers, dump stations, fuel, groceries, propane |
+| `.../scripts/aa.py` | Read-only helper for the API and seven connector tools (trip check, rig math, posted orders, the recorded road, whose land, what changed, coverage). Python 3.8+, standard library only. Camps, forests, weather, fire, water near a point (springs, waterfalls, hot springs, lakes, reservoirs, rivers, creeks, fill points), the nearest recorded toilets (20,621), and resupply near a point: drinking water, showers, dump stations, fuel, groceries, propane |
 | `.../references/` | Order of work, honesty rules, tools, a before-you-go list, trip sheet, what you can ask, coverage, sources |
 | `.../checks/` | 34 questions that test the data path (needs internet) |
 | `skills/overland-trip-kit/SKILL.md` | The Kit's instructions |

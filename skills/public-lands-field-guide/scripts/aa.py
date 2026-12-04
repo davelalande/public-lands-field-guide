@@ -524,7 +524,7 @@ def main(argv=None):
         url, data = get("/api/near", {"lat": a.lat, "lon": a.lon, "radius": a.radius, "type": "poi", "cat": a.category})
     elif a.cmd == "water":        # 11/17: the water records (Montana game forests + every Oregon national forest), nearest first, each with its sources
         url, data = get("/api/water", {"lat": a.lat, "lon": a.lon, "radius": a.radius, "type": a.type, "limit": a.limit})
-    elif a.cmd == "toilets":      # 11/17 (Dave: "Does our skill help you with finding a toilet?"): the 21,390 recorded toilets, nearest first
+    elif a.cmd == "toilets":      # 11/17 (Dave: "Does our skill help you with finding a toilet?"): the 20,621 recorded toilets, nearest first
         url, data = get("/api/near", {"lat": a.lat, "lon": a.lon, "radius": a.radius, "type": "toilets", "limit": a.limit})
     elif a.cmd == "town":
         lat, lon, name, st, _ = find_town(a.name, a.state)

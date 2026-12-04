@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. The scripts need Python 3.8 or newer and nothing else. Works with the davelalande.com MCP connector when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.4.3"
+  version: "1.4.4"
   home: https://tinycorp.ai/install
 ---
 
@@ -43,7 +43,7 @@ Full steps are in [references/order-of-work.md](references/order-of-work.md). In
 3. **Season.** Spring, summer and fall only. Never plan snow or winter.
 4. **Road.** Say what `road_to_camp` records for the camps it covers (20 national forests); elsewhere not in the records. Name the office.
 5. **Water.** What the record holds, then water near the camp: `water_near` (or `aa.py water LAT LON`) finds springs, hot springs, waterfalls, lakes, creeks and Forest Service fill points with their sources, in Montana's Custer Gallatin, Beaverhead-Deerlodge and Lolo and every Oregon national forest. Natural water is untested: filter or boil. Never call water safe to drink.
-6. **Town run and comforts.** The nearest recorded toilets (`nearby` with kind toilets, or `aa.py toilets LAT LON`; 21,390 on public land) and resupply: drinking water, showers, dump stations, fuel, groceries, propane, laundry, and coffee for the town run (cafes within 25 miles of a camp record only) (`nearby` with that kind, or `aa.py poi LAT LON CATEGORY`), in straight-line miles. A recorded toilet can be closed for the season; resupply comes from OpenStreetMap, a floor and never a survey.
+6. **Town run and comforts.** The nearest recorded toilets (`nearby` with kind toilets, or `aa.py toilets LAT LON`; 20,621 on public land) and resupply: drinking water, showers, dump stations, fuel, groceries, propane, laundry, and coffee for the town run (cafes within 25 miles of a camp record only) (`nearby` with that kind, or `aa.py poi LAT LON CATEGORY`), in straight-line miles. A recorded toilet can be closed for the season; resupply comes from OpenStreetMap, a floor and never a survey.
 7. **Fire and weather.** NWS forecast, wildfire reports and the forest's own posted orders (`posted_orders`), quoted and dated.
 8. **Rig math.** Plain arithmetic with stated assumptions (`rig_math`, or `trip_check` for a whole trip).
 9. **Backup camp.** Always one more camp, in case the first is full or closed.
@@ -51,7 +51,7 @@ Full steps are in [references/order-of-work.md](references/order-of-work.md). In
 
 ## Toilets and resupply
 
-Nearest recorded toilets: `aa.py toilets LAT LON`. There are 21,390 on public land, in straight-line miles, with the agency. A recorded toilet can be closed for the season. Say the record. Do not say it is open.
+Nearest recorded toilets: `aa.py toilets LAT LON`. There are 20,621 on public land, in straight-line miles, with the agency. A recorded toilet can be closed for the season. Say the record. Do not say it is open.
 
 Resupply: `aa.py poi LAT LON CATEGORY`. Pass `fuel`, `grocery`, `potable_water`, `dump_station` or `coffee`. Coffee is cafes within 25 straight-line miles of a camp record. These points come from OpenStreetMap: a floor, never a survey, and they need the OpenStreetMap credit. Straight-line miles. The drive is longer. A mapped water point is a record of a tap. Do not call the water safe to drink.
 

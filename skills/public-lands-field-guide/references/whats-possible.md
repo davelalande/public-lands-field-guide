@@ -8,6 +8,7 @@ Every answer comes from the records, with links and dates, and names what is unr
 |---|---|---|
 | A free camp near a town | "Find me a free camp near Bozeman, Montana for this weekend." | `free_camping_near_town`, or `aa.py town`. Free first, each with its record link. Add a backup. |
 | A four-night trip | "Plan me four nights in the Custer Gallatin in July, with one run to town." | `plan_four_nights`, then the order of work, then a trip sheet. Say the year. |
+| A trip from one town to another | "Plan me six nights from Bozeman to Moab in June." | `plan_route`, then `trip_check` for gas and water, then `posted_orders` and `road_to_camp` per leg. Straight-line miles; an empty night is a real gap, so say so. Say the year. |
 | A gas and water check | "I have a 21 gallon tank and 10 gallons of water for two of us. Is that enough for four nights?" | `trip_check` with their own numbers, or `rig_math`. Print the assumptions. Never promise it is enough. |
 | A backup camp | "What if somebody is already in my spot?" | `camps_near` the first camp: small, free, 5 to 25 straight-line miles away, with its own link. |
 | What changed since a date | "I planned this two weeks ago. Is anything new?" | `changes_since` for up to three camps, then `posted_orders` for the forest. "Nothing new in what we watch" is not "nothing changed." |

@@ -40,6 +40,14 @@ A trip letter: up to four nights at named camps from the records (free first, th
 
 It plans whatever date it is given, a past one too, and it does not refuse winter. So the dates rule in SKILL.md is yours to keep before you call it: pass a `start_date` that is today or later, with the year you told the person, and never a trip with a night in December, January or February. Then run `trip_check` on the same dates.
 
+## plan_route
+
+A trip from one town to another over 1 to 14 nights (live December 4, 2026). Give `start` and `end` (a town, or "lat,lon") and `nights`; optional `start_date`, `max_drive_miles_per_day` (default 250), `rig` and `free_only` (default true). It places one recorded camp a night along the straight line, free first and named camps first. Each night carries its record link, cost evidence, land manager, nearby water, and fuel and grocery miles. Water is always "untested, filter or boil it, and bring drinking water." A night with no camp says so plainly: that is a gap in the records, not proof that nowhere is legal. Keep it as a gap and send the person to the land manager.
+
+All miles are straight-line, so the drive is longer; the tool has no road router. It does not check roads, closures or fire orders. Per leg, call `posted_orders` for the forest and `road_to_camp` for the road to a camp. It does not refuse winter or a past date, so the dates rule in SKILL.md is yours to keep: pass a `start_date` that is today or later, with the year you told the person, and never a trip with a night in December, January or February.
+
+When to use it: the person names a start, an end and several nights, so call `plan_route`. For nights inside one forest, call `plan_four_nights`. Then `trip_check` for the gas and water math.
+
 ## rig_math
 
 Plain arithmetic: how many nights the water lasts for a number of people at a stated use per person per day, and how far a tank of gas goes at a stated mileage. Nothing is read from a record. Its defaults (1 gallon per person per day, 13 miles per gallon) are assumptions the answer labels. Use the person's own numbers when they have them. Never claim a fill-up is enough.

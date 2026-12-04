@@ -1,12 +1,12 @@
 ---
 name: overland-trip-kit
-version: 1.0.3
+version: 1.0.4
 description: Gets a truck or van ready for an overlanding, boondocking or dispersed camping trip in the US. Use when someone asks what to pack or check, wants a packing list or camp checklist, asks how long their water, gas, battery or solar will last, how much water to carry, or wants a one-page trip sheet. Gear is named by kind, never by brand. Every number is the person's own or a labeled rule of thumb. States no facts about any place and never says a trip is safe.
 license: MIT-0. Credit is welcome, never required.
 compatibility: Needs nothing. scripts/rig.py needs Python 3.8 or newer. Pairs with the Public Lands Field Guide skill and the davelalande.com MCP connector for place facts.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.0.3"
+  version: "1.0.4"
   home: https://tinycorp.ai/install
 ---
 
@@ -31,7 +31,7 @@ Water, gas and power, with `scripts/rig.py`. Run `python scripts/rig.py --help`.
 - `python scripts/rig.py power --battery-wh 2400 --load fridge:50:12 --starlink-hours 8 --solar-w 350`
 - `python scripts/rig.py all ...` runs the parts you give numbers for.
 
-If the davelalande.com connector is in your tool list, `rig_math` does water and gas and `trip_check` does a whole trip on dates. Neither does power; `rig.py` does.
+If the davelalande.com connector is in your tool list, `rig_math` does water and gas and `trip_check` does a whole trip on dates. Neither does power; `rig.py` does. For a trip from one town to another over several nights, `plan_route` picks a recorded camp a night (straight-line miles; a night with no camp is a real gap); then `trip_check` does the gas and water, and `posted_orders` and `road_to_camp` check each leg.
 
 Never say "enough." Say "by this arithmetic, about N days, with these assumptions," and list them. Power is not a promise either: sun, shade, cloud and season change the answer a lot.
 

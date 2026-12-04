@@ -4,6 +4,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 
 ## Claude Code plugin
 
+### 1.1.3 (2026-12-04)
+- The Field Guide moves to 1.4.5 and the Trip Kit to 1.0.4: both now teach the connector's new tool `plan_route` (19 tools live). The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
+
 ### 1.1.2 (2026-12-04)
 - The Field Guide moves to 1.4.4: its counts are corrected (19,286 camp records, 20,621 toilets). Nothing else changed. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
 
@@ -32,6 +35,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.4.5 (2026-12-04)
+- Teaches the connector's new tool `plan_route` (tool 19; server 1.4.0): a trip from one town to another over 1 to 14 nights, one recorded camp a night, free first. SKILL.md, `references/tools.md`, `references/order-of-work.md` and `references/whats-possible.md` say when to call it (start, end, several nights; one forest stays `plan_four_nights`), then `trip_check` for gas and water and `posted_orders` and `road_to_camp` per leg. Straight-line miles; a night with no camp is a real gap; it does not refuse winter, so the dates rule stays yours. Tool count 18 to 19.
 
 ### 1.4.4 (2026-12-04)
 - Counts corrected to 19,286 camp records and 20,621 toilets, in SKILL.md, the reference notes and the helper script's comments. Nothing else changed.
@@ -71,6 +77,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 - First public release: national forest and BLM camping from sourced camp records, with the connector's tools listed.
 
 ## Overland Trip Kit
+
+### 1.0.4 (2026-12-04)
+- Names `plan_route` where the connector tools are listed: town to town over several nights, then `trip_check`, `posted_orders` and `road_to_camp`. Straight-line miles; an empty night is a real gap. No other change.
 
 ### 1.0.3 (2026-11-20)
 - The shared trip sheet says the Field Guide's `aa.py` (1.4 or newer) reaches the connector tools when the connector is missing. No other change.

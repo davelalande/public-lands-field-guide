@@ -10,6 +10,10 @@ These are the davelalande.com MCP connector's tools (`https://davelalande.com/mc
 
 Its "today" is the UTC date, so late in a US evening "today" may already be refused: give tomorrow's date and say so.
 
+## camp_detail and camps_near
+
+`camp_detail` (one camp in full) and every camp in a `camps_near` answer carry `elevation_ft`: ground elevation in whole feet at the camp's pin (USGS 3DEP). When the record has none the field is left out, so say "elevation not recorded" and never guess one. It matters for cold nights: a camp over about 6,000 ft is a poor choice in the cold months. `camps_near` takes an optional `limit` of 1 to 25 (default 5); a number over 25 is cut to 25 and "20" in text is read as 20. Ask for more (up to 25) when the person wants options to compare.
+
 ## camp_now
 
 One call for "where can I camp right now near me." Give `lat` and `lon` (or a `town`, with `state` for a shared name); optional `date` (YYYY-MM-DD, within the next week; default tonight). It returns a headline from each of: whose land it is and the office (`land_at`); the nearest free camp with miles and direction (`camps_near`); the nearest named water, "untested: filter or boil it"; the nearest toilet, fuel and grocery (`nearby`); the forest's posted-order count and any fire order, with the read date, or "not read is not the same as none" (`posted_orders`); and tonight's forecast (`forest_weather`). It also carries `spoken` (25 to 40 words, read it whole) and a short `summary`. It is a headline: for detail call the full tool. Straight-line miles. It never says a place or road can be used or is open.

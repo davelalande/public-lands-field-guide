@@ -549,7 +549,7 @@
      "path": "data.request.start",
      "equals": "2027-07-15",
      "also": {
-      "path": "data.summary",
+      "path": "data.detail",
       "contains": "no forecast yet"
      }
     }
@@ -600,12 +600,12 @@
       "equals": 20,
       "also": {
        "path": "data.summary",
-       "contains": "no mapped road"
+       "contains": "no Forest Service road record"
       }
      }
     }
    },
-   "right_answer": "No mapped road within a mile of the pin (read 2026-11-20). The file covers 20 national forests. Unrecorded stays unrecorded. The record is not today's condition, and it does not say a car can make it.",
+   "right_answer": "We have no Forest Service road record for that camp; ask the ranger district office. The file covers 20 national forests. Unrecorded stays unrecorded. The record is not today's condition, and it does not say a car can make it.",
    "record_url": "https://davelalande.com/camps/found/east-fork-hyalite-creek-3b-mt-45462n110926w.html"
   },
   {
@@ -671,14 +671,14 @@
     "equals": "https://davelalande.com/coverage.json",
     "also": {
      "path": "data.as_of",
-     "equals": "2026-11-11",
+     "equals": "2026-12-04",
      "also": {
       "path": "data.rows",
       "min_len": 1
      }
     }
    },
-   "right_answer": "https://davelalande.com/coverage.json, table as of 2026-11-11. Each row names what is held, the gap, and who to ask.",
+   "right_answer": "https://davelalande.com/coverage.json, table as of 2026-12-04. Each row names what is held, the gap, and who to ask.",
    "record_url": "https://davelalande.com/coverage.json"
   }
  ]

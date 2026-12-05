@@ -4,6 +4,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 
 ## Claude Code plugin
 
+### 1.1.5 (2026-12-05)
+- The Field Guide moves to 1.4.7: it now teaches that `camp_detail` and `camps_near` carry `elevation_ft`, and that `camps_near` takes a `limit` up to 25. The other skills are unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
+
 ### 1.1.4 (2026-12-05)
 - The Field Guide moves to 1.4.6: it now teaches the connector's new tool `camp_now` (20 tools live). The Trip Kit stays at 1.0.4. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
 
@@ -38,6 +41,10 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.4.7 (2026-12-05)
+- Teaches the connector's two small additions: `camp_detail` and every camp in `camps_near` carry `elevation_ft` (whole feet, USGS 3DEP; absent when the record has none, never a guess), and `camps_near` takes `limit` up to 25 (default 5). SKILL.md, `references/tools.md` and `references/whats-possible.md` say so.
+- `checks/questions.json`: three expected answers brought up to date with the live connector (q29 reads `detail`, q31 the new road-record wording, q34 the 2026-12-04 coverage date). 34 of 34.
 
 ### 1.4.6 (2026-12-05)
 - Teaches the connector's new tool `camp_now` (tool 20; server 1.4.0): "where can I camp right now near me" in one call at a point or town, a headline each for the land, the nearest free camp, named water (untested; filter or boil it), toilet, fuel, grocery, posted orders and tonight's forecast. Tool count 19 to 20.

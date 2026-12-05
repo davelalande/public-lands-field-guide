@@ -6,7 +6,7 @@ Read `https://momatio.com/dispersed3d/llms.txt` first. This page is the short ve
 
 What it is: one decision from a checked run, played back. The page shows your move beside the checked AI's, with neither marked right, and neither is scored.
 
-1. Get today's Call. Either the connector tool `one_call` (no arguments), or:
+1. Get today's Call. Either the connector tool `game` with `action` `"call"` (no other arguments; the older name `one_call` still answers), or:
    `python scripts/call.py today`
    You get the place and day, the game's own situation line, and a numbered menu with a key beside each move. You do not get the checked AI's pick, its key or its reason.
 2. Choose one move from the menu. Say why in a line.

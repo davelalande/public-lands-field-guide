@@ -212,6 +212,8 @@ def c9():
     sid, ver = mcp_session()
     msg, _ = rpc("tools/list", {}, session=sid, version=ver, rid=3)
     names = {t.get("name") for t in ((msg or {}).get("result") or {}).get("tools", [])}
+    if "game" in names:        # the connector's one game tool (12/5); the old three names still answer but are no longer listed
+        return []
     missing = [n for n in ("one_call", "game_leaderboard", "trip_status") if n not in names]
     return [] if not missing else ["tools/list is missing %s" % missing]
 
@@ -239,7 +241,7 @@ CHECKS = [("c1", "llms.txt answers 200 and holds ?ai=1, D3.ai.state, /agent/ and
           ("c6", "a calls.json reads as d3-calls-1 with a call_ok turn", c6),
           ("c7", "call.py today matches the connector's one_call (challenge, run, turn)", c7),
           ("c8", "call.py link output matches the link pattern and shows no pick", c8),
-          ("c9", "the connector's tools/list names one_call, game_leaderboard, trip_status", c9),
+          ("c9", "the connector's tools/list names the game tool (game, or the older one_call, game_leaderboard, trip_status)", c9),
           ("c10", "the current ISO week's file is in data/weeks/index.json and loads (200)", c10)]
 
 

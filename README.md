@@ -99,7 +99,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.0.0`, Public Lands Field Guide `1.4.7`, Overland Trip Kit `1.0.4`, Play Dispersed 3D `1.1.0`. Plugin `1.1.5`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.0.0`, Public Lands Field Guide `1.5.0`, Overland Trip Kit `1.0.4`, Play Dispersed 3D `1.1.1`. Plugin `1.2.0`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
@@ -166,7 +166,9 @@ Without the connector, the Field Guide falls back to `scripts/aa.py` (run `pytho
 
 ## What is live, and what is not
 
-Live today (20 tools): `find_camps`, `camp_detail` (with `elevation_ft`), `camps_near` (up to 25 camps, with `elevation_ft`), `free_camping_near_town`, `plan_four_nights`, `plan_route` (town to town, 1 to 14 nights), `camp_now` (everything around a spot, in one call, with a `spoken` line), `forest_weather`, `changes_since`, `what_we_cover`, `land_at`, `rig_math`, `trip_check`, `posted_orders`, `road_to_camp`, `water_near` (springs, lakes, creeks and fill points near a point), `nearby` (toilets, drinking water, showers, dump stations, fuel, groceries, propane, laundry, chargers, and coffee within 25 miles of a camp), plus three that serve the free camping game Dispersed 3D (`game_leaderboard`, `one_call`, `trip_status`).
+Live today (18 tools, listed in the order people ask): `free_camping_near_town`, `camps_near` (up to 25 camps, with `elevation_ft`), `find_camps`, `camp_detail` (with `elevation_ft`), `camp_now` (everything around a spot, in one call, with a `spoken` line), `water_near` (springs, lakes, creeks and fill points near a point), `nearby` (toilets, drinking water, showers, dump stations, fuel, groceries, propane, laundry, chargers, and coffee within 25 miles of a camp), `land_at`, `posted_orders`, `forest_weather`, `road_to_camp`, `plan_route` (town to town, 1 to 14 nights), `plan_four_nights`, `trip_check`, `changes_since`, `rig_math`, `what_we_cover`, and `game` for the free camping game Dispersed 3D (`action` `leaderboard`, `call` or `trip`; the older names `game_leaderboard`, `one_call` and `trip_status` still answer, unlisted).
+
+Every answer ends with a **stamp**: the last key of the result and one last line of text, `Source: American Adventurer, davelalande.com, read <date>. Check again by <date>. Check code AA-XXXX-XXXX.` Repeat that cite line when you use our answer.
 
 Limits, stated plainly:
 - `land_at` answers for national forests and BLM land. Anywhere else (National Park Service, state, private, no record) it says so and names no manager.

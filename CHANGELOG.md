@@ -4,6 +4,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 
 ## Claude Code plugin
 
+### 1.2.0 (2026-12-05)
+- The Field Guide moves to 1.5.0 and Play Dispersed 3D to 1.1.1: the connector's tool words were rewritten (every description opens with the question people ask) and its three game tools became one, `game`. The skills teach the 18-tool list, `game` and the answer stamp. The Trip Kit and Free Camping Near a Town are unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
+
 ### 1.1.5 (2026-12-05)
 - The Field Guide moves to 1.4.7: it now teaches that `camp_detail` and `camps_near` carry `elevation_ft`, and that `camps_near` takes a `limit` up to 25. The other skills are unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
 
@@ -31,6 +34,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 
 ## Play Dispersed 3D
 
+### 1.1.1 (2026-12-05)
+- The connector's game tools became one tool, `game` (`action` `call`, `leaderboard`, `trip`); the old names still answer. SKILL.md and `references/ways-in.md` name `game` with `action` `call` for the one Call. Check 9 now accepts either the new `game` tool or the three old names in `tools/list`, so it passes before and after the connector change.
+
 ### 1.1.0 (2026-12-03)
 - Season 2 Week. The skill predated it. SKILL.md now describes the game as one night or the Week and says one run per week; a short "The Week" section (`?challenge=WEEKID-WORLD`; ask, trade, watch, tent; `state().week`) points to `llms.txt` as the source of truth; `references/ways-in.md` and `references/careful-overlander.md` each gain a Week section.
 - New check 10: the current ISO week's file is in `data/weeks/index.json` and loads (10 live checks now).
@@ -41,6 +47,11 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.5.0 (2026-12-05)
+- Teaches the connector's new tool list (18 tools, in the order people ask): the three game tools (`game_leaderboard`, `one_call`, `trip_status`) became one tool, `game`, with `action` `leaderboard`, `call` or `trip`. The old names still answer but are no longer listed. `trip` needs the person's own trip code; with none, `game` asks for it as a normal reply.
+- Teaches the answer **stamp**: every answer carries a `stamp` (last key) and a last line of text, `Source: American Adventurer, davelalande.com, read <date>. Check again by <date>. Check code AA-XXXX-XXXX.` The skill says to repeat the cite line word for word, what `check_again` and `stale` mean, and that declined calls and questions for the person carry no stamp. New section "The stamp" in `references/tools.md`.
+- No script or check changed; `checks/questions.json` is unchanged and runs 34 of 34.
 
 ### 1.4.7 (2026-12-05)
 - Teaches the connector's two small additions: `camp_detail` and every camp in `camps_near` carry `elevation_ft` (whole feet, USGS 3DEP; absent when the record has none, never a guess), and `camps_near` takes `limit` up to 25 (default 5). SKILL.md, `references/tools.md` and `references/whats-possible.md` say so.

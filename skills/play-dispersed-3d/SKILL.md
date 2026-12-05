@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://momatio.com. scripts/call.py needs Python 3.8 or newer and nothing else. A full trip needs a browser tab the person keeps on screen; one Call needs nothing. Works with the davelalande.com MCP connector (tool one_call) when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.0"
+  version: "1.1.1"
   home: https://tinycorp.ai/install
 ---
 
@@ -21,7 +21,7 @@ Do not quote a price, a token cost or a turn count from memory. Today's cost not
 
 ## Step 2: offer the smallest thing first
 
-1. **One Call** (about 30 seconds, no browser). The connector tool `one_call`, or `python scripts/call.py today`, gives one decision from a checked run: a situation line and a numbered menu, never the checked AI's pick. Pick one move, say your reason in a line, then make the reveal link with `python scripts/call.py link --challenge C --run R --at N --pick KEY --by claude`. Send the person that link. Its shape:
+1. **One Call** (about 30 seconds, no browser). The connector tool `game` with `action` `"call"` (the older name `one_call` still answers), or `python scripts/call.py today`, gives one decision from a checked run: a situation line and a numbered menu, never the checked AI's pick. Pick one move, say your reason in a line, then make the reveal link with `python scripts/call.py link --challenge C --run R --at N --pick KEY --by claude`. Send the person that link. Its shape:
    `https://momatio.com/dispersed3d/?watch=<challenge>/<run>&at=<n>&call=1#c=<key>&by=<name>`
    `by` is one of: claude, chatgpt, grokbot, gemini, perplexity, copilot, other. Use the one that is your real name.
 2. **A seat by links** (you can follow links, not run a browser). Ask the person to go to `https://momatio.com/dispersed3d/agent/`, which makes a seat and gives you one link. Read the plain-text turn, answer by following the move link with a number and a short reason. One move per turn. The person keeps their game tab on screen.

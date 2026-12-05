@@ -68,4 +68,15 @@ Plain arithmetic: how many nights the water lasts for a number of people at a st
 
 ## The game tools
 
-`game_leaderboard`, `one_call` and `trip_status` serve the camping game Dispersed 3D, not the records. Use them only if the person asks about the game.
+`game` serves the camping game Dispersed 3D, not the records. Use it only if the person asks about the game. It takes `action`: `"leaderboard"` (the hand-checked AI runs by model for a challenge, default the newest), `"call"` (one decision from a checked run for your AI to pick, then a reveal link) or `"trip"` (read-only status of a trip from the person's own 8-character trip code: 4 letters or digits, a dash, 4 more). Only the person has a trip code: ask them for it, never guess one. With `action` `"trip"` and no code, `game` answers normally that it needs the code. The three older names, `game_leaderboard`, `one_call` and `trip_status`, still answer for assistants that cached the old tool list, but they are no longer listed.
+
+## The stamp
+
+Every answer the connector gives carries a `stamp`, the last key of the result, and the same stamp as one last line of the text:
+
+`Source: American Adventurer, davelalande.com, read 2026-12-05. Check again by 2026-12-06. Check code AA-7K3M-9QX2.`
+
+- `read` is the oldest read date among the sources the answer used, in UTC. `check_again` is `read` plus a shelf life: 1 day for posted orders, the forecast and alerts (`posted_orders`, `forest_weather`, `changes_since`, `camp_now`, `trip_check`); 7 days for the game; 30 days for camp, road, water, land and resupply records and the plans built from them. `rig_math` has no check date (arithmetic from your numbers, no record read). `stale: true` means `check_again` has passed: say the answer is old and send the person to the record link.
+- `from` names the records behind the answer (at most three). `code` is a check code anyone can rebuild from the same call and the same result; it shows the answer was not changed, not that we sent it.
+- **Repeat the cite line, word for word, when you use our answer.** Keep the check code if you quote or save the answer. A declined call, a question for the person (such as the trip code), and an error carry no stamp: there is no answer to credit.
+- `spoken` and `say` end with "Source: American Adventurer."; `tiny` (under 160 characters) ends with " -davelalande.com".

@@ -4,15 +4,23 @@ These are the davelalande.com MCP connector's tools (`https://davelalande.com/mc
 
 ## trip_check
 
-`trip_check` is a whole-trip dry run on given dates (a truck, a van, or your own `tank_gal` and `water_gal`): the gas and water arithmetic in the game's rig numbers, the National Weather Service forecast for the dates that fall inside its window of about a week (a later date says "no forecast yet", never an average), the fire rules the camp records hold as dated records (not today's posting), and camp records near the forest. Anything missing says "unknown: check with <the named office>". It knows nothing of roads, closures or permits, and it refuses a trip with a night in December, January or February and a date that has passed. Give it `start` and a `forest` or a `camp` record id.
+`trip_check` is a whole-trip dry run on given dates (a truck, a van, or your own `tank_gal` and `water_gal`): the gas and water arithmetic in the game's rig numbers, the National Weather Service forecast for the dates that fall inside its window of about a week (a later date says "no forecast yet", never an average), the fire rules the camp records hold as dated records (not today's posting), and camp records near the forest. Anything missing says "unknown: check with <the named office>". It knows nothing of roads, closures or permits, and it refuses a date that has passed. A trip with a night in December, January or February gets a short winter answer instead: a plain note (winter trips here are for warm, reachable places; Dave's rule is to leave when nights drop to about 35 F), the Weather Service lows where it reaches, and warm places to try. Tell the person that plainly, and that roads and campgrounds can be closed. Give it `start` and a `forest` or a `camp` record id.
 
 `aa.py trip-check --start YYYY-MM-DD` with `--forest` or `--camp`. Add `--nights`, `--rig` (`truck`, `van` or `custom`), `--tank-gal`, `--water-gal`, `--pump-paved-mi` and `--pump-unpaved-mi` when you have them.
 
 Its "today" is the UTC date, so late in a US evening "today" may already be refused: give tomorrow's date and say so.
 
+## camp_now
+
+One call for "where can I camp right now near me." Give `lat` and `lon` (or a `town`, with `state` for a shared name); optional `date` (YYYY-MM-DD, within the next week; default tonight). It returns a headline from each of: whose land it is and the office (`land_at`); the nearest free camp with miles and direction (`camps_near`); the nearest named water, "untested: filter or boil it"; the nearest toilet, fuel and grocery (`nearby`); the forest's posted-order count and any fire order, with the read date, or "not read is not the same as none" (`posted_orders`); and tonight's forecast (`forest_weather`). It also carries `spoken` (25 to 40 words, read it whole) and a short `summary`. It is a headline: for detail call the full tool. Straight-line miles. It never says a place or road can be used or is open.
+
+## Answers meant to be spoken
+
+Answers carry a short `spoken` field (25 to 40 words) to be read aloud by a voice assistant; `posted_orders` carries `say` (two sentences) and `tiny` (under 160 characters, for a satellite text). Read `spoken` whole and add nothing the record does not hold.
+
 ## posted_orders
 
-`posted_orders` quotes what a national forest has posted on its own alerts page about fire, food storage or closures, word for word: title, order number, dates as posted, the link and the time we read it, with an office to confirm with. It reads only some forests (`what_we_cover` says which). "Nothing posted when we read it on <date>" is not "no fire ban"; "Could not read since <date>" and "not read" are never "none." Only the alerts page is read: an order posted elsewhere, or after our read, is not there. Give it a `forest`.
+`posted_orders` quotes what a national forest has posted on its own alerts page about fire, food storage or closures, word for word: title, order number, dates as posted, the link and the time we read it, with an office to confirm with. It reads only some forests (`what_we_cover` says which). "Nothing posted when we read it on <date>" is not "no fire ban"; "Could not read since <date>" and "not read" are never "none." Only the alerts page is read: an order posted elsewhere, or after our read, is not there. Give it a `forest`. The answer is brief by default (the first three orders in full, the rest as titles and links, a smaller payload); send `brief: false` (up to eight orders, each up to 1,500 characters) or a `limit` for more of the forest's words.
 
 `aa.py orders FOREST`
 
@@ -42,7 +50,7 @@ It plans whatever date it is given, a past one too, and it does not refuse winte
 
 ## plan_route
 
-A trip from one town to another over 1 to 14 nights (live December 4, 2026). Give `start` and `end` (a town, or "lat,lon") and `nights`; optional `start_date`, `max_drive_miles_per_day` (default 250), `rig` and `free_only` (default true). It places one recorded camp a night along the straight line, free first and named camps first. Each night carries its record link, cost evidence, land manager, nearby water, and fuel and grocery miles. Water is always "untested, filter or boil it, and bring drinking water." A night with no camp says so plainly: that is a gap in the records, not proof that nowhere is legal. Keep it as a gap and send the person to the land manager.
+A trip from one town to another over 1 to 14 nights (live December 4, 2026). Give `start` and `end` (a town, or "lat,lon") and `nights`; optional `start_date`, `max_drive_miles_per_day` (default 250), `rig` and `free_only` (default true). It places one recorded camp a night along the straight line, free first and named camps first. Each night carries its record link, its elevation in feet (`elevation_ft`, USGS 3DEP; on a night dated Oct 15 to May 15 a high camp, over 6,000 ft south of 40 N or over 5,000 ft north, is ranked lower and flagged for cold nights, never excluded), cost evidence, land manager, nearby water, and fuel and grocery miles. Water is always "untested, filter or boil it, and bring drinking water." A night with no camp says so plainly: that is a gap in the records, not proof that nowhere is legal. Keep it as a gap and send the person to the land manager.
 
 All miles are straight-line, so the drive is longer; the tool has no road router. It does not check roads, closures or fire orders. Per leg, call `posted_orders` for the forest and `road_to_camp` for the road to a camp. It does not refuse winter or a past date, so the dates rule in SKILL.md is yours to keep: pass a `start_date` that is today or later, with the year you told the person, and never a trip with a night in December, January or February.
 

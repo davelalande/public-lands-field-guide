@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. The scripts need Python 3.8 or newer and nothing else. Works with the davelalande.com MCP connector when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.4.5"
+  version: "1.4.6"
   home: https://tinycorp.ai/install
 ---
 
@@ -15,13 +15,15 @@ Plan a trip on US national forest or BLM land the way a careful ranger would. Re
 
 ## Pick your tools, in this order
 
-1. **The davelalande.com MCP connector**, if it is in your tool list. Address: `https://davelalande.com/mcp`. 19 tools are live. Camp tools: `find_camps`, `camp_detail`, `camps_near`, `free_camping_near_town`, `plan_four_nights`, `plan_route`, `trip_check`, `forest_weather`, `changes_since`, `what_we_cover`, `land_at`, `rig_math`, `posted_orders`, `road_to_camp`, `water_near`, `nearby`.
+1. **The davelalande.com MCP connector**, if it is in your tool list. Address: `https://davelalande.com/mcp`. 20 tools are live. Camp tools: `find_camps`, `camp_detail`, `camps_near`, `free_camping_near_town`, `plan_four_nights`, `plan_route`, `trip_check`, `forest_weather`, `changes_since`, `what_we_cover`, `land_at`, `rig_math`, `posted_orders`, `road_to_camp`, `water_near`, `nearby`, `camp_now`.
    Three more serve the camping game Dispersed 3D, not the records: `game_leaderboard`, `one_call`, `trip_status`. Use them only if the person asks about the game.
 2. **`scripts/aa.py`**, if you can run Python. Standard library only, read-only. It also calls `trip_check`, `rig_math`, `posted_orders`, `road_to_camp`, `land_at`, `changes_since` and `what_we_cover`. Run `python scripts/aa.py --help`.
 3. **Plain web fetches** of `https://davelalande.com/api/` (see its `how_to_use` text) or the record pages.
 
 What each tool reads, and the words to keep, are in [references/tools.md](references/tools.md). Read it before your first call. The short of it:
 
+- `camp_now`: "where can I camp right now near me." One call at a point (or a town): whose land it is, the nearest free camp, the nearest named water ("untested: filter or boil it"), the nearest toilet, fuel and grocery, the forest's posted-order count and tonight's forecast, each a headline. For the detail, call the full tool it names. Straight-line miles. It never says a place is open.
+- `spoken`: answers carry a short `spoken` line (25 to 40 words) written to be read aloud. If you are a voice assistant, read it whole and add nothing the record does not hold. For text, use the full answer and its links.
 - `plan_route`: a trip from one town to another over 1 to 14 nights. One recorded camp a night along the straight line, free first. A night with no camp is a real gap in the records; say so and never fill it. All miles are straight-line. No road, closure or fire-order check.
 - `trip_check`: a whole trip on given dates. Gas and water arithmetic, the forecast inside about a week, dated camp fire-rule records, camps near. Nothing on roads, closures or permits.
 - `posted_orders`: a national forest's own alerts page, word for word, with our read time. "Nothing posted when we read it" is not "no fire ban." "Could not read" is never "none."
@@ -32,7 +34,9 @@ What each tool reads, and the words to keep, are in [references/tools.md](refere
 ## Dates
 
 - Say the year in every date. If the person's date has passed this year, plan for next year and say the year you assumed: "I took July 15 to mean July 15, 2027. Tell me if you meant another year."
-- `trip_check` refuses a past date and any night in December, January or February. Do not work around a refusal. `plan_four_nights`, `plan_route` and the record API answer for any date, so the rule is yours to keep. A winter date gets "this guide plans spring, summer and fall trips" and an offer of a later date.
+- Before any weather, forecast or season answer, ask for the trip dates, or confirm the ones you assumed, with the year. No dates, no forecast and no season answer.
+- `trip_check` refuses a past date. For any night in December, January or February it gives a short winter answer, not the full check. Do not work around either. `plan_four_nights`, `plan_route` and the record API answer for any date, so the rule is yours to keep.
+- Winter gets plain words: nights are cold, and roads and campgrounds can be closed this time of year; nothing in the records says one is open. In Dave's voice: "Dave's rule: when nights drop to about 35 F, he leaves." Say "this guide plans spring, summer and fall trips," offer a later date or a warm place (Quartzsite, Arizona), and name the office for roads. `plan_route` gives each stop its elevation in feet (USGS 3DEP) and, from mid-October to mid-May, ranks a high, cold camp lower and flags it.
 - The forecast reaches about a week. Past that, say "no forecast yet," never an average.
 
 ## The order of work

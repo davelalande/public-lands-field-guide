@@ -4,6 +4,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 
 ## Claude Code plugin
 
+### 1.1.4 (2026-12-05)
+- The Field Guide moves to 1.4.6: it now teaches the connector's new tool `camp_now` (20 tools live). The Trip Kit stays at 1.0.4. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
+
 ### 1.1.3 (2026-12-04)
 - The Field Guide moves to 1.4.5 and the Trip Kit to 1.0.4: both now teach the connector's new tool `plan_route` (19 tools live). The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
 
@@ -36,6 +39,12 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 
 ## Public Lands Field Guide
 
+### 1.4.6 (2026-12-05)
+- Teaches the connector's new tool `camp_now` (tool 20; server 1.4.0): "where can I camp right now near me" in one call at a point or town, a headline each for the land, the nearest free camp, named water (untested; filter or boil it), toilet, fuel, grocery, posted orders and tonight's forecast. Tool count 19 to 20.
+- Says answers carry a short `spoken` field (25 to 40 words) meant to be read aloud, and that `posted_orders` is brief by default (`brief: false` or `limit` for the forest's full words).
+- `plan_route` stops carry `elevation_ft` (USGS 3DEP); on nights from mid-October to mid-May a high camp is ranked lower and flagged for cold nights.
+- Winter wording: `trip_check` now gives a short winter answer (not a refusal) for December to February nights. The skill tells winter trips plainly about cold and closed roads and campgrounds, with Dave's rule: when nights drop to about 35 F, he leaves.
+- Dates: ask for or confirm the trip dates, with the year, before any weather or season answer (SKILL.md, `order-of-work.md`, `before-you-go.md`).
 ### 1.4.5 (2026-12-04)
 - Teaches the connector's new tool `plan_route` (tool 19; server 1.4.0): a trip from one town to another over 1 to 14 nights, one recorded camp a night, free first. SKILL.md, `references/tools.md`, `references/order-of-work.md` and `references/whats-possible.md` say when to call it (start, end, several nights; one forest stays `plan_four_nights`), then `trip_check` for gas and water and `posted_orders` and `road_to_camp` per leg. Straight-line miles; a night with no camp is a real gap; it does not refuse winter, so the dates rule stays yours. Tool count 18 to 19.
 

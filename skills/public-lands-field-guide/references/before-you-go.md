@@ -5,7 +5,7 @@ Twelve lines about the place. Hand them over when someone is about to leave, or 
 These are not records and they do not say a place is open, legal, passable or safe. Fill the blanks from the records. Where a record is silent, write "unrecorded" and name the office.
 
 1. [ ] **Camp and a backup camp** picked, each with its record link and record date.
-2. [ ] **The dates, with the year** said out loud. A winter date gets "this guide plans spring, summer and fall trips" and an offer of a later date.
+2. [ ] **The dates, with the year** asked for or confirmed, and said out loud, before any weather or season answer. A winter date gets "this guide plans spring, summer and fall trips" and an offer of a later date.
 3. [ ] **The recorded rules** read: stay limit, season, and fire rules as dated records. Unrecorded means unrecorded.
 4. [ ] **The forest's posted orders** read (`posted_orders`, for the forests it reads), quoted with the read time. "Nothing posted when we read it" is not "no fire ban." Then name the office to confirm with.
 5. [ ] **The recorded road** looked up (`road_to_camp`, for the camps it covers). It is the record, not today's condition. Ask the office about the road, and read every sign and gate on the way in.

@@ -26,7 +26,8 @@ Commands below use `scripts/aa.py`. With the MCP connector, the matching tool is
 
 ## 3. Season: spring, summer and fall only
 
-- We plan trips for spring, summer and fall. Never plan snow or winter. If the dates fall in winter, say "this guide plans spring, summer and fall trips" and offer a later date.
+- Dates first: ask for the trip dates, or confirm the ones you assumed (with the year), before any weather or season answer.
+- We plan trips for spring, summer and fall. Never plan snow or winter. If the dates fall in winter, say "this guide plans spring, summer and fall trips" and offer a later date. Say it plainly: winter nights are cold, and roads and campgrounds can be closed; nothing in the records says one is open. Dave's rule: when nights drop to about 35 F, he leaves. `plan_route` stops carry `elevation_ft` (USGS 3DEP); on a night from mid-October to mid-May a high camp (over 6,000 ft south of 40 N, over 5,000 ft north) is ranked lower and flagged for cold nights, never excluded.
 - `aa.py camp SLUG --date YYYY-MM-DD` returns `season.state` (open, closed, or check) with `why`, for that date. The `check` state means the agency text did not parse to a date. Say that.
 - No `season` block means the season is unrecorded. Say so. Do not assume a road or camp is open.
 - `aa.py find "" --open YYYY-MM-DD` lists camps whose season window reads open that day. A camp that is not listed is "no record," not "closed."
@@ -60,8 +61,9 @@ Commands below use `scripts/aa.py`. With the MCP connector, the matching tool is
 
 ## 8. Rig math
 
+- To answer "where can I camp right now near me," call `camp_now` (one call at a point or town; a headline from each tool, with a `spoken` line). Then call the full tool it names for detail.
 - For a trip from one town to another over several nights, call `plan_route` first (straight-line miles; an empty night is a real gap, never filled). For one forest, `plan_four_nights`. Then check each leg with `posted_orders` and `road_to_camp`.
-- For a whole trip on given dates, call `trip_check` (the connector, or `aa.py trip-check`): gas and water in the game's rig numbers or your own tank, the forecast inside its window, dated camp fire-rule records and camps near. Give `start` and a `forest` or `camp`; add `pump_paved_mi` and `pump_unpaved_mi` (one way, read off a map) for the gas. A date past the forecast says "no forecast yet". It refuses winter nights and past dates. It never says a road or camp can be used.
+- For a whole trip on given dates, call `trip_check` (the connector, or `aa.py trip-check`): gas and water in the game's rig numbers or your own tank, the forecast inside its window, dated camp fire-rule records and camps near. Give `start` and a `forest` or `camp`; add `pump_paved_mi` and `pump_unpaved_mi` (one way, read off a map) for the gas. A date past the forecast says "no forecast yet". It refuses past dates, and for winter nights it gives a short winter answer (cold, Dave's 35 F rule, warm places to try) instead of the full check. It never says a road or camp can be used.
 - Use `rig_math` if the connector is present. Otherwise do the arithmetic yourself and print your assumptions.
 - Water: gallons divided by (people times gallons per person per day). State the rate you used. The site's own default is 1 gallon per person per day, an assumption, not a rule.
 - Gas: gallons times miles per gallon. State the mpg you used. Count the drive out and back. Straight-line miles understate the road.

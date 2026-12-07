@@ -81,6 +81,24 @@ def evaluate(check, env):
     if "contains" in check and not (isinstance(v, str) and check["contains"] in v):
         ok = False
         notes.append("expected text containing %r, got %r" % (check["contains"], None if v is MISSING else v))
+    if "date_within_days" in check:
+        import datetime
+        days = check["date_within_days"]
+        try:
+            d = datetime.datetime.strptime(v, "%Y-%m-%d").date() if isinstance(v, str) and len(v) == 10 else None
+        except ValueError:
+            d = None
+        today = datetime.date.today()
+        if d is None:
+            ok = False
+            notes.append("expected a valid YYYY-MM-DD date, got %r" % (None if v is MISSING else v))
+        elif d > today:
+            ok = False
+            notes.append("expected a date no later than today (%s), got %s, which is in the future" % (today, d))
+        elif (today - d).days > days:
+            ok = False
+            notes.append("expected a date within the last %d days (on or after %s), got %s, which is %d days old"
+                         % (days, today - datetime.timedelta(days=days), d, (today - d).days))
     if "all_equal" in check:
         if not isinstance(v, list) or any(x != check["all_equal"] for x in v):
             ok = False

@@ -671,14 +671,14 @@
     "equals": "https://davelalande.com/coverage.json",
     "also": {
      "path": "data.as_of",
-     "equals": "2026-12-04",
+     "date_within_days": 30,
      "also": {
       "path": "data.rows",
       "min_len": 1
      }
     }
    },
-   "right_answer": "https://davelalande.com/coverage.json, table as of 2026-12-04. Each row names what is held, the gap, and who to ask.",
+   "right_answer": "https://davelalande.com/coverage.json, table as of a valid YYYY-MM-DD date within the last 30 days (not in the future). Each row names what is held, the gap, and who to ask.",
    "record_url": "https://davelalande.com/coverage.json"
   }
  ]

@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://momatio.com. scripts/call.py needs Python 3.8 or newer and nothing else. A full trip needs a browser tab the person keeps on screen; one Call needs nothing. Works with the davelalande.com MCP connector (tool one_call) when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.1"
+  version: "1.1.2"
   home: https://tinycorp.ai/install
 ---
 

@@ -218,11 +218,30 @@ def c9():
     return [] if not missing else ["tools/list is missing %s" % missing]
 
 
+def central_today():
+    """Today's date in US Central (weeks are Tuesday-anchored there). Falls back to UTC-6 where tzdata is missing."""
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.now(ZoneInfo("America/Chicago")).date()
+    except Exception:
+        return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=-6)).date()
+
+
 def c10():
-    y, w, _ = dt.datetime.now(dt.timezone.utc).isocalendar()
-    wid = "%d-W%02d" % (y, w)
+    # Weeks start on Tuesday (US Central), so on a Monday (and early Tuesday) the current ISO week may not be
+    # published yet. Then the previous ISO week is accepted. Its file must still load (200).
+    today = central_today()
     s, d = get_json(GAME + "/data/weeks/index.json")
-    ent = [x for x in (d or {}).get("weeks", []) if x.get("id") == wid]
+    weeks = (d or {}).get("weeks", []) if isinstance(d, dict) else []
+
+    def find(day):
+        y, w, _ = day.isocalendar()
+        wid = "%d-W%02d" % (y, w)
+        return wid, [x for x in weeks if x.get("id") == wid]
+
+    wid, ent = find(today)
+    if s == 200 and not (ent and ent[0].get("worlds")) and today.weekday() in (0, 1):   # Monday, Tuesday
+        wid, ent = find(today - dt.timedelta(days=7))
     if s != 200 or not ent or not ent[0].get("worlds"):
         return ["%s is not in data/weeks/index.json (status %s)" % (wid, s)]
     bad = []
@@ -242,7 +261,7 @@ CHECKS = [("c1", "llms.txt answers 200 and holds ?ai=1, D3.ai.state, /agent/ and
           ("c7", "call.py today matches the connector's one_call (challenge, run, turn)", c7),
           ("c8", "call.py link output matches the link pattern and shows no pick", c8),
           ("c9", "the connector's tools/list names the game tool (game, or the older one_call, game_leaderboard, trip_status)", c9),
-          ("c10", "the current ISO week's file is in data/weeks/index.json and loads (200)", c10)]
+          ("c10", "the current ISO week's file (on a Monday or Tuesday, the previous week's if the new one is not out yet) is in data/weeks/index.json and loads (200)", c10)]
 
 
 def main():

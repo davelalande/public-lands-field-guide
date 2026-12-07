@@ -4,6 +4,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 
 ## Claude Code plugin
 
+### 1.2.1 (2026-12-07)
+- The Field Guide moves to 1.5.1 and Play Dispersed 3D to 1.1.2: two live checks no longer fail for the wrong reason (Grok Bot review 14). The skills' wording is unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
+
 ### 1.2.0 (2026-12-05)
 - The Field Guide moves to 1.5.0 and Play Dispersed 3D to 1.1.1: the connector's tool words were rewritten (every description opens with the question people ask) and its three game tools became one, `game`. The skills teach the 18-tool list, `game` and the answer stamp. The Trip Kit and Free Camping Near a Town are unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
 
@@ -34,6 +37,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 
 ## Play Dispersed 3D
 
+### 1.1.2 (2026-12-07)
+- Check 10 no longer fails on Mondays. Weeks start on Tuesday (US Central), so on a Monday or Tuesday the current ISO week may not be in `data/weeks/index.json` yet; the check then accepts the previous ISO week, and that week's file must still load (200). The day is read in US Central (UTC-6 where the time-zone database is missing). Found by Grok Bot review 14. SKILL.md and the scripts are unchanged.
+
 ### 1.1.1 (2026-12-05)
 - The connector's game tools became one tool, `game` (`action` `call`, `leaderboard`, `trip`); the old names still answer. SKILL.md and `references/ways-in.md` name `game` with `action` `call` for the one Call. Check 9 now accepts either the new `game` tool or the three old names in `tools/list`, so it passes before and after the connector change.
 
@@ -47,6 +53,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.5.1 (2026-12-07)
+- Check q34 no longer expects one exact coverage date. It passes when `coverage.json`'s `as_of` is a valid YYYY-MM-DD date within the last 30 days and not in the future, and says which of those failed otherwise (new `date_within_days` rule in `checks/run_checks.py`). The old exact date failed on every refresh of the table. Found by Grok Bot review 14. Teaching and scripts are unchanged; 34 of 34.
 
 ### 1.5.0 (2026-12-05)
 - Teaches the connector's new tool list (18 tools, in the order people ask): the three game tools (`game_leaderboard`, `one_call`, `trip_status`) became one tool, `game`, with `action` `leaderboard`, `call` or `trip`. The old names still answer but are no longer listed. `trip` needs the person's own trip code; with none, `game` asks for it as a normal reply.

@@ -2,6 +2,10 @@
 
 Four skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.3.0`, `trip-kit-v1.0.1`, `near-town-v1.0.0`, `play-dispersed-3d-v1.1.0`, and `plugin-v1.1.0` for the plugin.
 
+## Unreleased
+
+- tools.md: camp-record shelf life is 90 days, matching the server (review 15)
+
 ## Claude Code plugin
 
 ### 1.2.1 (2026-12-07)

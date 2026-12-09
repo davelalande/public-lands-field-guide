@@ -653,11 +653,11 @@
      "min_len": 1,
      "also": {
       "path": "data.records[].record_date",
-      "all_equal": "2026-09-24"
+      "all_equal": "2026-12-07"
      }
     }
    },
-   "right_answer": "Beaver Creek Campground, record date 2026-09-24, checked since two weeks ago. A failed read is not nothing new. Nothing new in what we watch is not the same as nothing changed. The tool does not read fire orders.",
+   "right_answer": "Beaver Creek Campground, record date 2026-12-07, checked since two weeks ago. A failed read is not nothing new. Nothing new in what we watch is not the same as nothing changed. The tool does not read fire orders.",
    "record_url": "https://davelalande.com/camps/found/beaver-creek-campground-mt-44857n111373w.html"
   },
   {

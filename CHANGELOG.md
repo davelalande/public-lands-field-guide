@@ -1,6 +1,6 @@
 # Changelog
 
-Four skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.1`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.2.0`, and `plugin-v1.3.0` for the plugin.
+Four skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.1`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.2.0`, and `plugin-v1.3.1` for the plugin.
 
 ## Unreleased
 
@@ -8,6 +8,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 - tools.md: camp-record shelf life is 90 days, matching the server (review 15)
 
 ## Claude Code plugin
+
+### 1.3.1 (2026-12-09)
+- Free Camping Near a Town moves to 1.0.1 (below). The other skills are unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
 
 ### 1.3.0 (2026-12-09)
 - Play Dispersed 3D moves to 1.2.0 (below). The other skills are unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
@@ -42,6 +45,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 - New. One question, one short answer: "where can I camp for free near <town>?" The free camps on record within 25 miles, nearest first, each with its record link, source and record date; "unrecorded" for anything the record does not hold. For dates, water, roads or a whole trip it hands off to the Field Guide.
 - `scripts/near_town.py` (standard library, read-only) reads the same two addresses as the Field Guide's `aa.py town`. If no free camp is on record inside the radius it widens once to 50 miles.
 - 8 live checks.
+
+### 1.0.1 (2026-11-25)
+- A town written with its state is now found ("Bozeman, MT", "Sisters OR", "Moab, Utah", "West Yellowstone, Montana"). It used to answer "town not found" and ask for the state you had already given. A whole name that is itself a town, or a separate `--state`, still wins. 10 live checks (2 new).
 
 ## Play Dispersed 3D
 

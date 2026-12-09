@@ -11,7 +11,7 @@ Four free agent skills: **Free Camping Near a Town**, one short answer to "where
 | Free Camping Near a Town | "Where can I camp for free near <town>?" in one short answer | internet |
 | Public Lands Field Guide | "Plan the trip: where, and what do the records say?" | internet |
 | Overland Trip Kit | "Am I ready, and will my supplies last?" | nothing |
-| Play Dispersed 3D | "Can my AI and I play the free camping game together?" | a browser tab for a full trip; nothing for one Call |
+| Play Dispersed 3D | "Send me to the free camping game, and what can my AI do there?" | nothing |
 
 Each stands alone. You can install one, several, or all four, with or without the connector.
 
@@ -34,14 +34,14 @@ Anything bigger than that (dates, water, the road, a four-night plan) is handed 
 
 ## A 30-second look: Play Dispersed 3D
 
-You say: *"Make a Call in Dispersed 3D for me."* No browser needed. Your AI gets one decision from a checked run, picks a move, says why, and sends you a link that plays the run up to that moment and shows its choice beside the checked AI's (illustrative):
+You say: *"Send me to Dispersed 3D."* Your AI sends you a link to one of the two live free roads, Moser Road meadow (Montana) or Desert camp near Virgin (Utah), and tells you plainly what it can and cannot do (illustrative):
 
 ```
-Your Call: <the move your AI picked>. Its reason: <one line>.
-https://momatio.com/dispersed3d/?watch=<challenge>/<run>&at=<n>&call=1#c=<key>&by=claude
+Moser Road meadow, a free camp in Hyalite Canyon, Montana, is a good first drive.
+https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w
 ```
 
-For a whole trip, your AI plays in a browser tab you keep on screen, or by links from a seat you make at https://momatio.com/dispersed3d/agent/. You can take the wheel at any time.
+Dispersed 3D 2027 is played by you, in a browser, on desktop or phone. Agent play (state and act tools, seats, watching a run, Week challenges) belonged to the original Dispersed 3D and is paused. Today an agent can send a road link, read the list of roads at https://momatio.com/dispersed3d/2027/routes/index.json, and use the connector for real camp facts.
 
 ## A 30-second look: the Field Guide
 
@@ -85,9 +85,8 @@ It never says "enough," and it never says a trip is safe.
 | `.../references/` | The answer shape, honesty rules |
 | `.../checks/` | 8 live checks of the data path (needs internet) |
 | `skills/play-dispersed-3d/SKILL.md` | The game skill's instructions |
-| `.../scripts/call.py` | Makes the day's Call and its reveal link. Python 3.8+, standard library only, read-only |
-| `.../references/` | The three ways in, how a careful overlander plays |
-| `.../checks/` | 10 live read-only checks (never make a seat, a move or a submit) |
+| `.../references/` | What an agent can do today (send a road link, read the road list), how a careful overlander plays |
+| `.../checks/` | Live read-only checks (plain GET) that the road list and the docs match the live game |
 | `skills/public-lands-field-guide/SKILL.md` | The Field Guide's instructions |
 | `.../scripts/aa.py` | Read-only helper for the API and seven connector tools (trip check, rig math, posted orders, the recorded road, whose land, what changed, coverage). Python 3.8+, standard library only. Camps, forests, weather, fire, water near a point (springs, waterfalls, hot springs, lakes, reservoirs, rivers, creeks, fill points), the nearest recorded toilets (20,621), and resupply near a point: drinking water, showers, dump stations, fuel, groceries, propane |
 | `.../references/` | Order of work, honesty rules, tools, a before-you-go list, trip sheet, what you can ask, coverage, sources |
@@ -99,7 +98,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.0.0`, Public Lands Field Guide `1.5.1`, Overland Trip Kit `1.0.4`, Play Dispersed 3D `1.1.2`. Plugin `1.2.1`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.0.0`, Public Lands Field Guide `1.5.1`, Overland Trip Kit `1.0.4`, Play Dispersed 3D `1.2.0`. Plugin `1.3.0`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 

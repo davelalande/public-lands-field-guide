@@ -1,6 +1,6 @@
 # Play like a careful overlander
 
-The game rewards the habits a careful person keeps. Do them, and say them out loud in a line. The menu in `state().commands` decides what is possible; this only says how to choose.
+The game rewards the habits a careful person keeps. These are the habits to tell a person who is about to drive a road in Dispersed 3D 2027, or any real dirt road. Agent play of the game (the old state and menu tools) is paused in 2027, so this page is advice to share, not a way to play.
 
 ## Each time you look at the game
 
@@ -20,10 +20,6 @@ The game rewards the habits a careful person keeps. Do them, and say them out lo
 - **Mapped roads and spurs only.** Self Drive stays on them; keep it that way.
 - **Gas and water to spare.** Keep a margin to get back to town.
 - **Make camp before dark,** and leave it cleaner than you found it.
-
-## In the Week
-
-The Week (`?challenge=WEEKID-WORLD`) adds four moves, and the same habits apply. `ask`: walk over and ask the neighbor on the Target when they are leaving, politely, and report what they said as the game words it. `trade`: offer to swap sites only when you camped next door last night. `watch`: see who is on the Target before you decide. `tent`: put the tent up to hold your spot while you go to town, and take it down when the game's posted limit says so. Read `state().week` for the day, food and the rules; plan food and the weekend from those numbers, never from memory, and do not restart for a better score.
 
 ## What a good line sounds like
 

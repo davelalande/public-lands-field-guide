@@ -1,12 +1,16 @@
 # Changelog
 
-Four skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.3.0`, `trip-kit-v1.0.1`, `near-town-v1.0.0`, `play-dispersed-3d-v1.1.0`, and `plugin-v1.1.0` for the plugin.
+Four skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.1`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.2.0`, and `plugin-v1.3.0` for the plugin.
 
 ## Unreleased
 
+- Play Dispersed 3D 1.2.0 and plugin 1.3.0: the docs about the game are honest again (see the entries below). The tags for these two are made when this is pushed.
 - tools.md: camp-record shelf life is 90 days, matching the server (review 15)
 
 ## Claude Code plugin
+
+### 1.3.0 (2026-12-09)
+- Play Dispersed 3D moves to 1.2.0 (below). The other skills are unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
 
 ### 1.2.1 (2026-12-07)
 - The Field Guide moves to 1.5.1 and Play Dispersed 3D to 1.1.2: two live checks no longer fail for the wrong reason (Grok Bot review 14). The skills' wording is unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
@@ -40,6 +44,11 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 - 8 live checks.
 
 ## Play Dispersed 3D
+
+### 1.2.0 (2026-12-09)
+- Honest again after Dispersed 3D 2027 replaced the original game at the same address. Agent play (the state and act tools, the WebMCP tools, seat codes, watching a run, the Call, Week challenges) belonged to the original game and is paused; the skill no longer teaches it. Today it teaches what is true: send a person a `?route=` link to one of the two live free roads (Moser Road meadow, Montana; Desert camp near Virgin, Utah), read `2027/routes/index.json`, and use the connector for real camp facts.
+- `scripts/call.py` is removed: it only made links to the Call, which no longer works.
+- The live checks now test the live game with plain GET: the road list, each road link, the docs, llms.txt, the agent page, `features.json`, `ping.txt` and the connector's `game` tool. Check 10 (the current Week's file) is retired, because Weeks are paused and the newest listed is 2026-W49.
 
 ### 1.1.2 (2026-12-07)
 - Check 10 no longer fails on Mondays. Weeks start on Tuesday (US Central), so on a Monday or Tuesday the current ISO week may not be in `data/weeks/index.json` yet; the check then accepts the previous ISO week, and that week's file must still load (200). The day is read in US Central (UTC-6 where the time-zone database is missing). Found by Grok Bot review 14. SKILL.md and the scripts are unchanged.

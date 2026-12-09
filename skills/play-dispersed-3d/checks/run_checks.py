@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""run_checks.py - 10 live, read-only checks of the way into Dispersed 3D that this skill teaches.
+"""run_checks.py - live, read-only checks that this skill tells the truth about the LIVE Dispersed 3D 2027.
 
-These check OUR PATH (the game's public files, the seat page, scripts/call.py and the connector), not a language model.
-They never make a seat, never make a move and never submit to the leaderboard: every request is a plain GET of a public
-file, plus the connector's read-only tools/list and one_call. One fixed User-Agent. Python 3.8+, standard library only.
+Every check is a plain GET of a public file (plus the connector's read-only tools/list). Nothing makes a seat, a move or a
+submit, because none of those exist in 2027. One fixed User-Agent. Python 3.8+, standard library only.
 
-  python run_checks.py          run all 10
+  python run_checks.py          run all
   python run_checks.py c3 c7    run only those
-Exit code 0 = all passed, 1 = at least one failed.
+Exit code 0 = all passed (a retired check does not count), 1 = at least one failed.
+
+c10 (the current Week's file in data/weeks/index.json) is RETIRED: Weeks are paused in Dispersed 3D 2027, so the file is
+no longer expected to be current (the newest listed is 2026-W49). It is kept as a no-op so the numbering stays stable.
 """
-import contextlib
-import datetime as dt
-import importlib.util
-import io
 import json
 import os
 import re
@@ -22,16 +20,15 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CALL = os.path.join(HERE, "..", "scripts", "call.py")
+SKILL = os.path.normpath(os.path.join(HERE, ".."))
 GAME = "https://momatio.com/dispersed3d"
 MCP = "https://davelalande.com/mcp"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) play-dispersed-3d-checks/1.0.0"
-LINK_RE = re.compile(r"^https://momatio\.com/dispersed3d/\?watch=[^&]+&at=\d+&call=1#c=[^&]+&by=claude$")
-
-_spec = importlib.util.spec_from_file_location("call", CALL)
-call = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(call)
-call.UA = UA        # one fixed User-Agent for every request this file makes
+UA = "aa-skill/1 (+https://davelalande.com/skill/) play-dispersed-3d-checks/1.2.0"
+ROUTE_RE = re.compile(r"\?route=([A-Za-z0-9._-]+)")
+# Words that only the ORIGINAL game honored. The docs and the live agent pages must not teach them as working.
+REMOVED = ["D3.ai", "dispersed3d_state", "dispersed3d_menu", "dispersed3d_move", "dispersed3d_pack", "?ai=1",
+           "call=1", "?challenge=", "state().commands", "seat code", "makeSeat"]
+DOCS = ["SKILL.md", "references/ways-in.md", "references/careful-overlander.md"]
 
 _last = [0.0]
 
@@ -96,177 +93,127 @@ def rpc(method, params=None, session=None, version=None, notify=False, rid=1):
 
 def mcp_session():
     msg, sid = rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
-                                  "clientInfo": {"name": "aa-skill-checks", "version": "1.0.0"}})
+                                  "clientInfo": {"name": "aa-skill-checks", "version": "1.2.0"}})
     version = ((msg or {}).get("result") or {}).get("protocolVersion") or "2025-03-26"
     rpc("notifications/initialized", session=sid, version=version, notify=True)
     return sid, version
 
 
-def run_call(argv):
-    out, err = io.StringIO(), io.StringIO()
-    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-        code = call.main(argv)
-    return code, out.getvalue(), err.getvalue()
+def doc_text():
+    out = {}
+    for rel in DOCS:
+        with open(os.path.join(SKILL, rel), encoding="utf-8") as f:
+            out[rel] = f.read()
+    return out
 
 
-STATE = {}
-
-
-def today_call():
-    if "today" not in STATE:
-        STATE["date"] = dt.datetime.now(dt.timezone.utc).date().isoformat()
-        code, out, err = run_call(["today", "--json", "--date", STATE["date"]])
-        STATE["today"] = json.loads(out) if code == 0 else None
-        STATE["today_err"] = err
-    return STATE["today"]
+def routes():
+    s, d = get_json(GAME + "/2027/routes/index.json")
+    return s, ((d or {}).get("routes") or {}) if isinstance(d, dict) else {}
 
 
 def c1():
-    s, b = get(GAME + "/llms.txt")
-    t = b.decode("utf-8", "replace")
-    need = ["?ai=1", "D3.ai.state", "/agent/", "dispersed3d_state", "dispersed3d_menu", "dispersed3d_move", "dispersed3d_pack"]
-    missing = [n for n in need if n not in t]
-    return ([] if s == 200 and not missing else ["status %s, missing %s" % (s, missing)])
+    s, r = routes()
+    return [] if s == 200 and len(r) >= 2 else ["routes/index.json: status %s, %d roads" % (s, len(r))]
 
 
 def c2():
-    s, d = get_json(GAME + "/features.json")
-    fa = (d or {}).get("for_agents") or {}
-    return [] if s == 200 and fa.get("llms_txt") and fa.get("agent_page") else ["for_agents links missing (status %s)" % s]
+    # every road the docs link by ?route= is in the live list, and every live road is named in SKILL.md
+    s, r = routes()
+    if s != 200:
+        return ["routes/index.json: status %s" % s]
+    docs = doc_text()
+    named = set()
+    for text in docs.values():
+        named.update(ROUTE_RE.findall(text))
+    bad = ["docs name road %s, not in the live list" % x for x in sorted(named) if x not in r]
+    bad += ["live road %s is not in SKILL.md" % x for x in sorted(r) if x not in docs["SKILL.md"]]
+    return bad
 
 
 def c3():
-    s, _ = get(GAME + "/agent/")
-    return [] if s == 200 else ["status %s" % s]
+    s, r = routes()
+    bad = []
+    for rid in r:
+        s2, b = get("%s/?route=%s" % (GAME, rid))
+        t = b.decode("utf-8", "replace")
+        if s2 != 200 or "/dispersed3d/2027/" not in t:
+            bad.append("%s: status %s, no 2027 base" % (rid, s2))
+    return bad
 
 
 def c4():
-    s, d = get_json(GAME + "/seat/health")
-    return [] if s == 200 and isinstance(d, dict) and d.get("ok") is True else ["status %s, ok=%r" % (s, (d or {}).get("ok"))]
+    bad = []
+    for rel, text in doc_text().items():
+        hits = [w for w in REMOVED if w in text]
+        if hits:
+            bad.append("%s still teaches %s" % (rel, hits))
+    return bad
 
 
 def c5():
-    s, d = get_json(GAME + "/api/challenges")
-    ch = (d or {}).get("challenges") or []
-    return [] if s == 200 and any(c.get("runs", 0) > 0 for c in ch) else ["no challenge with runs (status %s)" % s]
+    s, b = get(GAME + "/llms.txt")
+    t = b.decode("utf-8", "replace")
+    if s != 200:
+        return ["llms.txt status %s" % s]
+    hits = [w for w in REMOVED if w in t]
+    return ["live llms.txt still teaches %s" % hits] if hits else []
 
 
 def c6():
-    t = today_call()
-    if not t:
-        return ["call.py today gave nothing: %s" % STATE.get("today_err", "").strip()]
-    s, d = get_json("%s/data/replays/%s/%s.calls.json" % (GAME, t["challenge"], t["run"]))
-    ok_turns = [x for x in (d or {}).get("turns", []) if x.get("call_ok") is True]
-    if s == 200 and (d or {}).get("format") == "d3-calls-1" and ok_turns:
-        return []
-    return ["calls.json: status %s, format %r, %d call_ok turns" % (s, (d or {}).get("format"), len(ok_turns))]
+    s, b = get(GAME + "/agent/")
+    t = b.decode("utf-8", "replace")
+    if s != 200:
+        return ["/agent/ status %s" % s]
+    bad = [w for w in ("makeSeat", "Make your seat", "seat message") if w in t]
+    if not ROUTE_RE.search(t):
+        bad.append("no ?route= link on the page")
+    return ["agent page: %s" % bad] if bad else []
 
 
 def c7():
-    t = today_call()
-    if not t:
-        return ["call.py today gave nothing"]
-    sid, ver = mcp_session()
-    msg, _ = rpc("tools/call", {"name": "one_call", "arguments": {}}, session=sid, version=ver, rid=2)
-    res = (msg or {}).get("result") or {}
-    obj = res.get("structuredContent")
-    if not isinstance(obj, dict):
-        for item in res.get("content") or []:
-            if item.get("type") == "text":
-                try:
-                    obj = json.loads(item["text"])
-                except ValueError:
-                    obj = None
-                break
-    if not isinstance(obj, dict) or "challenge" not in obj:
-        return ["one_call gave no Call: %s" % json.dumps(msg)[:200]]
-    m = re.search(r"&at=(\d+)&call=1", (obj.get("how_to_reveal") or {}).get("url_pattern", ""))
-    mine = (t["challenge"], str(t["run"]), t["turn"])
-    theirs = (obj["challenge"], str(obj["run"]), int(m.group(1)) if m else None)
-    if mine != theirs:
-        return ["call.py says %s, the connector says %s" % (mine, theirs)]
-    if obj.get("same_call_for_everyone_on") != STATE["date"]:
-        return ["the connector's day is %s, call.py used %s" % (obj.get("same_call_for_everyone_on"), STATE["date"])]
-    return []
+    s, d = get_json(GAME + "/features.json")
+    fa = (d or {}).get("for_agents") or {}
+    if s != 200 or not fa.get("llms_txt") or not fa.get("agent_page"):
+        return ["for_agents links missing (status %s)" % s]
+    text = json.dumps(fa)
+    hits = [w for w in REMOVED if w in text]
+    if "paused" not in text.lower():
+        hits.append("no 'paused' note in for_agents")
+    return ["features.json for_agents: %s" % hits] if hits else []
 
 
 def c8():
-    t = today_call()
-    if not t:
-        return ["call.py today gave nothing"]
-    code, out, err = run_call(["link", "--challenge", t["challenge"], "--run", t["run"], "--at", str(t["turn"]),
-                               "--pick", t["menu"][0]["key"], "--by", "claude"])
-    link = out.strip()
-    bad = []
-    if code != 0 or not LINK_RE.match(link):
-        bad.append("link %r (exit %s %s)" % (link, code, err.strip()))
-    # the output must never carry what the checked AI picked, its key or its reason
-    code2, out2, _ = run_call(["today", "--json", "--date", STATE["date"]])
-    for word in ("picked", "pick_key", "\"why\""):
-        if word in out2:
-            bad.append("call.py today printed %s" % word)
-    return bad
+    s, _ = get(GAME + "/2027/ping.txt")
+    return [] if s == 200 else ["ping.txt status %s" % s]
 
 
 def c9():
     sid, ver = mcp_session()
     msg, _ = rpc("tools/list", {}, session=sid, version=ver, rid=3)
     names = {t.get("name") for t in ((msg or {}).get("result") or {}).get("tools", [])}
-    if "game" in names:        # the connector's one game tool (12/5); the old three names still answer but are no longer listed
-        return []
-    missing = [n for n in ("one_call", "game_leaderboard", "trip_status") if n not in names]
-    return [] if not missing else ["tools/list is missing %s" % missing]
-
-
-def central_today():
-    """Today's date in US Central (weeks are Tuesday-anchored there). Falls back to UTC-6 where tzdata is missing."""
-    try:
-        from zoneinfo import ZoneInfo
-        return dt.datetime.now(ZoneInfo("America/Chicago")).date()
-    except Exception:
-        return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=-6)).date()
+    return [] if "game" in names else ["tools/list does not name the game tool"]
 
 
 def c10():
-    # Weeks start on Tuesday (US Central), so on a Monday (and early Tuesday) the current ISO week may not be
-    # published yet. Then the previous ISO week is accepted. Its file must still load (200).
-    today = central_today()
-    s, d = get_json(GAME + "/data/weeks/index.json")
-    weeks = (d or {}).get("weeks", []) if isinstance(d, dict) else []
-
-    def find(day):
-        y, w, _ = day.isocalendar()
-        wid = "%d-W%02d" % (y, w)
-        return wid, [x for x in weeks if x.get("id") == wid]
-
-    wid, ent = find(today)
-    if s == 200 and not (ent and ent[0].get("worlds")) and today.weekday() in (0, 1):   # Monday, Tuesday
-        wid, ent = find(today - dt.timedelta(days=7))
-    if s != 200 or not ent or not ent[0].get("worlds"):
-        return ["%s is not in data/weeks/index.json (status %s)" % (wid, s)]
-    bad = []
-    for world in ent[0]["worlds"]:
-        s2, d2 = get_json("%s/data/weeks/%s/%s.json" % (GAME, wid, world))
-        if s2 != 200 or not isinstance(d2, dict):
-            bad.append("%s/%s.json: status %s" % (wid, world, s2))
-    return bad
+    return None      # RETIRED: Weeks are paused in Dispersed 3D 2027. Kept so the numbers stay stable.
 
 
-CHECKS = [("c1", "llms.txt answers 200 and holds ?ai=1, D3.ai.state, /agent/ and the four tool names", c1),
-          ("c2", "features.json holds both for_agents links", c2),
-          ("c3", "/dispersed3d/agent/ answers 200", c3),
-          ("c4", "/dispersed3d/seat/health answers 200", c4),
-          ("c5", "/dispersed3d/api/challenges lists a challenge with runs", c5),
-          ("c6", "a calls.json reads as d3-calls-1 with a call_ok turn", c6),
-          ("c7", "call.py today matches the connector's one_call (challenge, run, turn)", c7),
-          ("c8", "call.py link output matches the link pattern and shows no pick", c8),
-          ("c9", "the connector's tools/list names the game tool (game, or the older one_call, game_leaderboard, trip_status)", c9),
-          ("c10", "the current ISO week's file (on a Monday or Tuesday, the previous week's if the new one is not out yet) is in data/weeks/index.json and loads (200)", c10)]
+CHECKS = [("c1", "2027/routes/index.json loads and lists at least two roads", c1),
+          ("c2", "every ?route= id in the docs is in the live list, and every live road is in SKILL.md", c2),
+          ("c3", "each road's ?route= link answers 200 with the 2027 page", c3),
+          ("c4", "the docs claim none of the removed features (state/act tools, seat codes, ?watch Calls, ?challenge= Weeks)", c4),
+          ("c5", "the live llms.txt teaches none of the removed features", c5),
+          ("c6", "the live /agent/ page has no seat flow and links a ?route= road", c6),
+          ("c7", "features.json for_agents keeps both links and says agent play is paused", c7),
+          ("c8", "2027/ping.txt answers 200 (plays are counted)", c8),
+          ("c9", "the connector's tools/list names the game tool", c9),
+          ("c10", "RETIRED: the current Week's file (Weeks are paused in 2027)", c10)]
 
 
 def main():
     want = set(sys.argv[1:])
-    passed, failed = 0, []
+    passed, failed, retired = 0, [], 0
     for cid, label, fn in CHECKS:
         if want and cid not in want:
             continue
@@ -274,13 +221,16 @@ def main():
             problems = fn()
         except Exception as e:
             problems = ["%s: %s" % (type(e).__name__, e)]
-        if problems:
+        if problems is None:
+            retired += 1
+            print("SKIP %s  %s" % (cid, label))
+        elif problems:
             failed.append(cid)
             print("FAIL %s  %s\n     %s" % (cid, label, "; ".join(problems)))
         else:
             passed += 1
             print("PASS %s  %s" % (cid, label))
-    print("\n%d passed, %d failed." % (passed, len(failed)))
+    print("\n%d passed, %d failed, %d retired." % (passed, len(failed), retired))
     sys.exit(1 if failed else 0)
 
 

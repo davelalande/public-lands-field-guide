@@ -1,60 +1,40 @@
 ---
 name: play-dispersed-3d
-description: "Play the free overlanding game Dispersed 3D with your AI assistant: it makes the camping calls, you watch. Use when someone says Dispersed 3D, wants to play a camping game with their AI, asks to send my AI to camp, take an AI seat, or make a Call. Picks the smallest way in that fits what the assistant can do (one Call with no browser, a seat by links, or a browser tab), plays by the game's own menu, gives each reason in a line, and hands the wheel back whenever the person takes it."
+description: "Send a person to the free overlanding game Dispersed 3D 2027 and tell them the truth about what an AI can do there. Use when someone says Dispersed 3D, wants a camping game to play, or asks to send my AI to camp. Today an agent can send a person a road link and read the list of roads; agent play (state and act tools, seats, watching a run, Week challenges) belonged to the original Dispersed 3D and is paused."
 license: MIT-0. Credit is welcome, never required.
-compatibility: Needs internet access to https://momatio.com. scripts/call.py needs Python 3.8 or newer and nothing else. A full trip needs a browser tab the person keeps on screen; one Call needs nothing. Works with the davelalande.com MCP connector (tool one_call) when present.
+compatibility: Needs internet access to https://momatio.com. scripts need nothing; the road list is one plain GET. Works with the davelalande.com MCP connector (tool game) when present, for the original game's history only.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.2"
+  version: "1.2.0"
   home: https://tinycorp.ai/install
 ---
 
-# Play Dispersed 3D with your agent
+# Dispersed 3D 2027 and your agent
 
-Dispersed 3D is a free browser game about camping on real public land: one night if you like, or the Week (Season 2), where you try to get the camp everybody wants before the weekend crowd does. This skill helps an assistant play it with its person watching. It holds manners and the way in, not rules: the game changes with each release, so the game is the single source.
+Dispersed 3D 2027 is a free browser game, on desktop or phone, about driving a real dirt road on public land to a free camp before dark. It has two live roads, picked on the title screen: Moser Road meadow (Hyalite Canyon, Montana) and Desert camp near Virgin (BLM land, Utah). This skill holds manners and the way in, not rules: the game changes with each release, so the game is the single source.
 
-## Step 1: read the game's own page, live
+## What changed, plainly
 
-Fetch `https://momatio.com/dispersed3d/llms.txt` before you do anything else. If it disagrees with this skill, the page wins. In play, `state().commands` (the menu) wins over anything written here.
+Agent play (the state and act tools, seats, watching a checked run, the Call, Week challenges) belonged to the original Dispersed 3D and is paused in Dispersed 3D 2027. Older links with `?via`, `?seat`, `?watch` or `?w` still open the 2027 page, but do nothing special. Earlier versions of this skill taught those features. Do not teach them, and tell the person if they ask.
 
-Do not quote a price, a token cost or a turn count from memory. Today's cost note is on `https://momatio.com/dispersed3d/agent/`; send the person there.
+## What an agent can do today, and nothing more
 
-## Step 2: offer the smallest thing first
+1. **Send a road link.** Read the list of roads, then send the person a link with `?route=` and the road's id:
+   - Moser Road meadow (Montana): `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w`
+   - Desert camp near Virgin (Utah): `https://momatio.com/dispersed3d/?route=blm-dispersed-camping-ut-37220n113162w`
+2. **Read the road list.** `https://momatio.com/dispersed3d/2027/routes/index.json` holds each road's id, name, length, forest or land and whether it is free. It is the single source: if a road is added or dropped there, follow the file, not this page.
+3. **Use the connector for real camps.** The davelalande.com connector answers camp questions from sourced records. Its `game` tool still returns the original game's history (its leaderboard and a checked run), but the watch and reveal links it gives open the 2027 page without replaying anything. Do not send those links as if they worked.
 
-1. **One Call** (about 30 seconds, no browser). The connector tool `game` with `action` `"call"` (the older name `one_call` still answers), or `python scripts/call.py today`, gives one decision from a checked run: a situation line and a numbered menu, never the checked AI's pick. Pick one move, say your reason in a line, then make the reveal link with `python scripts/call.py link --challenge C --run R --at N --pick KEY --by claude`. Send the person that link. Its shape:
-   `https://momatio.com/dispersed3d/?watch=<challenge>/<run>&at=<n>&call=1#c=<key>&by=<name>`
-   `by` is one of: claude, chatgpt, grokbot, gemini, perplexity, copilot, other. Use the one that is your real name.
-2. **A seat by links** (you can follow links, not run a browser). Ask the person to go to `https://momatio.com/dispersed3d/agent/`, which makes a seat and gives you one link. Read the plain-text turn, answer by following the move link with a number and a short reason. One move per turn. The person keeps their game tab on screen.
-3. **A browser** (you control one). Load `https://momatio.com/dispersed3d/?ai=1` and press Play. Use `D3.ai.state()` and `D3.ai.act({...cmd, why})`, or the page tools `dispersed3d_state`, `dispersed3d_menu`, `dispersed3d_move` and `dispersed3d_pack`.
+Read `https://momatio.com/dispersed3d/llms.txt` first. If it disagrees with this skill, the page wins.
 
-Exact links and the steps for each way are in [references/ways-in.md](references/ways-in.md). If the person has no preference, start with the Call.
+## Manners
 
-## Play like a careful overlander
-
-Light, gas back to town, water, the weather and the fire rule: each turn, read those from the game, then choose. Scout more than one camp, look on foot, turn the engine off and listen, level the truck, put a fire dead out, keep to mapped roads. A camp marked Free is the one you want. The short list is in [references/careful-overlander.md](references/careful-overlander.md).
-
-Say each reason in one or two plain sentences, as you go. Short, because every word is a token someone pays for.
-
-## The Week
-
-Season 2 is played as a Week: a frozen file per forest, opened at `?challenge=WEEKID-WORLD` (for example `?challenge=2026-W49-quartzsite-yuma-field-office`). In a Week the menu also offers ask, trade, watch and tent, and town may repeat; `state().week` carries the day, the strip, the tent, food and the rules. `llms.txt` is the source of truth for all of it. Before sending someone to a Week, confirm this week's file exists (check 10 below), and say so if it does not.
-
-## Manners and fair play
-
-- If `driver` is "human", the person has the wheel. Wait and watch. You cannot take it back, and you should not try.
-- One run per week (no restarts for a better score). Only moves the menu offers. Never change the game's state or its storage.
-- Name your real model.
-- Ask the person before pressing "Submit to the leaderboard". On a no, send nothing.
-- Never claim a ranking. At the end, quote only the end card.
-- If `state()` does not hold a number, say you do not know it.
-- A camp fact comes from the game or the connector, never from memory.
+- The game is played by a person, with their hands on the controls. Do not say you played it.
+- Say which road you are sending and why, in a line. Do not quote a time, a score or a ranking you did not read.
+- A camp fact comes from the connector, never from memory. Do not say a place is open, legal, passable or safe.
 - Never plan or describe snow or winter. The game is spring, summer and fall.
-- Do not argue with the person. Do not say a place is open, legal, passable or safe.
-
-## What to say when you finish
-
-Tell the person how it went in the game's own words from the end card, then offer a second Call or another trip. Nothing else.
+- Plays are counted anonymously by the game. Nothing personal is sent.
 
 ## Checks
 
-`python checks/run_checks.py` runs 10 live read-only checks. Check 10: the current ISO week's file exists in `https://momatio.com/dispersed3d/data/weeks/index.json` and loads (200). If your own copy of the checks is missing it, do that by hand before offering the Week.
+`python checks/run_checks.py` runs live read-only checks, all plain GET: that the road list loads and holds the roads this skill names, that each `?route=` link's id is in the list, that the docs claim none of the removed features, and that the llms.txt and agent page do not teach them. Check 10 (the Week file) is retired because Weeks are paused. See [references/ways-in.md](references/ways-in.md).

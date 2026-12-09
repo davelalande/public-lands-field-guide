@@ -1,40 +1,70 @@
 ---
 name: play-dispersed-3d
-description: "Send a person to the free overlanding game Dispersed 3D 2027 and tell them the truth about what an AI can do there. Use when someone says Dispersed 3D, wants a camping game to play, or asks to send my AI to camp. Today an agent can send a person a road link and read the list of roads; agent play (state and act tools, seats, watching a run, Week challenges) belonged to the original Dispersed 3D and is paused."
+description: "Drive the free overlanding game Dispersed 3D 2027, or send a person to it, and tell them the truth about what you did. Use when someone says Dispersed 3D, wants a camping game to play, or asks to send my AI to camp. An agent opens a road with ?ai=1, reads window.D3.state() and steers with window.D3.act(). Seats, watch links and Week challenges belonged to the original game and are still paused."
 license: MIT-0. Credit is welcome, never required.
-compatibility: Needs internet access to https://momatio.com. scripts need nothing; the road list is one plain GET. Works with the davelalande.com MCP connector (tool game) when present, for the original game's history only.
+compatibility: Needs a browser that can open https://momatio.com (an agent that drives needs a page it can run JavaScript in, or WebMCP). The road list is one plain GET. Works with the davelalande.com MCP connector for real camp facts.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.2.0"
+  version: "1.3.0"
   home: https://tinycorp.ai/install
 ---
 
 # Dispersed 3D 2027 and your agent
 
-Dispersed 3D 2027 is a free browser game, on desktop or phone, about driving a real dirt road on public land to a free camp before dark. It has two live roads, picked on the title screen: Moser Road meadow (Hyalite Canyon, Montana) and Desert camp near Virgin (BLM land, Utah). This skill holds manners and the way in, not rules: the game changes with each release, so the game is the single source.
-
-## What changed, plainly
-
-Agent play (the state and act tools, seats, watching a checked run, the Call, Week challenges) belonged to the original Dispersed 3D and is paused in Dispersed 3D 2027. Older links with `?via`, `?seat`, `?watch` or `?w` still open the 2027 page, but do nothing special. Earlier versions of this skill taught those features. Do not teach them, and tell the person if they ask.
-
-## What an agent can do today, and nothing more
-
-1. **Send a road link.** Read the list of roads, then send the person a link with `?route=` and the road's id:
-   - Moser Road meadow (Montana): `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w`
-   - Desert camp near Virgin (Utah): `https://momatio.com/dispersed3d/?route=blm-dispersed-camping-ut-37220n113162w`
-2. **Read the road list.** `https://momatio.com/dispersed3d/2027/routes/index.json` holds each road's id, name, length, forest or land and whether it is free. It is the single source: if a road is added or dropped there, follow the file, not this page.
-3. **Use the connector for real camps.** The davelalande.com connector answers camp questions from sourced records. Its `game` tool still returns the original game's history (its leaderboard and a checked run), but the watch and reveal links it gives open the 2027 page without replaying anything. Do not send those links as if they worked.
+Dispersed 3D 2027 is a free browser game, on desktop or phone, about driving a real dirt road on public land to a free camp before dark. A person plays it, or an agent drives it through a small hook. This skill holds the loop and the manners, not the rules: the game changes with each release, so the game is the single source.
 
 Read `https://momatio.com/dispersed3d/llms.txt` first. If it disagrees with this skill, the page wins.
 
+## Turn the hook on
+
+Add `?ai=1` to the game's address. The page then has `window.D3` with two functions, `state()` and `act()`. A browser with WebMCP also gets two page tools, `dispersed3d_state` and `dispersed3d_drive`. Without `?ai=1` none of it exists.
+
+The three free roads (each link already has `&ai=1`):
+- Moser Road meadow, Hyalite Canyon, Montana: `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w&ai=1`
+- Desert camp near Virgin, BLM land, Utah: `https://momatio.com/dispersed3d/?route=blm-dispersed-camping-ut-37220n113162w&ai=1`
+- Scaddan Wash, BLM land near Quartzsite, Arizona: `https://momatio.com/dispersed3d/?route=scaddan-wash-camping-area-az-33661n114168w&ai=1`
+
+The list of roads (id, name, length, free or not) is `https://momatio.com/dispersed3d/2027/routes/index.json`. If a road is added or dropped there, follow the file.
+
+## Read the truck
+
+`window.D3.state()` returns: the road (id, name, length_m, progress 0 to 1, `turn_deg` and `turn_far_deg`, how far to turn to face the road 20 m and 50 m ahead, positive is right), the truck (speed_mph, heading_deg, off_road), `daylight_left_min` and `phase` (day, golden, dusk, dark), the camp (reached, distance_m, arrived_at), `status` (title, driving, camp, dark), `driver` (agent or human) and `controls` (what act accepts right now).
+
+## Drive it
+
+`window.D3.act({drive, steer, back_on_road, start, route, why})`. Every key is optional. It answers `{ok, said}`.
+- `start: true` begins the timed run from the title (or runs it again after camp). `route: "<road id>"` picks a road at the title; the page reloads, so keep `?ai=1`.
+- `drive`: `go` (accelerate), `slow` (a steady pace, about 9 mph on the flat), `creep` (no pedal, the idle creep of about 3 mph, the way to roll into camp) or `stop` (hold the brake).
+- `steer`: -1 (left) to 1 (right). Out-of-range numbers are clamped and the answer says so.
+- `back_on_road: true` tows the truck back to the road. It costs a little daylight.
+- `why`: one short sentence of reasoning.
+
+A go, slow or steer order lapses to the idle creep after 8 seconds, so keep sending. At most 10 acts a second.
+
+## The loop
+
+1. Start the run (`start: true`).
+2. About five times a second, read `state()`.
+3. Steer by `turn_deg` divided by about 20. Go while the road ahead is straight; slow down when `turn_far_deg` is large.
+4. Inside 70 m of camp, `creep`, and `stop` if you are over about 4 mph. You make camp within 30 m and under about 5 mph: `status` becomes `camp` and `camp.arrived_at` says when.
+5. If the truck is off the road and not moving, send `back_on_road`.
+
+## A person comes first
+
+Any real key press, touch or mouse press pauses you for 5 seconds. `driver` says `human`, `act` answers `ok:false`, and your input is ignored, not saved. Wait, then try again. Never fight the person for the wheel.
+
 ## Manners
 
-- The game is played by a person, with their hands on the controls. Do not say you played it.
-- Say which road you are sending and why, in a line. Do not quote a time, a score or a ranking you did not read.
-- A camp fact comes from the connector, never from memory. Do not say a place is open, legal, passable or safe.
+- Say who drove. If you drove, say you did, and quote only a time you read from `state()`. If a person drove, do not say you played.
+- Say which road you are sending or driving, and why, in a line. Quote no time, score or ranking you did not read.
+- A camp fact comes from the connector at davelalande.com/mcp, never from memory. Do not say a place is open, legal, passable or safe. Its `game` tool still answers with the original game's history only.
 - Never plan or describe snow or winter. The game is spring, summer and fall.
-- Plays are counted anonymously by the game. Nothing personal is sent.
+- Plays are counted anonymously, and agent plays separately. Nothing personal is sent. The hook moves the truck only through the pedals and steering a person has; it cannot set position, speed or the clock.
+
+## Still paused
+
+Seats, watch links, the Call and Week challenges belonged to the original Dispersed 3D. Old links with `?via`, `?seat`, `?watch` or `?w` open the 2027 page and do nothing special. Do not teach them.
 
 ## Checks
 
-`python checks/run_checks.py` runs live read-only checks, all plain GET: that the road list loads and holds the roads this skill names, that each `?route=` link's id is in the list, that the docs claim none of the removed features, and that the llms.txt and agent page do not teach them. Check 10 (the Week file) is retired because Weeks are paused. See [references/ways-in.md](references/ways-in.md).
+`python checks/run_checks.py` runs live read-only checks, all plain GET: that the road list loads and holds the three roads this skill names, that each `?route=` link opens the 2027 page, that llms.txt, the agent page and features.json describe the `?ai=1` hook, and that the docs claim none of the paused features. See [references/ways-in.md](references/ways-in.md).

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """run_checks.py - live, read-only checks that this skill tells the truth about the LIVE Dispersed 3D 2027.
 
-Every check is a plain GET of a public file (plus the connector's read-only tools/list). Nothing makes a seat, a move or a
-submit, because none of those exist in 2027. One fixed User-Agent. Python 3.8+, standard library only.
+Every check is a plain GET of a public file (plus the connector's read-only tools/list). Nothing drives the truck, makes a
+seat or submits anything; the ?ai=1 hook is checked by reading what the docs say about it. One fixed User-Agent. Python 3.8+, standard library only.
 
   python run_checks.py          run all
   python run_checks.py c3 c7    run only those
@@ -23,11 +23,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.normpath(os.path.join(HERE, ".."))
 GAME = "https://momatio.com/dispersed3d"
 MCP = "https://davelalande.com/mcp"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) play-dispersed-3d-checks/1.2.0"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) play-dispersed-3d-checks/1.3.0"
 ROUTE_RE = re.compile(r"\?route=([A-Za-z0-9._-]+)")
 # Words that only the ORIGINAL game honored. The docs and the live agent pages must not teach them as working.
-REMOVED = ["D3.ai", "dispersed3d_state", "dispersed3d_menu", "dispersed3d_move", "dispersed3d_pack", "?ai=1",
+# (The 2027 hook is window.D3.state() / act() behind ?ai=1 and the tools dispersed3d_state / dispersed3d_drive: those are allowed.)
+REMOVED = ["D3.ai", "dispersed3d_menu", "dispersed3d_move", "dispersed3d_pack",
            "call=1", "?challenge=", "state().commands", "seat code", "makeSeat"]
+HOOK = ["?ai=1", "window.D3", "dispersed3d_state", "dispersed3d_drive"]
 DOCS = ["SKILL.md", "references/ways-in.md", "references/careful-overlander.md"]
 
 _last = [0.0]
@@ -93,7 +95,7 @@ def rpc(method, params=None, session=None, version=None, notify=False, rid=1):
 
 def mcp_session():
     msg, sid = rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
-                                  "clientInfo": {"name": "aa-skill-checks", "version": "1.2.0"}})
+                                  "clientInfo": {"name": "aa-skill-checks", "version": "1.3.0"}})
     version = ((msg or {}).get("result") or {}).get("protocolVersion") or "2025-03-26"
     rpc("notifications/initialized", session=sid, version=version, notify=True)
     return sid, version
@@ -157,7 +159,8 @@ def c5():
     if s != 200:
         return ["llms.txt status %s" % s]
     hits = [w for w in REMOVED if w in t]
-    return ["live llms.txt still teaches %s" % hits] if hits else []
+    hits += ["missing %s" % w for w in HOOK if w not in t]
+    return ["live llms.txt: %s" % hits] if hits else []
 
 
 def c6():
@@ -166,6 +169,8 @@ def c6():
     if s != 200:
         return ["/agent/ status %s" % s]
     bad = [w for w in ("makeSeat", "Make your seat", "seat message") if w in t]
+    if "ai=1" not in t:
+        bad.append("no ?ai=1 mention")
     if not ROUTE_RE.search(t):
         bad.append("no ?route= link on the page")
     return ["agent page: %s" % bad] if bad else []
@@ -178,8 +183,9 @@ def c7():
         return ["for_agents links missing (status %s)" % s]
     text = json.dumps(fa)
     hits = [w for w in REMOVED if w in text]
-    if "paused" not in text.lower():
-        hits.append("no 'paused' note in for_agents")
+    hits += ["no %s in for_agents" % w for w in ("?ai=1", "dispersed3d_drive") if w not in text]
+    if not fa.get("hook"):
+        hits.append("no hook block in for_agents")
     return ["features.json for_agents: %s" % hits] if hits else []
 
 
@@ -202,10 +208,10 @@ def c10():
 CHECKS = [("c1", "2027/routes/index.json loads and lists at least two roads", c1),
           ("c2", "every ?route= id in the docs is in the live list, and every live road is in SKILL.md", c2),
           ("c3", "each road's ?route= link answers 200 with the 2027 page", c3),
-          ("c4", "the docs claim none of the removed features (state/act tools, seat codes, ?watch Calls, ?challenge= Weeks)", c4),
-          ("c5", "the live llms.txt teaches none of the removed features", c5),
-          ("c6", "the live /agent/ page has no seat flow and links a ?route= road", c6),
-          ("c7", "features.json for_agents keeps both links and says agent play is paused", c7),
+          ("c4", "the docs claim none of the removed features (old D3.ai tools, seat codes, ?watch Calls, ?challenge= Weeks)", c4),
+          ("c5", "the live llms.txt teaches the ?ai=1 hook and none of the removed features", c5),
+          ("c6", "the live /agent/ page has no seat flow, mentions ?ai=1 and links a ?route= road", c6),
+          ("c7", "features.json for_agents keeps both links and describes the ?ai=1 hook", c7),
           ("c8", "2027/ping.txt answers 200 (plays are counted)", c8),
           ("c9", "the connector's tools/list names the game tool", c9),
           ("c10", "RETIRED: the current Week's file (Weeks are paused in 2027)", c10)]

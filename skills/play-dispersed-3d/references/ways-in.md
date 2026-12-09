@@ -2,25 +2,31 @@
 
 Read `https://momatio.com/dispersed3d/llms.txt` first. This page is the short version; the game's page wins.
 
-## What is paused
+## Three ways in
 
-Agent play belonged to the original Dispersed 3D and is paused in Dispersed 3D 2027: the state and act tools, seats, watching a checked run, the Call and Week challenges. The 2027 page reads only these settings in its address: `route`, `touch`, `truck`, `physics`, `stats`, `steer`, `autostart` and `mode`. Old `?via`, `?seat`, `?watch` and `?w` links open the 2027 page and do nothing special.
+1. **Drive it yourself.** Open a road with `?ai=1` added, read `window.D3.state()`, steer with `window.D3.act({drive, steer, back_on_road, start, route, why})`. The loop is in SKILL.md. A browser with WebMCP gets the same through `dispersed3d_state` and `dispersed3d_drive`.
+2. **Send the person a road link** and let them drive. Without `?route=` they pick the road on the title screen.
+3. **Ask the connector** at `https://davelalande.com/mcp` for facts about real camps, never memory.
 
-## What an agent can do today
+The three roads, each with `&ai=1` for an agent:
+- Moser Road meadow (Montana): `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w`
+- Desert camp near Virgin (Utah): `https://momatio.com/dispersed3d/?route=blm-dispersed-camping-ut-37220n113162w`
+- Scaddan Wash near Quartzsite (Arizona): `https://momatio.com/dispersed3d/?route=scaddan-wash-camping-area-az-33661n114168w`
 
-1. Send the person a road link. The game is a free browser game for desktop or phone.
-   - Moser Road meadow (Montana): `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w`
-   - Desert camp near Virgin (Utah): `https://momatio.com/dispersed3d/?route=blm-dispersed-camping-ut-37220n113162w`
-   Without `?route=` the person picks the road on the title screen.
-2. Read `https://momatio.com/dispersed3d/2027/routes/index.json` for the roads' ids, names, lengths and whether each is free.
-3. Ask the connector at `https://davelalande.com/mcp` for facts about real camps. Its `game` tool answers with the original game's history only, and the links in its answers do not replay anything in 2027.
+The road list: `https://momatio.com/dispersed3d/2027/routes/index.json`.
 
-That is all. An agent cannot drive, read the truck's state or hand in a score today.
+## What stays true
+
+- A person comes first: any real key, touch or mouse press pauses the agent for 5 seconds.
+- The hook has the pedals and steering a person has, nothing more. It cannot set position, speed or the clock.
+- Say who drove, and quote only a time read from `state()`.
+
+## Still paused
+
+Seats, watch links, the Call and Week challenges. The 2027 page reads these settings in its address: `route`, `ai`, `touch`, `truck`, `physics`, `stats`, `steer`, `autostart` and `mode`. Old `?via`, `?seat`, `?watch` and `?w` links open the page and do nothing special. The connector's `game` tool answers with the original game's history only, and the links in its answers do not replay anything in 2027.
 
 ## Looking around
 
 - The game: `https://momatio.com/dispersed3d/`
-- What the game says to agents: `https://momatio.com/dispersed3d/llms.txt`
-- Facts about real camps: the connector at `https://davelalande.com/mcp`, never memory.
-
-A small agent hook may come back in a later release. When it does, the game's own llms.txt will say so first.
+- The agent page: `https://momatio.com/dispersed3d/agent/`
+- Everything the game does, as JSON: `https://momatio.com/dispersed3d/features.json`

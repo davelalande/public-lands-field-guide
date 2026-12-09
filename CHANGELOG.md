@@ -1,13 +1,15 @@
 # Changelog
 
-Four skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.1`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.2.0`, and `plugin-v1.3.1` for the plugin.
+Four skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.1`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.3.0`, and `plugin-v1.4.0` for the plugin.
 
 ## Unreleased
 
-- Play Dispersed 3D 1.2.0 and plugin 1.3.0: the docs about the game are honest again (see the entries below). The tags for these two are made when this is pushed.
 - tools.md: camp-record shelf life is 90 days, matching the server (review 15)
 
 ## Claude Code plugin
+
+### 1.4.0 (2026-12-09)
+- Play Dispersed 3D moves to 1.3.0 (below). The other skills are unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
 
 ### 1.3.1 (2026-12-09)
 - Free Camping Near a Town moves to 1.0.1 (below). The other skills are unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
@@ -50,6 +52,9 @@ Four skills live in this repo, each with its own version (the `metadata.version`
 - A town written with its state is now found ("Bozeman, MT", "Sisters OR", "Moab, Utah", "West Yellowstone, Montana"). It used to answer "town not found" and ask for the state you had already given. A whole name that is itself a town, or a separate `--state`, still wins. 10 live checks (2 new).
 
 ## Play Dispersed 3D
+
+### 1.3.0 (2026-12-09)
+- Agent play is back in Dispersed 3D 2027, and the skill teaches it as the live llms.txt describes it: add `?ai=1` to a road's address, read `window.D3.state()`, drive with `window.D3.act({drive, steer, back_on_road, start, route, why})` (or the WebMCP tools `dispersed3d_state` and `dispersed3d_drive`), with the plain-words loop, the three live roads (Moser Road, Desert camp near Virgin, Scaddan Wash), and the manners: say who drove, quote only times read from `state()`, a person comes first (a real key, touch or mouse press pauses the agent for 5 seconds). Seats, watch links, the Call and Week challenges are still paused. `checks/run_checks.py` now expects the hook in llms.txt, the agent page and features.json.
 
 ### 1.2.0 (2026-12-09)
 - Honest again after Dispersed 3D 2027 replaced the original game at the same address. Agent play (the state and act tools, the WebMCP tools, seat codes, watching a run, the Call, Week challenges) belonged to the original game and is paused; the skill no longer teaches it. Today it teaches what is true: send a person a `?route=` link to one of the two live free roads (Moser Road meadow, Montana; Desert camp near Virgin, Utah), read `2027/routes/index.json`, and use the connector for real camp facts.

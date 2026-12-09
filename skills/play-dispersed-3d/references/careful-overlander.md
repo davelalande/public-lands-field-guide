@@ -1,6 +1,6 @@
 # Play like a careful overlander
 
-The game rewards the habits a careful person keeps. These are the habits to tell a person who is about to drive a road in Dispersed 3D 2027, or any real dirt road. Agent play of the game (the old state and menu tools) is paused in 2027, so this page is advice to share, not a way to play.
+The game rewards the habits a careful person keeps. These are the habits to tell a person who is about to drive a road in Dispersed 3D 2027, or any real dirt road. The habits apply to a person or to an agent driving through the ?ai=1 hook; they are advice to share.
 
 ## Each time you look at the game
 

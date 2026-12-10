@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.normpath(os.path.join(HERE, ".."))
 GAME = "https://momatio.com/dispersed3d"
 MCP = "https://davelalande.com/mcp"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) play-dispersed-3d-checks/1.3.0"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) play-dispersed-3d-checks/1.3.1"
 ROUTE_RE = re.compile(r"\?route=([A-Za-z0-9._-]+)")
 # Words that only the ORIGINAL game honored. The docs and the live agent pages must not teach them as working.
 # (The 2027 hook is window.D3.state() / act() behind ?ai=1 and the tools dispersed3d_state / dispersed3d_drive: those are allowed.)
@@ -95,7 +95,7 @@ def rpc(method, params=None, session=None, version=None, notify=False, rid=1):
 
 def mcp_session():
     msg, sid = rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
-                                  "clientInfo": {"name": "aa-skill-checks", "version": "1.3.0"}})
+                                  "clientInfo": {"name": "aa-skill-checks", "version": "1.3.1"}})
     version = ((msg or {}).get("result") or {}).get("protocolVersion") or "2025-03-26"
     rpc("notifications/initialized", session=sid, version=version, notify=True)
     return sid, version

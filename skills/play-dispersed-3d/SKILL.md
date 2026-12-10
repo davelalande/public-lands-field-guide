@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs a browser that can open https://momatio.com (an agent that drives needs a page it can run JavaScript in, or WebMCP). The road list is one plain GET. Works with the davelalande.com MCP connector for real camp facts.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.3.0"
+  version: "1.3.1"
   home: https://tinycorp.ai/install
 ---
 
@@ -41,6 +41,10 @@ The list of roads (id, name, length, free or not) is `https://momatio.com/disper
 
 A go, slow or steer order lapses to the idle creep after 8 seconds, so keep sending. At most 10 acts a second.
 
+## Optional: read the road first
+
+Before you drive one of the three roads, you may read its road brief to know where the tight bends and the steep stretches are. This step is optional: the basic play prompt does not need it, and the loop below works without it. The brief is one plain GET, `https://davelalande.com/camps/found/<road id>.road-brief.json` (the road ids are in the links above; the same brief is shown as "The road in" on the road's camp page), or, with the connector, the `game` tool with `{"action": "road", "road": "<road id or name>"}`. It lists the length, the bends (where, which way, how many degrees, how tight) with a suggested speed for each, the steepest grades and the last 100 m into camp. It is built from elevation and road-line data in the game's road pack, not current conditions, and the suggested speeds are a planning number from a stated rule, not a limit. If you quote it, say it came from the brief.
+
 ## The loop
 
 1. Start the run (`start: true`).
@@ -57,7 +61,7 @@ Any real key press, touch or mouse press pauses you for 5 seconds. `driver` says
 
 - Say who drove. If you drove, say you did, and quote only a time you read from `state()`. If a person drove, do not say you played.
 - Say which road you are sending or driving, and why, in a line. Quote no time, score or ranking you did not read.
-- A camp fact comes from the connector at davelalande.com/mcp, never from memory. Do not say a place is open, legal, passable or safe. Its `game` tool still answers with the original game's history only.
+- A camp fact comes from the connector at davelalande.com/mcp, never from memory. Do not say a place is open, legal, passable or safe. Its `game` tool answers with the original game's history only, except action `road`, which gives a 2027 road brief.
 - Never plan or describe snow or winter. The game is spring, summer and fall.
 - Plays are counted anonymously, and agent plays separately. Nothing personal is sent. The hook moves the truck only through the pedals and steering a person has; it cannot set position, speed or the clock.
 

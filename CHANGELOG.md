@@ -1,12 +1,17 @@
 # Changelog
 
-Four skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.1`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.3.1`, and `plugin-v1.4.1` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.1`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.3.1`, `forest-trip-planner-v1.1.0`, and `plugin-v1.5.0` for the plugin.
 
 ## Unreleased
+
+- Forest Trip Planner 1.0.0 to 1.1.0 (staged, not pushed): the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 - tools.md: camp-record shelf life is 90 days, matching the server (review 15)
 
 ## Claude Code plugin
+
+### 1.5.0 (2026-12-13, staged, not pushed)
+- A fifth skill joins the plugin: **Forest Trip Planner 1.1.0** (`skills/forest-trip-planner/`). It plans several nights the way people use a forest: each night is an area (one possible free camp plus up to three backups within 3 miles, straight line), each day is a move of about 10 to 45 miles to a new area, a short trip is a loop, a long trip stays about 3 nights in each area (never more than 5), and a move may cross into the next forest. Each camp has the Forest Service road sentence, and the plan ends in a link that opens the same plan in the trip planner on davelalande.com. It works by hand from the public forest files, with the connector's `plan_forest_trip` when the connector lists it, and it names two public data files: `/trip-plans/plans.json` (75 ready-made trips) and `/spring-2027/roads.json` (listed road dates, 65 forests). 10 offline checks and 6 live checks. It also teaches "Tomorrow's target" from the public forecast file, with facts only. The README now lists 20 connector tools. The other four skills are unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
 
 ### 1.4.1 (2026-12-10)
 - Play Dispersed 3D moves to 1.3.1 (below). The other skills are unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.

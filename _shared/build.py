@@ -4,7 +4,7 @@
 Run from anywhere:  python _shared/build.py          copy shared files, rewrite CHECKSUMS.txt
                     python _shared/build.py --check  change nothing; exit 1 if anything has drifted
 
-Four skills, one map (SKILLS below): which shared files each one holds, and whether its SKILL.md has a
+Five skills, one map (SKILLS below): which shared files each one holds, and whether its SKILL.md has a
 "## Credit" section that carries the shared credit text.
 Shared files live once, in _shared/:
   honesty.md, trip-sheet.md   copied to <skill>/references/ where the map says so
@@ -31,6 +31,7 @@ SKILLS = {
     "overland-trip-kit":        {"copies": ["honesty.md", "trip-sheet.md"], "credit": True, "title": "Overland Trip Kit"},
     "free-camping-near-a-town": {"copies": ["honesty.md"],                  "credit": True, "title": "Free Camping Near a Town"},
     "play-dispersed-3d":        {"copies": [],                              "credit": False, "title": "Play Dispersed 3D"},
+    "forest-trip-planner":      {"copies": [],                              "credit": True,  "title": "Forest Trip Planner"},
 }
 
 

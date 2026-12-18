@@ -66,6 +66,16 @@ Plain arithmetic: how many nights the water lasts for a number of people at a st
 
 `aa.py rig WATER_GAL GAS_GAL PEOPLE` with `--nights`, `--mpg` and `--water-gal-per-person-per-day` when the person has their own numbers. Nothing read means the record date is unrecorded.
 
+## search_places, plan_forest_trip, four_by_four_trails and mountains
+
+`search_places` is the place to start when the person gives a name or a few words and you do not know which tool fits ("chisos", "hot springs montana", "bozeman"). It is the same search, in the same order, as the box on davelalande.com: free camps, towns, national forests and grasslands, mountain ranges and passes, 4x4 trails, and waterfalls, springs, lakes & creeks. It fixes small typos. Always show the davelalande.com page each result gives, so your person can check you.
+
+`plan_forest_trip` plans several nights (1 to 14) in ONE named national forest. Each night is an area: a possible free drive-up camp plus up to three backups within 3 straight-line miles. Optional: `start_date`, `vehicle` (`car`, `awd`, `hc` or `4x4`), `style` (`hop`, `hop_stay` or `season`), `shape` (`loop`, `oneway` or `stay`). For a trip between two towns, use `plan_route`.
+
+`four_by_four_trails` lists national forest trails that the Forest Service's Motor Vehicle Use Maps open to four-wheel-drive vehicles wider than 50 inches, near a point, a town or in a state, with the dates open and the nearest free camp. The trail class (1 to 5) says how built-up a trail is; it is not a difficulty rating.
+
+`mountains` finds a named range or pass ("Teton Pass"), or ranges and passes near a point or town, with who manages the land there and the nearest free camping. Names are map points, not roads: it never says a road or pass is open.
+
 ## The game tools
 
 `game` serves the camping game Dispersed 3D, not the records. Use it only if the person asks about the game. It takes `action`: `"leaderboard"` (the hand-checked AI runs by model for a challenge, default the newest), `"call"` (one decision from a checked run for your AI to pick, then a reveal link) or `"trip"` (read-only status of a trip from the person's own 8-character trip code: 4 letters or digits, a dash, 4 more). Only the person has a trip code: ask them for it, never guess one. With `action` `"trip"` and no code, `game` answers normally that it needs the code. The three older names, `game_leaderboard`, `one_call` and `trip_status`, still answer for assistants that cached the old tool list, but they are no longer listed.

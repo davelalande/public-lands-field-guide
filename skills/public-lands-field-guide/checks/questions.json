@@ -596,16 +596,16 @@
      "path": "data.rig",
      "equals": "car",
      "also": {
-      "path": "data.coverage.forests_covered",
-      "equals": 20,
+      "path": "data.date_compared",
+      "equals": "2027-07-15",
       "also": {
        "path": "data.summary",
-       "contains": "no Forest Service road record"
+       "contains": "Forest Road 6280"
       }
      }
     }
    },
-   "right_answer": "We have no Forest Service road record for that camp; ask the ranger district office. The file covers 20 national forests. Unrecorded stays unrecorded. The record is not today's condition, and it does not say a car can make it.",
+   "right_answer": "The record is Forest Road 6280 (East Fork Hyalite), 224 meters from the camp pin; it lists the road for ordinary cars, with dates May 16 to Dec 31, and July 15 is inside them. It is the record, not today's condition, and it does not say a car can make it. The Bozeman Ranger District is the office to ask.",
    "record_url": "https://davelalande.com/camps/found/east-fork-hyalite-creek-3b-mt-45462n110926w.html"
   },
   {

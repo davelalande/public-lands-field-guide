@@ -5,13 +5,13 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs a browser that can open https://momatio.com (an agent that drives needs a page it can run JavaScript in, or WebMCP). The road list is one plain GET. Works with the davelalande.com MCP connector for real camp facts.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.3.2"
+  version: "1.3.3"
   home: https://tinycorp.ai/install
 ---
 
 # Dispersed 3D 2027 and your agent
 
-Dispersed 3D 2027 is a free browser game, on desktop or phone, about driving a real dirt road on public land to a free camp before dark. A person plays it, or an agent drives it through a small hook. This skill holds the loop and the manners, not the rules: the game changes with each release, so the game is the single source.
+Dispersed 3D 2027 is a free browser game, on desktop or phone, about driving a real dirt road on public land (National Forest and BLM) to a free camp before dark. A person plays it, or an agent drives it through a small hook. This skill holds the loop and the manners, not the rules: the game changes with each release, so the game is the single source.
 
 Read `https://momatio.com/dispersed3d/llms.txt` first. If it disagrees with this skill, the page wins.
 
@@ -19,8 +19,10 @@ Read `https://momatio.com/dispersed3d/llms.txt` first. If it disagrees with this
 
 Add `?ai=1` to the game's address. The page then has `window.D3` with two functions, `state()` and `act()`. A browser with WebMCP also gets two page tools, `dispersed3d_state` and `dispersed3d_drive`. Without `?ai=1` none of it exists.
 
-The three free roads (each link already has `&ai=1`):
-- Moser Road meadow, Hyalite Canyon, Montana: `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w&ai=1`
+The five free public-land roads (each link already has `&ai=1`, which is for an agent; a link you hand to a person must not have it, so drop `&ai=1`):
+- Moser Road meadow, Hyalite Canyon, Custer Gallatin National Forest, Montana: `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w&ai=1`
+- Spur Off Hwy 212D, Custer Gallatin National Forest, Montana: `https://momatio.com/dispersed3d/?route=spur-off-hwy-212d-mt-45568n106137w&ai=1`
+- Forest Rd 132, Custer Gallatin National Forest, Montana: `https://momatio.com/dispersed3d/?route=forest-rd-132-mt-45436n111169w&ai=1`
 - Desert camp near Virgin, BLM land, Utah: `https://momatio.com/dispersed3d/?route=blm-dispersed-camping-ut-37220n113162w&ai=1`
 - Scaddan Wash, BLM land near Quartzsite, Arizona: `https://momatio.com/dispersed3d/?route=scaddan-wash-camping-area-az-33661n114168w&ai=1`
 
@@ -43,7 +45,7 @@ A go, slow or steer order lapses to the idle creep after 8 seconds, so keep send
 
 ## Optional: read the road first
 
-Before you drive one of the three roads, you may read its road brief to know where the tight bends and the steep stretches are. This step is optional: the basic play prompt does not need it, and the loop below works without it. The brief is one plain GET, `https://davelalande.com/camps/found/<road id>.road-brief.json` (the road ids are in the links above; the same brief is shown as "The road in" on the road's camp page), or, with the connector, the `game` tool with `{"action": "road", "road": "<road id or name>"}`. It lists the length, the bends (where, which way, how many degrees, how tight) with a suggested speed for each, the steepest grades and the last 100 m into camp. It is built from elevation and road-line data in the game's road pack, not current conditions, and the suggested speeds are a planning number from a stated rule, not a limit. If you quote it, say it came from the brief.
+Before you drive one of the five roads, you may read its road brief to know where the tight bends and the steep stretches are. This step is optional: the basic play prompt does not need it, and the loop below works without it. The brief is one plain GET, `https://davelalande.com/camps/found/<road id>.road-brief.json` (the road ids are in the links above; the same brief is shown as "The road in" on the road's camp page; a 404 means that road has no brief yet, so drive without one), or, with the connector, the `game` tool with `{"action": "road", "road": "<road id or name>"}`. It lists the length, the bends (where, which way, how many degrees, how tight) with a suggested speed for each, the steepest grades and the last 100 m into camp. It is built from elevation and road-line data in the game's road pack, not current conditions, and the suggested speeds are a planning number from a stated rule, not a limit. If you quote it, say it came from the brief.
 
 ## The loop
 
@@ -71,4 +73,4 @@ Seats, watch links, the Call and Week challenges belonged to the original Disper
 
 ## Checks
 
-`python checks/run_checks.py` runs live read-only checks, all plain GET: that the road list loads and holds the three roads this skill names, that each `?route=` link opens the 2027 page, that llms.txt, the agent page and features.json describe the `?ai=1` hook, and that the docs claim none of the paused features. See [references/ways-in.md](references/ways-in.md).
+`python checks/run_checks.py` runs live read-only checks, all plain GET: that the road list loads and holds the five roads this skill names, that each `?route=` link opens the 2027 page, that llms.txt, the agent page and features.json describe the `?ai=1` hook, and that the docs claim none of the paused features. See [references/ways-in.md](references/ways-in.md).

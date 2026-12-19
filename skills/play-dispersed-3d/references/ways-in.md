@@ -8,8 +8,10 @@ Read `https://momatio.com/dispersed3d/llms.txt` first. This page is the short ve
 2. **Send the person a road link** and let them drive. Without `?route=` they pick the road on the title screen.
 3. **Ask the connector** at `https://davelalande.com/mcp` for facts about real camps, never memory.
 
-The three roads, each with `&ai=1` for an agent:
+The five public-land roads (three in a National Forest, two on BLM land). These are the plain links, right for a person; an agent that drives adds `&ai=1`, and never hands a person a link with `ai=1` in it:
 - Moser Road meadow (Montana): `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w`
+- Spur Off Hwy 212D (Montana): `https://momatio.com/dispersed3d/?route=spur-off-hwy-212d-mt-45568n106137w`
+- Forest Rd 132 (Montana): `https://momatio.com/dispersed3d/?route=forest-rd-132-mt-45436n111169w`
 - Desert camp near Virgin (Utah): `https://momatio.com/dispersed3d/?route=blm-dispersed-camping-ut-37220n113162w`
 - Scaddan Wash near Quartzsite (Arizona): `https://momatio.com/dispersed3d/?route=scaddan-wash-camping-area-az-33661n114168w`
 

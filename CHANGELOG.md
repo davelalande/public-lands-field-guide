@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.2`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.3.2`, `forest-trip-planner-v1.1.0`, and `plugin-v1.5.0` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.3`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.3.3`, `forest-trip-planner-v1.1.0`, and `plugin-v1.5.0` for the plugin.
 
 ## Unreleased
 
@@ -61,6 +61,12 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Play Dispersed 3D
 
+### 1.3.3 (2026-12-19, staged, not pushed)
+- Five roads, not three. The game has five real public-land roads and the skill named three. `SKILL.md` and `references/ways-in.md` now list all five with their real ids: Moser Road meadow, Spur Off Hwy 212D and Forest Rd 132 (Custer Gallatin National Forest, Montana), Desert camp near Virgin (BLM land, Utah) and Scaddan Wash (BLM land near Quartzsite, Arizona). They are called public-land roads, because two are on BLM land.
+- A link for an agent keeps `&ai=1`; a link handed to a person must not have it. Both files now say so.
+- The optional road brief: a 404 means that road has no brief yet (true today for the two newest Montana roads), so drive without one.
+- Check c2 (every live road is named in SKILL.md) failed before this release and passes now.
+
 ### 1.3.2 (2026-12-19)
 - The connector's `game` tool now serves the 2027 game only (action `road`); the earlier game, its leaderboard, Calls and trip codes are retired, and the skill says so.
 
@@ -91,6 +97,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.5.3 (2026-12-19, staged, not pushed)
+- Five roads, not three. `SKILL.md` and `references/tools.md` said the `game` tool serves "three 2027 game roads". The game has five real public-land roads (three in Montana, one in Utah, one in Arizona; the Utah and Arizona roads are on BLM land), and the skill now says five. The two newest Montana roads may not have a road brief yet. A link given to the person never carries `ai=1`. Scripts and `checks/questions.json` are unchanged.
 
 ### 1.5.2 (2026-12-19)
 - The earlier Dispersed 3D game is retired from the connector and from this skill. The connector's `game` tool now has one action, `road` (the road brief of one of the three 2027 game roads; no action lists the three). Its leaderboard, Call and trip-code lookups, the three older tool names (`game_leaderboard`, `one_call`, `trip_status`), the `todays_call` prompt and the `aa://agent-prompt` resource are gone, and a call that asks for one gets a short error that points to `road`. A plan's `play` block no longer carries the old agent prompt. `SKILL.md`, `references/tools.md` and the README teach `game` as 2027 only. `checks/questions.json` is unchanged.

@@ -78,7 +78,7 @@ Plain arithmetic: how many nights the water lasts for a number of people at a st
 
 ## The game tools
 
-`game` serves the camping game Dispersed 3D, not the records. Use it only if the person asks about the game. It takes `action`: `"leaderboard"` (the hand-checked AI runs by model for a challenge, default the newest), `"call"` (one decision from a checked run for your AI to pick, then a reveal link) or `"trip"` (read-only status of a trip from the person's own 8-character trip code: 4 letters or digits, a dash, 4 more). Only the person has a trip code: ask them for it, never guess one. With `action` `"trip"` and no code, `game` answers normally that it needs the code. The three older names, `game_leaderboard`, `one_call` and `trip_status`, still answer for assistants that cached the old tool list, but they are no longer listed.
+`game` serves the driving game Dispersed 3D 2027, not the records. Use it only if the person asks about the game. Its one action is `"road"`: the road brief for one of the three real free-camp roads (Montana, Utah, Arizona): length, bend count, the 3 tightest bends with a suggested speed (a planning number by a stated rule, not a limit), steepest grade, the last 100 m and a JSON link, built from elevation and road-line data, not current conditions. Give `road` a camp id or name; leave it out (or send no `action`) to list the three roads. To drive 2027, open a road with `?ai=1` and read https://momatio.com/dispersed3d/llms.txt. The earlier game is retired from the connector: it has no leaderboard, no daily Call and no trip lookup, and a call that asks for one gets a short error that points back to `road`.
 
 ## The stamp
 

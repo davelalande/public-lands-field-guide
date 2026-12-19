@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.1`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.3.1`, `forest-trip-planner-v1.1.0`, and `plugin-v1.5.0` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.2`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.3.2`, `forest-trip-planner-v1.1.0`, and `plugin-v1.5.0` for the plugin.
 
 ## Unreleased
 
@@ -61,6 +61,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Play Dispersed 3D
 
+### 1.3.2 (2026-12-19)
+- The connector's `game` tool now serves the 2027 game only (action `road`); the earlier game, its leaderboard, Calls and trip codes are retired, and the skill says so.
+
 ### 1.3.1 (2026-12-10)
 - One optional step before driving: read the road's brief (a plain JSON file beside its camp page, or the connector's `game` tool with action `road`) to know where the tight bends and steep stretches are. The basic play prompt does not need it. The brief is built from elevation and road-line data, not current conditions, and its suggested speeds are a planning number, not a limit.
 
@@ -88,6 +91,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.5.2 (2026-12-19)
+- The earlier Dispersed 3D game is retired from the connector and from this skill. The connector's `game` tool now has one action, `road` (the road brief of one of the three 2027 game roads; no action lists the three). Its leaderboard, Call and trip-code lookups, the three older tool names (`game_leaderboard`, `one_call`, `trip_status`), the `todays_call` prompt and the `aa://agent-prompt` resource are gone, and a call that asks for one gets a short error that points to `road`. A plan's `play` block no longer carries the old agent prompt. `SKILL.md`, `references/tools.md` and the README teach `game` as 2027 only. `checks/questions.json` is unchanged.
 
 ### 1.5.1 (2026-12-07)
 - Check q34 no longer expects one exact coverage date. It passes when `coverage.json`'s `as_of` is a valid YYYY-MM-DD date within the last 30 days and not in the future, and says which of those failed otherwise (new `date_within_days` rule in `checks/run_checks.py`). The old exact date failed on every refresh of the table. Found by Grok Bot review 14. Teaching and scripts are unchanged; 34 of 34.

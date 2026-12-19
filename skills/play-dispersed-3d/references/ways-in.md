@@ -23,7 +23,7 @@ The road list: `https://momatio.com/dispersed3d/2027/routes/index.json`.
 
 ## Still paused
 
-Seats, watch links, the Call and Week challenges. The 2027 page reads these settings in its address: `route`, `ai`, `touch`, `truck`, `physics`, `stats`, `steer`, `autostart` and `mode`. Old `?via`, `?seat`, `?watch` and `?w` links open the page and do nothing special. The connector's `game` tool answers with the original game's history only, and the links in its answers do not replay anything in 2027.
+Seats, watch links, the Call and Week challenges. The 2027 page reads these settings in its address: `route`, `ai`, `touch`, `truck`, `physics`, `stats`, `steer`, `autostart` and `mode`. Old `?via`, `?seat`, `?watch` and `?w` links open the page and do nothing special. The connector's `game` tool serves the 2027 game only (action `road` gives a road brief); the earlier game, its leaderboard, Calls and trip codes are retired.
 
 ## Looking around
 

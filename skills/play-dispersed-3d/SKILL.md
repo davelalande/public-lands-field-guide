@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs a browser that can open https://momatio.com (an agent that drives needs a page it can run JavaScript in, or WebMCP). The road list is one plain GET. Works with the davelalande.com MCP connector for real camp facts.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.3.1"
+  version: "1.3.2"
   home: https://tinycorp.ai/install
 ---
 
@@ -61,7 +61,7 @@ Any real key press, touch or mouse press pauses you for 5 seconds. `driver` says
 
 - Say who drove. If you drove, say you did, and quote only a time you read from `state()`. If a person drove, do not say you played.
 - Say which road you are sending or driving, and why, in a line. Quote no time, score or ranking you did not read.
-- A camp fact comes from the connector at davelalande.com/mcp, never from memory. Do not say a place is open, legal, passable or safe. Its `game` tool answers with the original game's history only, except action `road`, which gives a 2027 road brief.
+- A camp fact comes from the connector at davelalande.com/mcp, never from memory. Do not say a place is open, legal, passable or safe. Its `game` tool serves the 2027 game only: action `road` gives a 2027 road brief, and with no action it lists the roads. The earlier game is retired.
 - Never plan or describe snow or winter. The game is spring, summer and fall.
 - Plays are counted anonymously, and agent plays separately. Nothing personal is sent. The hook moves the truck only through the pedals and steering a person has; it cannot set position, speed or the clock.
 

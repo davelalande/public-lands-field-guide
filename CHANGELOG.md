@@ -61,7 +61,7 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Play Dispersed 3D
 
-### 1.3.3 (2026-12-19, staged, not pushed)
+### 1.3.3 (2026-12-19)
 - Five roads, not three. The game has five real public-land roads and the skill named three. `SKILL.md` and `references/ways-in.md` now list all five with their real ids: Moser Road meadow, Spur Off Hwy 212D and Forest Rd 132 (Custer Gallatin National Forest, Montana), Desert camp near Virgin (BLM land, Utah) and Scaddan Wash (BLM land near Quartzsite, Arizona). They are called public-land roads, because two are on BLM land.
 - A link for an agent keeps `&ai=1`; a link handed to a person must not have it. Both files now say so.
 - The optional road brief: a 404 means that road has no brief yet (true today for the two newest Montana roads), so drive without one.
@@ -98,7 +98,7 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Public Lands Field Guide
 
-### 1.5.3 (2026-12-19, staged, not pushed)
+### 1.5.3 (2026-12-19)
 - Five roads, not three. `SKILL.md` and `references/tools.md` said the `game` tool serves "three 2027 game roads". The game has five real public-land roads (three in Montana, one in Utah, one in Arizona; the Utah and Arizona roads are on BLM land), and the skill now says five. The two newest Montana roads may not have a road brief yet. A link given to the person never carries `ai=1`. Scripts and `checks/questions.json` are unchanged.
 
 ### 1.5.2 (2026-12-19)

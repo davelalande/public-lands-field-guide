@@ -5,7 +5,7 @@ This checks OUR DATA PATH (the live API and the script), not a language model.
 Python standard library only; it runs near_town.py in this same process (no subprocess).
 Read-only. About 60 paced calls (it asks each camp record's page for a 200). Usage:
 
-  python run_checks.py            run all 10
+  python run_checks.py            run all 12
   python run_checks.py t4 t6      run only those
 Exit code 0 = all passed, 1 = at least one failed.
 """
@@ -101,6 +101,19 @@ def check(c):
             bad.append("zero-result path gave no nearest free camp with miles")
         elif z["nearest_free_camp"].get("cost") != "free":
             bad.append("the nearest camp given is not free")
+    elif kind == "permit":
+        named = [cp for cp in o["camps"] if c["word"] in (cp.get("access_note") or "")]
+        if not named:
+            bad.append("no camp here carries its permit note")
+        elif named[0]["access_note"].split(" Source, read ")[0].rstrip(".") not in nt.text(o):
+            bad.append("the permit note is in the data but not in the plain answer")
+    elif kind == "city_page":
+        if (o.get("city_page") or {}).get("url") != c["url"]:
+            bad.append("expected the page %s, got %r" % (c["url"], o.get("city_page")))
+        elif c["url"] not in nt.text(o):
+            bad.append("the city page is in the data but not in the plain answer")
+        elif status_of(c["url"]) != 200:
+            bad.append("the city page did not answer 200")
     elif kind == "limit":
         if len(o["camps"]) != c["limit"]:
             bad.append("expected %d camps, got %d" % (c["limit"], len(o["camps"])))

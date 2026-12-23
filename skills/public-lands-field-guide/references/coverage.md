@@ -10,7 +10,7 @@ This is a dated copy, written 2026-11-11. Counts are from the live API that day 
 | Pick a place | Camp records on national forest, BLM and some state and other public land | 19,034 camps; 130 forests and grasslands | National parks are out by design. State lands are named only. |
 | Where can I go (any point) | `land_at` (live 2026-11-11), national forests and BLM land: the Forest Service unit and ranger district, or the BLM field office, by the record. Elsewhere it names no manager. | any point | The ranger district it names; elsewhere the managing office |
 | Who manages it | Per camp: `land_manager` and forest | per camp | Edges and private parcels inside a forest are not in the records |
-| Cost | A three-state verdict: free, fee or unpriced, with the evidence | 12,827 free; 1,318 unpriced | Permit prices are not recorded. Name the office. |
+| Cost | A three-state verdict: free, fee or unpriced, with the evidence | 12,827 free; 1,318 unpriced | A permit or a closed season is noted (`access_note`) only on the camps we have checked: 619 on December 23, 2026. No note does not mean no permit. Name the office. |
 | Rules and stay limits | Partly | 5,067 camps (26%) carry a `rules` object | The other camps are unrecorded. Rules are a snapshot, not today's order. |
 | Is it open (season) | Partly: a season window on some camps | Counts differ across our pages (about 880 to 1,100). Use the live API. | No window means unrecorded |
 | Roads | `road_to_camp` (MCP): the Forest Service Motor Vehicle Use Map record of the road nearest a camp pin, for camps in 20 national forests. Not today's condition. | 20 national forests | BLM roads and other forests are unrecorded: land manager's office, signs and gates |

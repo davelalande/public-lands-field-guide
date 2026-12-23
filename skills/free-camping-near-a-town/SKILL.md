@@ -1,11 +1,11 @@
 ---
 name: free-camping-near-a-town
-description: Free camping near a town, boondocking near a town, dispersed camping near a town, free campsites near a city, and where can I sleep in my truck near a town. Answers that one question in one short answer. Use when someone names a US town and wants camps they can stay at for free. Lists the free camps on record within 25 miles, nearest first, each with its record link, source and record date, and says "unrecorded" for anything the record does not hold. For a whole trip plan, use the Public Lands Field Guide.
+description: Free camping near a town, boondocking near a town, dispersed camping near a town, free campsites near a city, and where can I sleep in my truck near a town. Answers that one question in one short answer. Use when someone names a US town and wants camps they can stay at for free. Lists the free camps on record within 25 miles, nearest first, each with its record link, source and record date, says when a camp needs a permit, gives a big city's 100-mile page when there is one, and says "unrecorded" for anything the record does not hold. For a whole trip plan, use the Public Lands Field Guide.
 license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts/near_town.py needs Python 3.8 or newer and nothing else. Works with the davelalande.com MCP connector when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.0.2"
+  version: "1.1.0"
   home: https://tinycorp.ai/install
 ---
 
@@ -15,7 +15,7 @@ One job: a person names a town, and you answer with the free camps on record nea
 
 ## Pick your tool, in this order
 
-1. **The davelalande.com connector**, if it is in your tool list: `free_camping_near_town` with the town, the state and limit 5. It also returns the town's page link.
+1. **The davelalande.com connector**, if it is in your tool list: `free_camping_near_town` with the town, the state and limit 5. It also returns the town's page link and, for 30 big cities, `city_page`: the page of free camps within 100 miles.
 2. **`scripts/near_town.py`**, if you can run Python: `python scripts/near_town.py "Sisters" --state OR` (add `--json` for the full envelope). Standard library only, read-only.
 3. **A plain fetch** of `https://davelalande.com/api/` (its `how_to_use` text names the routes).
 
@@ -36,6 +36,8 @@ Lead with the count. Then up to five camps, nearest first, each with its record 
 ## Rules
 
 - List only records whose cost is free. A fee or unpriced record never appears in the free list.
+- If a camp has an `access_note` (a permit it needs, or a season when the public is shut out), say it right after the name. A free permit is "free, with a permit," never only "free."
+- **A big city.** 30 cities have a page of free camps within 100 straight-line miles, with which way to drive and the lowest camps for the cold months. Give it when the person starts from a city, or when nothing is on record within 25 miles. The script prints it. Without the script, take the link from the list at https://davelalande.com/free-camping-near/ .
 - Show the town page link only when the tool returned it. Never build a URL by hand.
 - Miles are straight-line. Never call them drive miles or drive time.
 - If the tool says the count is "at least", say "at least".
@@ -43,7 +45,7 @@ Lead with the count. Then up to five camps, nearest first, each with its record 
 - For a stay limit, show the record's number if it holds one. Otherwise: "unrecorded; the ranger district knows."
 - No fee or stay-limit warnings unless the person asks or the record holds one.
 - If they ask about the season and the record's answer is `check` (one case: an opening date and no closing date, from October 1 on), say "check with the office" and name the office. Never turn it into open or closed.
-- If there are no free camps within 25 miles, say so in one line. Then give the nearest free camp (up to 50 miles) with its miles.
+- If there are no free camps within 25 miles, say so in one line. Then give the nearest free camp (up to 50 miles) with its miles, and the city's 100-mile page if it has one.
 - If the town is not found, ask for the state.
 - Never say a camp is open, legal, passable or safe. The record is a starting point; the land manager's office has the last word.
 - Spring, summer and fall only. Never plan or picture snow or winter.

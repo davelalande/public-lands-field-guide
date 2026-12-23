@@ -70,7 +70,7 @@ Plain arithmetic: how many nights the water lasts for a number of people at a st
 
 `search_places` is the place to start when the person gives a name or a few words and you do not know which tool fits ("chisos", "hot springs montana", "bozeman"). It is the same search, in the same order, as the box on davelalande.com: free camps, towns, national forests and grasslands, mountain ranges and passes, 4x4 trails, and waterfalls, springs, lakes & creeks. It fixes small typos. Always show the davelalande.com page each result gives, so your person can check you.
 
-`plan_forest_trip` plans several nights (1 to 14) in ONE named national forest. Each night is an area: a possible free drive-up camp plus up to three backups within 3 straight-line miles. Optional: `start_date`, `vehicle` (`car`, `awd`, `hc` or `4x4`), `style` (`hop`, `hop_stay` or `season`), `shape` (`loop`, `oneway` or `stay`). For a trip between two towns, use `plan_route`.
+`plan_forest_trip` plans several nights (1 to 14) in ONE national forest. Send the `forest`, the `town` they start from (or `lat` and `lon`), or both. With a town, night 1 is in one of the closest areas and the trip stays near it; `start_from` gives the straight-line miles to night 1 and to the farthest night. With a town alone it uses the closest forest. Each night is an area: a possible free drive-up camp plus up to three backups within 3 straight-line miles. Optional: `start_date`, `vehicle` (`car`, `awd`, `hc` or `4x4`), `style` (`hop`, `hop_stay` or `season`), `shape` (`loop`, `oneway` or `stay`). For a trip between two towns, use `plan_route`.
 
 `four_by_four_trails` lists national forest trails that the Forest Service's Motor Vehicle Use Maps open to four-wheel-drive vehicles wider than 50 inches, near a point, a town or in a state, with the dates open and the nearest free camp. The trail class (1 to 5) says how built-up a trail is; it is not a difficulty rating.
 
@@ -124,7 +124,17 @@ One bag and one pad for the whole trip, so the coldest night decides. The two co
 - One case is an opening date with no closing date. To September 30 it reads open ("the record gives no closing date"). From October 1 to December 31 it reads `check`: "Opens May 1 each year. No closing date on record: check with the office." From January 1 to the opening date it reads closed.
 - No season on the record is "unrecorded," which is not `check` and not open.
 
-<!-- PLACE: permit notes -->
+## access_note: a permit, or a season when the public is shut out
+
+619 camps carried one on December 23, 2026. The connector and the API both send it as `access_note`, right after the camp's name. `camp_detail` gives the whole note (who to call, how far ahead, the price, the sources and the day we read them); lists give one sentence and the source.
+
+- Say the note whenever you name the camp, right after the name. The `summary` and `spoken` lines already hold the short form: do not drop it.
+- **Cost goes by the date.** On dates a paid permit is needed, `cost` reads `license` and `cost_evidence` says why. Send `date` with `camp_detail` when the person has one. A rule can start later: Missouri's conservation areas need no permit until the end of February 2027, and a $5 permit from March 2027.
+- **A free permit is still a permit.** McGregor Range in New Mexico reads `free`, and needs a free Fort Bliss permit and camping set up 1 to 2 weeks ahead. Say "free, with a permit."
+- `license` also covers camps with no camping fee where you need a hunting or fishing license. Read `cost_evidence` and say which one it is.
+- The connector's planning tools leave a camp out on dates when it needs a paid permit or is in its closed season, and never pick one that needs a permit and can also be closed while another is in the list. It is still listed and still found by name.
+- No `access_note` means none is on our list. It does not mean no permit is needed. Read the camp's `rules` too: 2,690 records hold permit text from the agency. The office has the last word.
+- Working from the forest files (`/planner/f/<slug>.json`)? They do not carry the note. Read `https://davelalande.com/api/camps/<slug>` for each camp you are about to name.
 
 ## fish_near_camps: free camps near recorded fish (Montana only)
 
@@ -136,7 +146,35 @@ Use it for "where can I camp free near Bozeman and catch trout?" Send `species` 
 
 Say "recorded" or "stocked," with the years, and name FWP. A record is not a promise of fish today. Never quote a fishing rule and never say a water is open: send the person to FWP's regulations. For a protected fish give only the rules line the tool gives. Montana is the only state in these records.
 
-<!-- PLACE: birds -->
+## Pages and files that are not tools
+
+Read them with a plain fetch, or with `aa.py city`, `aa.py routes` and `aa.py numbers`.
+
+**Free camping near a big city** (30 cities): `https://davelalande.com/free-camping-near/<city>-<st>/`. The town tools look 25 miles out, or 50. From a big city the answer is often farther: on December 23, 2026 Denver had no free camp on record within 25 miles, and 19 within 100.
+
+- Use it when the person starts from a city, or when `free_camping_near_town` finds nothing.
+- `free_camping_near_town`, `plan_forest_trip` and `plan_four_nights` add `city_page` for these cities: the link, the free camps within 100 miles, the nearest one's miles and the day it was read.
+- Say which way to drive, the nearest camp with its miles, and the date the page was read. The miles are straight lines, so the drive is longer.
+- In the cold months lead with its list of the lowest camps and their heights. Lower is usually warmer, not warm. The dates rule in SKILL.md still holds.
+- The list on December 23, 2026: Mobile AL, Phoenix AZ, Tucson AZ, Fresno CA, Los Angeles CA, Sacramento CA, San Diego CA, Denver CO, Fort Collins CO, Atlanta GA, Boise ID, Indianapolis IN, Cedar Rapids IA, Des Moines IA, Kansas City KS, Topeka KS, Louisville KY, Jackson MS, Billings MT, Omaha NE, Albany NY, Syracuse NY, Eugene OR, Medford OR, Salem OR, Knoxville TN, Salt Lake City UT, Roanoke VA, Seattle WA, Spokane WA. For any other city use `camps_near` with a radius of 50, and give a page only when the list has it.
+
+**`daves_routes`** is the tool for the same 34 trips. Send `q` (a town, a state, a forest or a trip's name), or `lat` and `lon`, and `days` for about how long. With nothing it lists all 34. It gives one trip, why it fits, and others. Each camp has its date, his words then, the cost on record now, and its `access_note` when it has one. Three camps have no name and no link on purpose: never guess them. Not every night of a trip is listed.
+
+**Dave's routes** (34 trips): https://davelalande.com/daves-routes/ and one page a trip, such as https://davelalande.com/daves-routes/2018-around-moab/ .
+
+- Use it for "show me a real trip," "where would you go for ten days in Utah?" or "I want to copy somebody's trip."
+- Say these are real nights from 2017 to 2020. The camp, the road and the rules may have changed: open each camp's record before you name it as a choice today.
+- Quote his notes as he wrote them, and say they are his. A few camps are left unnamed on purpose. Do not try to work out where they are.
+- For their own dates, use the page's "Plan this route" button. It opens the trip page with the same camps in the same order.
+- These are truck trips only. He is a lifelong tent camper and backpacker, so this is one slice, not the whole story.
+
+**Free camping by the numbers**: https://davelalande.com/free-camping-by-the-numbers/ , with `index.md` (the same words) and `numbers.csv` (every number with its unit, its day and its source).
+
+- Use it when a writer, a student or another AI wants a figure. Copy the page's "Cite this" line whole, with its day and link.
+- Say "on record in American Adventurer's records," never "in America." It is not a full count, not a map of where camping is allowed, and not a ranking of states.
+- Do not add the numbers up, round them again or carry them past their day.
+
+**Fish recorded near free camps in Montana**: https://davelalande.com/fishing-montana/ . It searches by Montana town and by fish. A link can open it on both: `?near=bozeman-mt&fish=trout`.
 
 ## The game tool
 

@@ -9,11 +9,15 @@ It reads the same two addresses the Field Guide's aa.py "town" command reads:
 and keeps only the camps whose cost verdict is "free". Distances are straight-line miles.
 A null or missing field is UNRECORDED; nothing is estimated. If no free camp is on record
 inside the radius, it widens once to 50 miles and gives the nearest free camp, with its miles.
+A camp's permit or closed season (access_note) is printed right after its name. For one of the 30 big
+cities it also gives the page of free camps within 100 miles, read from davelalande.com/free-camping-near/ .
 Exit code 0 = answered, 2 = town not found (ask for the state), 1 = could not read.
 Makes no account and sends no personal data.
 """
 import argparse
+import html
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -21,7 +25,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://davelalande.com"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.0.0"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.0"
 CREDIT = "Camp records: American Adventurer (davelalande.com)"
 OSM = "Where a record's source names OpenStreetMap, also credit: (c) OpenStreetMap contributors (ODbL)."
 WIDE = 50
@@ -37,7 +41,7 @@ class CouldNotRead(Exception):
     pass
 
 
-def get(path, params=None):
+def get(path, params=None, parse=json.loads):
     url = BASE + path
     if params:
         url += "?" + urllib.parse.urlencode(params)
@@ -50,7 +54,7 @@ def get(path, params=None):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                return url, json.loads(r.read().decode("utf-8"))
+                return url, parse(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             err = "HTTP %s from %s" % (e.code, url)
             if e.code in (429, 500, 502, 503, 504) and attempt == 0:
@@ -138,6 +142,19 @@ def stay_of(slug):
     return ((d.get("camp") or {}).get("rules") or {}).get("stay_limit_days")
 
 
+def city_page(name, state):
+    """The city's page of free camps within 100 miles, when the site's own list has one. None = no page, or the list could not be read."""
+    try:
+        _, page = get("/free-camping-near/", parse=str)
+    except CouldNotRead:
+        return None
+    for count, slug, city, says in re.findall(r'<span class="big">([\d,]+)</span><div><a href="/free-camping-near/([a-z0-9-]+)/">Free camping near ([^<]+)</a><small>(.*?)</small>', page):
+        if html.unescape(city).strip().lower() == ("%s, %s" % (name, state)).lower():
+            return {"url": "%s/free-camping-near/%s/" % (BASE, slug), "free_camps_within_100_miles": int(count.replace(",", "")),
+                    "says": html.unescape(says).replace(" \u00b7", ",")}
+    return None
+
+
 def trim(c):
     stay = stay_of(c["slug"]) if c.get("slug") else None
     if stay == "?":
@@ -151,6 +168,7 @@ def trim(c):
         "miles": c.get("miles"),
         "cost": c.get("cost"),
         "cost_evidence": c.get("cost_evidence"),
+        "access_note": c.get("access_note"),
         "land_manager": c.get("land_manager") or None,
         "camp_type": c.get("camp_type"),
         "water": c.get("water"),
@@ -182,6 +200,7 @@ def answer(name, state, radius, limit):
         "town": {"name": tname, "state": tstate, "lat": lat, "lon": lon, "source": "davelalande.com/towns.json"},
         "town_also_in_states": others,
         "town_page": None,
+        "city_page": city_page(tname, tstate),
         "radius_miles": float(radius),
         "free_count": len(free),
         "free_count_is_minimum": len(data.get("camps", [])) >= 100,
@@ -202,7 +221,8 @@ def answer(name, state, radius, limit):
 
 
 def line(c):
-    bits = [c["name"], "%s mi" % c["miles"] if c["miles"] is not None else "miles unrecorded",
+    note = (c.get("access_note") or "").split(" Source, read ")[0].rstrip(".")
+    bits = [c["name"] + (" (%s)" % note if note else ""), "%s mi" % c["miles"] if c["miles"] is not None else "miles unrecorded",
             c["land_manager"] or "manager unrecorded"]
     if c["water"]:
         bits.append("water: %s" % (c["water"] if isinstance(c["water"], str) else json.dumps(c["water"])))
@@ -224,6 +244,9 @@ def text(o):
         c = z["nearest_free_camp"]
         out.append(("Nearest free camp on record (within %d miles): " % WIDE + line(c)) if c
                    else "None within %d miles either." % WIDE)
+    if o["city_page"]:
+        p = o["city_page"]
+        out.append("Free camps within 100 miles of %s: %d (%s). %s" % (t["name"], p["free_camps_within_100_miles"], p["says"], p["url"]))
     out.append("Record date: %s. Source: %s" % (o["record_date"] or "unrecorded", o["source"]))
     out.append(o["credit"])
     return "\n".join(out)

@@ -59,6 +59,8 @@ def dig(obj, path):
             return [dig(x, rest) if rest else x for x in cur]
         if isinstance(cur, dict) and part in cur:
             cur = cur[part]
+        elif isinstance(cur, list) and part.isdigit() and int(part) < len(cur):
+            cur = cur[int(part)]
         else:
             return MISSING
     return cur
@@ -81,6 +83,9 @@ def evaluate(check, env):
     if "contains" in check and not (isinstance(v, str) and check["contains"] in v):
         ok = False
         notes.append("expected text containing %r, got %r" % (check["contains"], None if v is MISSING else v))
+    if "startswith" in check and not (isinstance(v, str) and v.startswith(check["startswith"])):
+        ok = False
+        notes.append("expected text starting with %r, got %r" % (check["startswith"], None if v is MISSING else v))
     if "date_within_days" in check:
         import datetime
         days = check["date_within_days"]

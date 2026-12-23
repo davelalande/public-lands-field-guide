@@ -29,12 +29,18 @@ inside a small envelope.
   aa.py land-at LAT LON                         (national forests and BLM land)
   aa.py changes CAMP [CAMP ...] --since YYYY-MM-DD   (one to three camps)
   aa.py coverage [--job WORD]
+  aa.py city ["Denver"] [--state CO]            (is there a page for free camps within 100 miles of a big city?)
+  aa.py routes [WORD]                           (Dave's 34 real trips; WORD is a town or a state in the trip's name)
+  aa.py numbers [WORD]                          (figures to quote, each with its day and its link)
 
 Add --summary BEFORE the command (aa.py --summary camp SLUG) for a short plain-text
 summary instead of JSON.
 All distances are straight-line miles. A null or missing field means UNRECORDED.
 """
 import argparse
+import csv
+import html
+import io
 import json
 import re
 import sys
@@ -63,7 +69,7 @@ def _pace():
     _last[0] = time.time()
 
 
-def get(path, params=None):
+def get(path, params=None, parse=json.loads):
     """GET one API address. Returns (url, parsed_json). Retries once on 429/5xx."""
     url = BASE + path
     if params:
@@ -76,7 +82,7 @@ def get(path, params=None):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                return url, json.loads(r.read().decode("utf-8"))
+                return url, parse(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             last_err = "HTTP %s from %s" % (e.code, url)
             if e.code in (429, 500, 502, 503, 504) and attempt == 0:
@@ -91,6 +97,48 @@ def get(path, params=None):
             break
     # A failed read is "could not read", never "none".
     sys.exit("ERROR: " + str(last_err) + ". Could not read; that is not the same as none.")
+
+
+def _words(markup):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", markup))).strip()
+
+
+def _need(rows, what):
+    """A page this script can no longer read is a failed read, never an empty list."""
+    if not rows:
+        raise ValueError("the %s page has changed and this script cannot read it" % what)
+    return rows
+
+
+def city_pages(page):
+    rows = [{"city": _words(n), "url": "%s/free-camping-near/%s/" % (BASE, slug), "free_camps_within_100_miles": int(k.replace(",", "")), "says": _words(s)}
+            for k, slug, n, s in re.findall(r'<span class="big">([\d,]+)</span><div><a href="/free-camping-near/([a-z0-9-]+)/">Free camping near ([^<]+)</a><small>(.*?)</small>', page)]
+    m = re.search(r"Records read ([A-Z][a-z]+ \d{1,2}, \d{4})", _words(page))
+    return {"type": "pages", "updated": time.strftime("%Y-%m-%d", time.strptime(m.group(1), "%B %d, %Y")) if m else None, "rows": _need(rows, "big city")}
+
+
+def route_pages(page):
+    rows = [{"trip": _words(n), "when": _words(w), "url": "%s/daves-routes/%s/" % (BASE, slug), "dave_wrote": _words(q)}
+            for slug, n, w, q in re.findall(r'<a class="t" href="/daves-routes/([a-z0-9-]+)/">.*?<b>(.*?)</b><i>(.*?)</i><q>(.*?)</q>', page, re.S)]
+    return {"type": "pages", "rows": _need(rows, "routes"),
+            "note": "Real nights from 2017 to 2020. The camp, the road and the rules may have changed: open each camp's record today."}
+
+
+def number_rows(text):
+    rows = [{"key": r[0], "what_is_counted": r[2], "number": r[3], "unit": r[4], "out_of": r[5] or None, "percent": r[6] or None, "read_on": r[7], "source": r[8], "url": r[9]}
+            for r in list(csv.reader(io.StringIO(text)))[1:] if len(r) >= 10]
+    _need(rows, "numbers")
+    return {"type": "pages", "updated": max(r["read_on"] for r in rows), "rows": rows,
+            "note": "Counts of the records we hold, not of every free place to camp. Quote a number with its day and its link."}
+
+
+def keep_words(data, word, *fields):
+    """Keep the rows that hold every word asked for."""
+    want = (word or "").lower().replace(",", " ").split()
+    data["total"] = len(data["rows"])
+    data["rows"] = [r for r in data["rows"] if all(re.search(r"\b" + re.escape(w) + r"\b", " ".join(str(r[f]) for f in fields).lower()) for w in want)]
+    if want and not data["rows"]:
+        data["said"] = "None of the %d on the list match %r." % (data["total"], word.strip())
 
 
 def _parse_mcp(raw, content_type, want_id):
@@ -398,6 +446,8 @@ def fmt_camp(c):
     else:
         bits.append("stay limit unrecorded")
     bits.append("water on record" if c.get("water") else "no water recorded")
+    if c.get("access_note"):                                 # a permit it needs, or a season when the public is shut out: right after the name
+        bits.insert(1, "PERMIT OR CLOSED SEASON: " + c["access_note"].split(" Source, read ")[0])
     return " | ".join(str(b) for b in bits) + "\n    url: " + str(c.get("url"))
 
 
@@ -439,6 +489,11 @@ def summarize(env):
             out.append("  %s | %s acres | %s mi %s%s" % (f["name"], f["acres"], f["mi"], f["dir"], " | planned burn" if f.get("rx") else ""))
     elif d.get("type") == "poi":
         out.append("%s %s points within %s mi (a floor, never a survey)" % (d.get("total"), d.get("category"), d.get("radius_miles")))
+    elif d.get("type") == "pages":
+        out.append(d.get("said") or "%d of %d" % (len(d["rows"]), d["total"]))
+        out += ["  " + " | ".join(str(v) for v in r.values() if v is not None) for r in d["rows"][:40]]
+        if d.get("note"):
+            out.append("  " + d["note"])
     elif isinstance(d.get("summary"), str):
         out.append(d["summary"])
     else:
@@ -507,6 +562,9 @@ def main(argv=None):
     s = sub.add_parser("land-at"); s.add_argument("lat", type=float); s.add_argument("lon", type=float)
     s = sub.add_parser("changes"); s.add_argument("camps", nargs="+"); s.add_argument("--since", required=True)
     s = sub.add_parser("coverage"); s.add_argument("--job")
+    s = sub.add_parser("city"); s.add_argument("name", nargs="?", default=""); s.add_argument("--state", default="")
+    s = sub.add_parser("routes"); s.add_argument("word", nargs="?", default="")
+    s = sub.add_parser("numbers"); s.add_argument("word", nargs="?", default="")
     a = p.parse_args(argv)
 
     source = None
@@ -568,6 +626,16 @@ def main(argv=None):
         url, data = mcp_call("changes_since", {"camps": a.camps, "since": a.since})
     elif a.cmd == "coverage":
         url, data = mcp_call("what_we_cover", present([("job", a.job)]))
+    elif a.cmd == "city":
+        url, data = get("/free-camping-near/", parse=city_pages)
+        keep_words(data, a.name + " " + a.state, "city")
+    elif a.cmd == "routes":
+        url, data = get("/daves-routes/", parse=route_pages)
+        keep_words(data, a.word, "trip")
+        source = "Dave Lalande's camping diary, 2017 to 2020 (davelalande.com/daves-routes/)"
+    elif a.cmd == "numbers":
+        url, data = get("/free-camping-by-the-numbers/numbers.csv", parse=number_rows)
+        keep_words(data, a.word, "key", "what_is_counted")
     else:
         sys.exit("ERROR: unknown command %r. Could not read; that is not the same as none." % a.cmd)
     env = envelope(url, data, source)

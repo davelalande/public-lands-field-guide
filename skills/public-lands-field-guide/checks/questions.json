@@ -1,5 +1,5 @@
 {
- "about": "34 questions about our records and the seven connector tools aa.py calls. 'right_answer' is what the live record held when the question was written (camp data built 2026-09-24; connector tools read 2026-11-20). 'check' says how run_checks.py tests it against the output of scripts/aa.py. This tests our data path, not a model. If a record is rebuilt, a changed answer is a finding to read, not always a bug. A 'behavior' key is for a model test and is not run by run_checks.py. changes_since accepts a since date at most 30 days back: q33 uses {14_DAYS_AGO}, which run_checks.py fills with the date two weeks before today.",
+ "about": "39 questions about our records, the seven connector tools aa.py calls, and the city, route and number pages. 'right_answer' is what the live record held when the question was written (camp data built 2026-09-24; connector tools read 2026-11-20). 'check' says how run_checks.py tests it against the output of scripts/aa.py. This tests our data path, not a model. If a record is rebuilt, a changed answer is a finding to read, not always a bug. A 'behavior' key is for a model test and is not run by run_checks.py. changes_since accepts a since date at most 30 days back: q33 uses {14_DAYS_AGO}, which run_checks.py fills with the date two weeks before today.",
  "written": "2026-11-20",
  "questions": [
   {
@@ -680,6 +680,103 @@
    },
    "right_answer": "https://davelalande.com/coverage.json, table as of a valid YYYY-MM-DD date within the last 30 days (not in the future). Each row names what is held, the gap, and who to ask.",
    "record_url": "https://davelalande.com/coverage.json"
+  },
+  {
+   "id": "q35",
+   "question": "Does the McGregor Range camp (New Mexico) need a permit, though its record says free?",
+   "cmd": [
+    "camp",
+    "mcgregor-range-nm-32489n105819w"
+   ],
+   "check": {
+    "path": "data.camp.access_note",
+    "contains": "Fort Bliss permit",
+    "also": {
+     "path": "data.camp.cost",
+     "equals": "free"
+    }
+   },
+   "right_answer": "Free, with a permit: a free Fort Bliss permit, and camping set up 1 to 2 weeks ahead. The Army closes the range for training.",
+   "record_url": "https://davelalande.com/camps/found/mcgregor-range-nm-32489n105819w.html"
+  },
+  {
+   "id": "q36",
+   "question": "Is Roadrunner Campground (California) free on January 15, 2027?",
+   "cmd": [
+    "camp",
+    "roadrunner-campground-ca-32911n115118w",
+    "--date",
+    "2027-01-15"
+   ],
+   "check": {
+    "path": "data.camp.cost",
+    "equals": "license",
+    "also": {
+     "path": "data.camp.access_note",
+     "contains": "paid dunes permit"
+    }
+   },
+   "right_answer": "No. It needs a paid BLM dunes permit from October 1 to April 15.",
+   "record_url": "https://davelalande.com/camps/found/roadrunner-campground-ca-32911n115118w.html"
+  },
+  {
+   "id": "q37",
+   "question": "Is there a page for free camps within 100 miles of Denver?",
+   "cmd": [
+    "city",
+    "Denver"
+   ],
+   "check": {
+    "path": "data.rows",
+    "min_len": 1,
+    "also": {
+     "path": "data.rows.0.url",
+     "equals": "https://davelalande.com/free-camping-near/denver-co/"
+    }
+   },
+   "right_answer": "Yes: davelalande.com/free-camping-near/denver-co/",
+   "record_url": "https://davelalande.com/free-camping-near/"
+  },
+  {
+   "id": "q38",
+   "question": "Which real trips in Dave's diary name Utah?",
+   "cmd": [
+    "routes",
+    "utah"
+   ],
+   "record_date_optional": true,
+   "check": {
+    "path": "data.rows",
+    "min_len": 1,
+    "also": {
+     "path": "data.rows.0.url",
+     "startswith": "https://davelalande.com/daves-routes/"
+    }
+   },
+   "right_answer": "At least one, each with its own page. Nights from 2017 to 2020.",
+   "record_url": "https://davelalande.com/daves-routes/"
+  },
+  {
+   "id": "q39",
+   "question": "How many free campsites are on record, for a quote?",
+   "cmd": [
+    "numbers",
+    "free campsites the record says no camping fee"
+   ],
+   "check": {
+    "path": "data.rows",
+    "min_len": 1,
+    "also": {
+     "path": "data.rows.0.key",
+     "equals": "free",
+     "also": {
+      "path": "data.rows.0.url",
+      "startswith": "https://davelalande.com/free-camping-by-the-numbers/"
+     }
+    }
+   },
+   "right_answer": "The number on the page, with the day it was read and its link. It is a count of our records, not of the country.",
+   "record_url": "https://davelalande.com/free-camping-by-the-numbers/"
   }
  ]
 }

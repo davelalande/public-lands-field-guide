@@ -1,13 +1,19 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.6.0`, `trip-kit-v1.1.0`, `near-town-v1.0.2`, `play-dispersed-3d-v1.3.3`, `forest-trip-planner-v1.1.0`, and `plugin-v1.6.0` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.0`, `trip-kit-v1.1.1`, `near-town-v1.1.0`, `play-dispersed-3d-v1.3.3`, `forest-trip-planner-v1.1.1`, and `plugin-v1.7.0` for the plugin.
 
 ## Forest Trip Planner
+
+### 1.1.1 (2026-12-23)
+- Planning by hand from the forest files now checks each camp for a permit or a closed season before naming it. The forest files do not hold that; the camp's own record does.
 
 ### 1.1.0 (2026-12-13)
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.7.0 (2026-12-23)
+- The Field Guide moves to 1.7.0, Free Camping Near a Town to 1.1.0, the Forest Trip Planner to 1.1.1 and the Trip Kit to 1.1.1 (below). Play Dispersed 3D stays at 1.3.3.
 
 ### 1.6.0 (2026-12-23)
 - The Field Guide moves to 1.6.0, the Trip Kit to 1.1.0 and Free Camping Near a Town to 1.0.2 (below). Play Dispersed 3D stays at 1.3.3 and the Forest Trip Planner at 1.1.0. An installed plugin stays on the version in `plugin.json` until it changes, so this one also brings everything since 1.5.0: Field Guide 1.5.2 to 1.5.4 and Play Dispersed 3D 1.3.2 and 1.3.3.
@@ -52,6 +58,11 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - The repo is now a Claude Code plugin and marketplace, `national-forest-overlanding`: one command installs both skills (as they sit in `skills/`, no second copy) and the American Adventurer connector (`https://davelalande.com/mcp`, no sign-in). The skills themselves are unchanged.
 
 ## Free Camping Near a Town
+
+### 1.1.0 (2026-12-23)
+- **Fixed:** the script left out a camp's permit. Near Lone Pine, California it listed BLM camps in the Alabama Hills as free and did not say they need a (free) camping permit. The permit, or a closed season, now follows the camp's name.
+- A big city gets its page of free camps within 100 miles, when it has one (30 cities). Denver has none on record within 25 miles and 19 within 100.
+- 12 live checks, up from 10.
 
 ### 1.0.2 (2026-12-23)
 - Says what to do when a season reads `check`: "check with the office," never open or closed.
@@ -103,6 +114,16 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.0 (2026-12-23)
+- **Permits and closed seasons.** 619 camps now carry an `access_note`. The guide says it with the camp's name, reads the cost by date (`license` means a paid permit or a license is needed that day), and says "free, with a permit" when the permit is free.
+- **Big cities.** Free camps within 100 miles of 30 cities, for a person who starts from one or finds nothing within 25 miles: `aa.py city`.
+- **Dave's routes.** 34 real trips, 2017 to 2020, for a person who wants an idea or a trip to copy: the connector's new tool `daves_routes` (25 tools now), or `aa.py routes`.
+- **Start from a town.** `plan_forest_trip` takes the town they start from and keeps night 1 close to it. For 30 big cities three tools give a `city_page` link.
+- **Numbers to quote.** Counts of free camps with a cite line and the day each was read: `aa.py numbers`.
+- **Water in ten states, not two.** The guide still said Montana and Oregon only. It now names Arizona, Utah, Colorado, Wyoming, New Mexico, Idaho, Washington and Arkansas too.
+- **Fishing in Montana** joins the menu in whats-possible.md, with the page that searches by town.
+- `aa.py --summary` prints a camp's permit note, which it left out before. 39 live checks, up from 34.
 
 ### 1.6.0 (2026-12-23)
 - Teaches "anything new for my trip?": the connector's `trip_plan` has a `check` action that reads every night of a saved plan for new weather alerts, a changed season, a camp record that is gone and orders the forest posted, and says what it could not read.
@@ -181,6 +202,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release: national forest and BLM camping from sourced camp records, with the connector's tools listed.
 
 ## Overland Trip Kit
+
+### 1.1.1 (2026-12-23)
+- The shared honesty rules only: say a camp's permit or closed season whenever you name it.
 
 ### 1.1.0 (2026-12-23)
 - "Cold nights" in `references/gear-by-kind.md`: how to pick the bag and the pad for the coldest night of the trip. From October 15 to May 15 a night can freeze at any height, so a low camp is never called mild in those months. The checklist and `SKILL.md` point to it.

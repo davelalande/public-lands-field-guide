@@ -1,5 +1,5 @@
 {
-  "about": "8 live checks of the data path behind 'where can I camp for free near <town>?'. They run scripts/near_town.py in this same process. They test our records and the script, not a language model. A town's count changes when the records are rebuilt, so the checks never pin a count: they test that camps exist, that each one is free on its record, that each record link answers 200, and that the envelope keeps its five keys.",
+  "about": "12 live checks of the data path behind 'where can I camp for free near <town>?'. They run scripts/near_town.py in this same process. They test our records and the script, not a language model. A town's count changes when the records are rebuilt, so the checks never pin a count: they test that camps exist, that each one is free on its record, that each record link answers 200, and that the envelope keeps its five keys.",
   "written": "2026-11-24",
   "checks": [
     {
@@ -63,6 +63,20 @@
       "kind": "town",
       "town": "Moab, Utah",
       "state": ""
+    },
+    {
+      "id": "t11",
+      "kind": "permit",
+      "town": "Lone Pine",
+      "state": "CA",
+      "word": "permit"
+    },
+    {
+      "id": "t12",
+      "kind": "city_page",
+      "town": "Denver",
+      "state": "CO",
+      "url": "https://davelalande.com/free-camping-near/denver-co/"
     }
   ]
 }

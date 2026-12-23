@@ -22,7 +22,7 @@ Commands below use `scripts/aa.py`. With the MCP connector, the matching tool is
   - BLM land: 14 days is the general rule (43 CFR 8365.1-6), unless the office posts otherwise.
   - Other national forests set their own limits by order: say "check the forest's posted orders" and name the office. Do not guess a number.
   - A posted sign or a closer order always wins. A stay limit is never permission to stay where a sign says no.
-- Permit prices are not in the records. Today's fire orders are not in the camp records; `posted_orders` quotes the forest's own alerts page for the forests it reads (see step 7). Name the office.
+- Say a camp's `access_note` with its cost: the permit it needs, or the season the public is shut out. A camp without one may still need a permit. Today's fire orders are not in the camp records; `posted_orders` quotes the forest's own alerts page for the forests it reads (see step 7). Name the office.
 
 ## 3. Season: spring, summer and fall only
 

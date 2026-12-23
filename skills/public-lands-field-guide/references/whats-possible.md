@@ -7,6 +7,11 @@ Every answer comes from the records, with links and dates, and names what is unr
 | Ask for | A camper would say | What you do |
 |---|---|---|
 | A free camp near a town | "Find me a free camp near Bozeman, Montana for this weekend." | `free_camping_near_town`, or `aa.py town`. Free first, each with its record link. Add a backup. |
+| Free camps from a big city | "I live in Denver. Where do I go for free camps?" | The city's page, if it is one of the 30 (`aa.py city`, or the list at davelalande.com/free-camping-near/): free camps within 100 straight-line miles, which way to drive, the lowest camps for the cold months. Else `camps_near` with a radius of 50. |
+| A real trip to copy | "Show me a real trip somebody took in Utah." | `daves_routes` with the place and the days: one of 34 real trips, 2017 to 2020, camp by camp. Give its page. Then open each camp's record today. |
+| A permit check | "Do I need a permit for that camp?" | `camp_detail` with their date. Say its `access_note`, or that none is noted and the office has the last word. |
+| Free camps near fish | "Where can I camp free near Bozeman and catch trout?" | `fish_near_camps` with the fish and the town. Montana only. Give its `page` link. |
+| A number to quote | "How many free campsites are there in Montana?" | davelalande.com/free-camping-by-the-numbers/, or `aa.py numbers montana`. Copy the cite line with its day. |
 | A four-night trip | "Plan me four nights in the Custer Gallatin in July, with one run to town." | `plan_four_nights`, then the order of work, then a trip sheet. Say the year. |
 | Where to camp right now | "Where can I camp right now near me?" | `camp_now` at their point or town: one call, a headline each for the land, the nearest free camp, named water (untested; filter or boil it), toilet, fuel, posted orders and tonight's forecast. Read its `spoken` line whole if you are speaking. Then the full tool for detail. |
 | A trip from one town to another | "Plan me six nights from Bozeman to Moab in June." | `plan_route`, then `trip_check` for gas and water, then `posted_orders` and `road_to_camp` per leg. Straight-line miles; an empty night is a real gap, so say so. Say the year. |
@@ -26,6 +31,6 @@ Every answer comes from the records, with links and dates, and names what is unr
 
 What to say plainly when it comes up:
 
-- We do not record today's road condition, sky view for Starlink, or permit prices. The office is the place to ask.
+- We do not record today's road condition or sky view for Starlink. A permit or a closed season is noted only on the camps we have checked. The office is the place to ask.
 - National parks and reserved campgrounds are outside the records by design.
 - A date in December, January or February gets "this guide plans spring, summer and fall trips" and an offer of a later date.

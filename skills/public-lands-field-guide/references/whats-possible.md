@@ -26,8 +26,8 @@ Every answer comes from the records, with links and dates, and names what is unr
 | The road to a camp | "What kind of road goes in to that camp?" | `road_to_camp`. The Forest Service record, not today's condition. Never "your rig can make it." |
 | The forecast | "What is the weather at camp this week?" | `forest_weather`. The National Weather Service forecast, quoted, with its read time. About a week out, no further. |
 | A trip sheet | "Give me a one-page plan I can print and leave with my wife." | The format in trip-sheet.md. |
-| The trip on their phone | "Send me those four camps as one link." | `https://davelalande.com/trip/?camps=<slug>,<slug>&start=YYYY-MM-DD&end=YYYY-MM-DD`, up to 12 camps in order. Say any permit beside it. |
-| Birds in a forest | "What birds are people seeing in the Pisgah in June?" | `https://davelalande.com/birds/<forest-slug>/?m=6`. Say "on about 5 of 10 lists," never a chance of seeing one. |
+| The trip on their phone | "Send me those four camps as one link." | `https://davelalande.com/trip/?camps=<slug>,<slug>&start=YYYY-MM-DD`, up to 12 camps in order. It shows a permit or a closure for each night. Say them yourself too. |
+| Birds in a forest | "What birds are people seeing in the Pisgah in June?" | `forest_weather` with `forest` and `month`, or `https://davelalande.com/birds/<forest-slug>/?m=6`. Say "on about 5 of 10 lists," never a chance of seeing one. |
 | A short before-you-go list | "What should I do before I head out?" | The list in before-you-go.md. For the full rig, packing and camp checklists, the Overland Trip Kit has them; if you do not have it, you may say it exists (see SKILL.md). |
 | What the guide covers | "Do you have BLM land in Arizona?" | `what_we_cover`, or coverage.md. Say what is held and what is not. |
 

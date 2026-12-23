@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts are not needed: plain web fetches of the public forest files are enough. Works with the davelalande.com MCP connector when present (https://davelalande.com/mcp, no sign-in).
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.2"
+  version: "1.1.3"
   home: https://tinycorp.ai/install
 ---
 
@@ -32,7 +32,7 @@ You can make the same plan for a person and hand them the link.
 
 ## Tools, in this order
 
-1. **`plan_forest_trip`** (connector, only if your connector lists it). Needs one of: `forest` (a name, spelled loosely), or where they start: `town` ("Bozeman, MT") or `lat` and `lon`. Send both when you know both: night 1 is then close to the town, and `start_from` says how far. A town alone uses the closest national forest. Optional: `nights` (1 to 14, default 3), `start_date` (YYYY-MM-DD), `vehicle` (`car`, `awd`, `hc`, `4x4`), `free_only`, `shape` (`loop`, `oneway` or `stay`; a loop is the default), `other_forests` (leave it out: the plan stays in the named forest and goes into a neighboring one only when the named forest cannot give every night an area; true if the person asked to go into the next forest; false keeps every night in the named forest). Each stop returns the camp, its page, the road sentence, the nearest mapped waterfall, spring, lake or creek, the move from the stop before ("Move: 25 mi northeast (straight line)."), up to three backups in the same area (a stop with none says so and may name the nearest camp as a far backup), and a Google Maps directions link. The answer ends with how the trip was shaped, the line back to night 1 for a loop, and `planner_link`. Give the person that link.
+1. **`plan_forest_trip`** (connector, only if your connector lists it). Needs one of: `forest` (a name, spelled loosely), or where they start: `town` ("Bozeman, MT") or `lat` and `lon`. Send both when you know both: night 1 is then close to the town, and `start_from` says how far. A town alone uses the closest national forest. Optional: `nights` (1 to 14, default 3), `start_date` (YYYY-MM-DD), `vehicle` (`car`, `awd`, `hc`, `4x4`), `free_only`, `shape` (`loop`, `oneway` or `stay`; a loop is the default), `other_forests` (leave it out: the plan stays in the named forest and goes into a neighboring one only when the named forest cannot give every night an area; true if the person asked to go into the next forest; false keeps every night in the named forest). Each stop returns the camp, its page, the road sentence, the nearest mapped waterfall, spring, lake or creek, the move from the stop before ("Move: 25 mi northeast (straight line)."), up to three backups in the same area (a stop with none says so and may name the nearest camp as a far backup), and a Google Maps directions link. The answer ends with how the trip was shaped, the line back to night 1 for a loop, and `planner_link`. Give the person that link. A camp can carry an `access_note` (a permit it needs, or a time when it is closed): say it right after the camp's name. With a `start_date` it also has one `birds` line for the month of night 1: birds people report in that forest, not a promise. Pass it on with its credit.
    If `plan_forest_trip` is not in your connector's tool list, use "By hand" below. The result is the same kind of link.
 2. **`road_to_camp`** (connector). One camp's road record, in full. Use it when the person asks about one camp in a plan.
 3. **`camp_now`** (connector). On the day, at a lat/lon or a town: whose land, nearest free camp, nearest water, toilet, fuel, grocery, the forecast. Use it when the person is already there.
@@ -81,20 +81,21 @@ https://davelalande.com/planner/?forest=inyo-national-forest&n=glass-creek-cg-ca
 ## The other link: the trip on one page
 
 ```
-https://davelalande.com/trip/?camps=<slug>,<slug>&start=YYYY-MM-DD&end=YYYY-MM-DD
+https://davelalande.com/trip/?camps=<slug>,<slug>&start=YYYY-MM-DD
 ```
 
 The planner link holds one forest at a time with backups for each night. This one holds just the camps the person settled on, from any forest or BLM land, and it prints. Hand it over at the end, when they want the trip on a phone or on paper.
 
-- Up to 12 camp slugs, in the order of the nights, one night each. `start` is the first night and `end` the last: send both. More than 12 are dropped without a word: make two links.
-- It opens on the trip: each night, a small map, cost and season.
-- It does not show permits or closures. Say each `access_note` beside the link, and never put in a camp whose note says closed on that night.
+- Up to 12 camp slugs, in the order of the nights, one night each. `start` is the first night. `&end=` is optional: leave it out. More than 12 are dropped without a word: make two links.
+- It opens on the trip: each night with its date, a small map, cost and season.
+- Each night shows the camp's permit or closure for its date: "Closed", "Road closed", "No camping" or "Permit needed, not free". The printed page and the GPX file say it too.
+- **Still read each `access_note` yourself and say it.** Never put in a camp whose note says closed on that night: the page shows it as closed, but the person needs another camp.
 - Backups do not go in. Name them in your answer.
 
 A real example, two camps in the Lolo:
 
 ```
-https://davelalande.com/trip/?camps=lakeside-campground-mt-47306n113576w,richmond-ridge-09-mt-47288n113537w&start=2027-06-10&end=2027-06-11
+https://davelalande.com/trip/?camps=lakeside-campground-mt-47306n113576w,richmond-ridge-09-mt-47288n113537w&start=2027-06-10
 ```
 
 ## By hand (no connector)

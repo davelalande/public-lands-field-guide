@@ -1,8 +1,12 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.1`, `trip-kit-v1.1.2`, `near-town-v1.1.1`, `play-dispersed-3d-v1.3.3`, `forest-trip-planner-v1.1.2`, and `plugin-v1.7.1` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.2`, `trip-kit-v1.1.3`, `near-town-v1.1.1`, `play-dispersed-3d-v1.3.3`, `forest-trip-planner-v1.1.3`, and `plugin-v1.7.2` for the plugin.
 
 ## Forest Trip Planner
+
+### 1.1.3 (2026-12-23)
+- The trip page now shows a permit or a closure for each night's date, so the skill no longer says it does not. It needs only `start`; `end` is optional.
+- `plan_forest_trip` gives one line of birds for the month of night 1.
 
 ### 1.1.2 (2026-12-23)
 - The trip link: `/trip/?camps=...&start=...&end=...` opens up to 12 camps in order and prints on one page. The skill says when to hand it over instead of the planner link.
@@ -15,6 +19,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.7.2 (2026-12-23)
+- The Field Guide moves to 1.7.2, the Forest Trip Planner to 1.1.3 and the Trip Kit to 1.1.3 (below). Free Camping Near a Town stays at 1.1.1 and Play Dispersed 3D at 1.3.3.
 
 ### 1.7.1 (2026-12-23)
 - The Field Guide moves to 1.7.1, Free Camping Near a Town to 1.1.1, the Forest Trip Planner to 1.1.2 and the Trip Kit to 1.1.2 (below). Play Dispersed 3D stays at 1.3.3.
@@ -126,6 +133,11 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Public Lands Field Guide
 
+### 1.7.2 (2026-12-23)
+- **Birds from the connector.** `forest_weather` with a `month` answers with the birds people report in a forest (connector 1.7.0). The page is still there for anyone without the connector.
+- **The trip page shows permits and closures.** Each night says "Closed", "Road closed", "No camping" or "Permit needed, not free" for its date, on the page, in print and in the GPX file. 1.7.1 said it did not. The skill still has the assistant read the note and say it.
+- The trip link needs only `start`. `end` is optional.
+
 ### 1.7.1 (2026-12-23)
 - **Birds.** What birds people report in a forest, month by month, for 130 national forests and grasslands, from eBird lists of 2016 to 2025.
 - **The trip link.** Up to 12 camps in order on one page, for a phone or a printer.
@@ -220,6 +232,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release: national forest and BLM camping from sourced camp records, with the connector's tools listed.
 
 ## Overland Trip Kit
+
+### 1.1.3 (2026-12-23)
+- The trip link needs only a start date, and the page now shows each night's permit or closure.
 
 ### 1.1.2 (2026-12-23)
 - The trip sheet has a "Permit or closure" line, and names the trip link that opens the same camps on a phone.

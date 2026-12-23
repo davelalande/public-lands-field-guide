@@ -20,7 +20,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.join(HERE, "..", "SKILL.md")
 SITE = "https://davelalande.com"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) forest-trip-planner-checks/1.1.2"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) forest-trip-planner-checks/1.1.3"
 TEXT = open(SKILL, encoding="utf-8").read()
 BODY = TEXT.split("---", 2)[2] if TEXT.startswith("---") else TEXT
 STANDING = [
@@ -204,14 +204,14 @@ def n6():
 
 
 def n7():
-    link = re.search(r"https://davelalande\.com/trip/\?camps=([a-z0-9,-]+)&start=(\d{4}-\d{2}-\d{2})&end=(\d{4}-\d{2}-\d{2})", BODY)
+    link = re.search(r"https://davelalande\.com/trip/\?camps=([a-z0-9,-]+)&start=(\d{4}-\d{2}-\d{2})(?:&end=\d{4}-\d{2}-\d{2})?", BODY)
     if not link:
         return False, "no trip link example in SKILL.md"
     s, b = get("/trip/?" + link.group(0).split("?", 1)[1])
     page = b.decode("utf-8")
     slugs = link.group(1).split(",")
     gone = [x for x in slugs if get("/api/camps/" + x)[0] != 200]
-    return s == 200 and "qs.get('camps')" in page and "qs.get('start')" in page and "qs.get('end')" in page and "slice(0, 12)" in page and not gone, "%d camps in the example; the page reads camps, start and end" % len(slugs)
+    return s == 200 and "qs.get('camps')" in page and "qs.get('start')" in page and "slice(0, 12)" in page and "Road closed" in page and "No camping" in page and not gone, "%d camps in the example; the page reads camps and start, and has the words for a closure" % len(slugs)
 
 
 OFFLINE = [("o1", "name and version", o1), ("o2", "banned words", o2), ("o3", "standing lines", o3), ("o4", "example link parses", o4),

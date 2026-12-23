@@ -36,7 +36,7 @@ Answers carry a short `spoken` field (25 to 40 words) to be read aloud by a voic
 
 ## changes_since and what_we_cover
 
-Live since November 11, 2026: `changes_since` (what is new since a date for up to three camps: Weather Service alerts quoted as issued, and a season window that flipped; a failed read is never "nothing new") and `what_we_cover` (the coverage table, with who to ask where we hold nothing).
+Live since November 11, 2026: `changes_since` (what is new since a date for up to three camps: Weather Service alerts quoted as issued, and a season window that flipped; a failed read is never "nothing new") and `what_we_cover` (the coverage table, with who to ask where we hold nothing). Its `more_pages` names the pages that are not tools, the birds and the trip link among them.
 
 `aa.py changes CAMP [CAMP ...] --since YYYY-MM-DD` takes one to three camps. `aa.py coverage` prints the whole table; `aa.py coverage --job water` keeps the rows whose job matches that word.
 
@@ -147,11 +147,17 @@ Use it for "where can I camp free near Bozeman and catch trout?" Send `species` 
 
 Say "recorded" or "stocked," with the years, and name FWP. A record is not a promise of fish today. Never quote a fishing rule and never say a water is open: send the person to FWP's regulations. For a protected fish give only the rules line the tool gives. Montana is the only state in these records.
 
-## Birds people report in a forest (a page, not a tool)
+## Birds people report in a forest: `forest_weather` with a month
 
-`https://davelalande.com/birds/<forest-slug>/?m=6` answers "what birds am I likely to notice in this forest in June?" The slug is the one the forest page uses, and `m` is the month (1 to 12). The front page, https://davelalande.com/birds/ , lists the 130 national forests and grasslands that have one. If a forest is not on it, say so, and do not guess an address.
+"What birds am I likely to notice in the Pisgah in June?" Call `forest_weather` with `forest` (or a `town`, or a `camp`) and `month`, 1 to 12. It covers 130 national forests and grasslands, never BLM land or a national park.
 
-- Each page ranks birds by how many of that month's birders' lists name them, from eBird reports made in 2016 to 2025. Say it that way: "on about 5 of 10 lists in June," never "a 50% chance."
+- The answer holds `birds`: `most_reported` (each with `reported`, like "on about 5 of 10 lists"), `night_birds`, `birders_lists` (how many lists that month), the `page` and the `credit`. Give the person the page.
+- With `month` there is no forecast in the answer. For the weather, call it again without `month`.
+- With a town or a camp it uses the closest national forest that has counts, and says which. Say that name.
+- `plan_forest_trip` gives one `birds` line for the month of night 1 when you send `start_date`.
+- No connector? Open `https://davelalande.com/birds/<forest-slug>/?m=6`. The slug is the one the forest page uses, and `m` is the month. The front page, https://davelalande.com/birds/ , lists the forests that have one. If a forest is not on it, say so, and do not guess an address.
+
+- The page and the tool rank birds by how many of that month's birders' lists name them, from eBird reports made in 2016 to 2025. Say it that way: "on about 5 of 10 lists in June," never "a 50% chance."
 - A report is what a person wrote down, not a count of the birds that live there. A bird that is missing from the page may still be there. Night birds are reported less, because most people go out by day.
 - A month with fewer than 50 lists is left out. Say there are too few reports for it, and do not fill it in from memory.
 - The numbers cover the whole forest. Never turn them into a spot, a road or a camp, and never help anyone find a nest. Some easily disturbed birds are left off on purpose; say so if asked.
@@ -159,14 +165,15 @@ Say "recorded" or "stocked," with the years, and name FWP. A record is not a pro
 
 ## The trip link: camps in order, on one page
 
-`https://davelalande.com/trip/?camps=<slug>,<slug>&start=YYYY-MM-DD&end=YYYY-MM-DD`
+`https://davelalande.com/trip/?camps=<slug>,<slug>&start=YYYY-MM-DD`
 
 Build it when the person has settled on camps and wants them on a phone or on paper. The slug is the last part of the camp page's address, without `.html`.
 
 - Up to 12 camps, in the order of the nights, one night each. More than 12 are dropped without a word, so split a longer trip into two links. A camp named twice counts once.
-- `start` is the first night and `end` the last. Send both. Each camp's season is read for its own night.
-- **The page does not show `access_note`.** Say each permit beside the link, and never put in a camp whose note says closed on that night.
-- Use slugs from an answer, never from memory. A slug the page does not know is left out.
+- `start` is the first night. `&end=` is optional: leave it out. Each camp's season is read for its own night.
+- Each night shows "Closed", "Road closed", "No camping" or "Permit needed, not free" when the camp's note says so for that date. The line under it says why. The printed page and the GPX file say it too.
+- **Still read each `access_note` yourself and say it.** Never put in a camp whose note says closed on that night: the page shows it as closed, but the person needs another camp.
+- Use slugs from an answer, never from memory. A slug the page does not know is left out, and the page names it.
 - For one forest with backups for each night, the planner link is better: `plan_forest_trip` gives it as `planner_link`.
 
 ## Pages and files that are not tools

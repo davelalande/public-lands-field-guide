@@ -28,7 +28,7 @@ Commands below use `scripts/aa.py`. With the MCP connector, the matching tool is
 
 - Dates first: ask for the trip dates, or confirm the ones you assumed (with the year), before any weather or season answer.
 - We plan trips for spring, summer and fall. Never plan snow or winter. If the dates fall in winter, say "this guide plans spring, summer and fall trips" and offer a later date. Say it plainly: winter nights are cold, and roads and campgrounds can be closed; nothing in the records says one is open. Dave's rule: when nights drop to about 35 F, he leaves. `plan_route` stops carry `elevation_ft` (USGS 3DEP); on a night from mid-October to mid-May a high camp (over 6,000 ft south of 40 N, over 5,000 ft north) is ranked lower and flagged for cold nights, never excluded.
-- `aa.py camp SLUG --date YYYY-MM-DD` returns `season.state` (open, closed, or check) with `why`, for that date. The `check` state means the agency text did not parse to a date. Say that.
+- `aa.py camp SLUG --date YYYY-MM-DD` returns `season.state` (open, closed, or check) with `why`, for that date. The `check` state means the record does not settle that date: the words are not plain enough to read as one, the season covers only part of the area, the record adds exceptions, or there is an opening date and no closing date and it is October 1 or later. Give the reason in `why`, say "check with the office" and name the office.
 - No `season` block means the season is unrecorded. Say so. Do not assume a road or camp is open.
 - `aa.py find "" --open YYYY-MM-DD` lists camps whose season window reads open that day. A camp that is not listed is "no record," not "closed."
 
@@ -86,3 +86,4 @@ Before you finish:
 5. Did you name the office to confirm with (the camp's land manager)?
 6. Did you add the credit line?
 7. On the morning of the trip, run `changes_since` for the camps (MCP) to see what is new since the plan, then tell the person to re-check the forecast and call the office. "Nothing new in what we watch" is not the same as nothing changed. `changes_since` does not read fire orders or closure orders: re-run `posted_orders` for the forest to see what it has posted now.
+8. Is the plan saved? Then `trip_plan` with action `check` and its id does item 7 for every night in one call: weather alerts, seasons, camp records and the orders posted by the forests we read. Pass on what it could not read, then the office.

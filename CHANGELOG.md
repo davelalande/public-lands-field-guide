@@ -1,16 +1,18 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.4`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.3.3`, `forest-trip-planner-v1.1.0`, and `plugin-v1.5.0` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.6.0`, `trip-kit-v1.1.0`, `near-town-v1.0.2`, `play-dispersed-3d-v1.3.3`, `forest-trip-planner-v1.1.0`, and `plugin-v1.6.0` for the plugin.
 
-## Unreleased
+## Forest Trip Planner
 
-- Forest Trip Planner 1.0.0 to 1.1.0 (staged, not pushed): the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
-
-- tools.md: camp-record shelf life is 90 days, matching the server (review 15)
+### 1.1.0 (2026-12-13)
+- First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
 
-### 1.5.0 (2026-12-13, staged, not pushed)
+### 1.6.0 (2026-12-23)
+- The Field Guide moves to 1.6.0, the Trip Kit to 1.1.0 and Free Camping Near a Town to 1.0.2 (below). Play Dispersed 3D stays at 1.3.3 and the Forest Trip Planner at 1.1.0. An installed plugin stays on the version in `plugin.json` until it changes, so this one also brings everything since 1.5.0: Field Guide 1.5.2 to 1.5.4 and Play Dispersed 3D 1.3.2 and 1.3.3.
+
+### 1.5.0 (2026-12-13)
 - A fifth skill joins the plugin: **Forest Trip Planner 1.1.0** (`skills/forest-trip-planner/`). It plans several nights the way people use a forest: each night is an area (one possible free camp plus up to three backups within 3 miles, straight line), each day is a move of about 10 to 45 miles to a new area, a short trip is a loop, a long trip stays about 3 nights in each area (never more than 5), and a move may cross into the next forest. Each camp has the Forest Service road sentence, and the plan ends in a link that opens the same plan in the trip planner on davelalande.com. It works by hand from the public forest files, with the connector's `plan_forest_trip` when the connector lists it, and it names two public data files: `/trip-plans/plans.json` (75 ready-made trips) and `/spring-2027/roads.json` (listed road dates, 65 forests). 10 offline checks and 6 live checks. It also teaches "Tomorrow's target" from the public forecast file, with facts only. The README now lists 20 connector tools. The other four skills are unchanged. The version moves because an installed plugin stays on the version in `plugin.json` until it changes.
 
 ### 1.4.1 (2026-12-10)
@@ -50,6 +52,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - The repo is now a Claude Code plugin and marketplace, `national-forest-overlanding`: one command installs both skills (as they sit in `skills/`, no second copy) and the American Adventurer connector (`https://davelalande.com/mcp`, no sign-in). The skills themselves are unchanged.
 
 ## Free Camping Near a Town
+
+### 1.0.2 (2026-12-23)
+- Says what to do when a season reads `check`: "check with the office," never open or closed.
+- Points to the connector's `trip_plan` for keeping the camps someone picked and for "anything new for my trip?". The script and its 10 live checks are unchanged.
 
 ### 1.0.0 (2026-11-24)
 - New. One question, one short answer: "where can I camp for free near <town>?" The free camps on record within 25 miles, nearest first, each with its record link, source and record date; "unrecorded" for anything the record does not hold. For dates, water, roads or a whole trip it hands off to the Field Guide.
@@ -98,8 +104,16 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Public Lands Field Guide
 
+### 1.6.0 (2026-12-23)
+- Teaches "anything new for my trip?": the connector's `trip_plan` has a `check` action that reads every night of a saved plan for new weather alerts, a changed season, a camp record that is gone and orders the forest posted, and says what it could not read.
+- Teaches the new fish answers: `fish_near_camps` takes a Montana town as well as a point, a kind of fish ("trout", "cutthroat", "bass", "any") as well as one species, looks out to 50 and then 100 miles when 25 finds nothing, and returns a `page` link to the same list on davelalande.com/fishing-montana/. A protected fish gets only the regulations line.
+- Teaches the plain-text copy of a shared plan, `https://davelalande.com/mcp/plan/<id>.txt` and `.html`, for an assistant that can fetch a page but not run scripts or call tools.
+- Teaches the season answer "check with the office": an opening date with no closing date is not "open" from October 1 to December 31.
+- Teaches the packing list's cold-night rule: from October 15 to May 15 a night can freeze at any height, so the bag is rated colder than the lowest night in the forecast.
+- Says plainly what our servers keep. `references/tools.md` said a saved plan is the only thing stored. That was wrong: a short note of each call and ordinary server logs are kept too, as https://davelalande.com/privacy/ says. `trip_plan` now has its own section in that file. Scripts and checks are unchanged.
+
 ### 1.5.4 (2026-12-23)
-- 24 tools, not 22. `SKILL.md` and `references/tools.md` now teach `trip_plan` (saves a trip plan, only when the person asks, with a private edit link and a read-only share link; its `gear` action returns a gear list) and `fish_near_camps` (Montana only: free camps near water where Montana Fish, Wildlife & Parks recorded a fish; a record is not a promise of fish today). `trip_plan` is the only tool that stores anything.
+- 24 tools, not 22. `SKILL.md` and `references/tools.md` now teach `trip_plan` (saves a trip plan, only when the person asks, with a private edit link and a read-only share link; its `gear` action returns a gear list) and `fish_near_camps` (Montana only: free camps near water where Montana Fish, Wildlife & Parks recorded a fish; a record is not a promise of fish today). `trip_plan` is the only tool that is not read-only.
 - `references/coverage.md`: 19,034 camps (was 19,036). Two boat ramps are no longer counted as camps. Scripts and checks are unchanged.
 
 ### 1.5.3 (2026-12-19)
@@ -167,6 +181,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release: national forest and BLM camping from sourced camp records, with the connector's tools listed.
 
 ## Overland Trip Kit
+
+### 1.1.0 (2026-12-23)
+- "Cold nights" in `references/gear-by-kind.md`: how to pick the bag and the pad for the coldest night of the trip. From October 15 to May 15 a night can freeze at any height, so a low camp is never called mild in those months. The checklist and `SKILL.md` point to it.
+- Names the connector's packing list (`trip_plan` with action `gear`) and plan check (`check`). `scripts/rig.py` and its 15 cases are unchanged.
 
 ### 1.0.4 (2026-12-04)
 - Names `plan_route` where the connector tools are listed: town to town over several nights, then `trip_check`, `posted_orders` and `road_to_camp`. Straight-line miles; an empty night is a real gap. No other change.

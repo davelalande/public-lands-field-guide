@@ -5,7 +5,7 @@ This checks OUR DATA PATH (the live API and the script), not a language model.
 Python standard library only; it runs near_town.py in this same process (no subprocess).
 Read-only. About 60 paced calls (it asks each camp record's page for a 200). Usage:
 
-  python run_checks.py            run all 8
+  python run_checks.py            run all 10
   python run_checks.py t4 t6      run only those
 Exit code 0 = all passed, 1 = at least one failed.
 """

@@ -52,8 +52,20 @@ Kinds only, never brands. If the person asks what to buy: name the kind and what
 |---|---|---|---|---|
 | Truck-bed shell with roof tent | truck | Stake out, pop up the shell, open the roof tent. | The bed: level and wind matter. | Pop down, latch, check the shell before driving. A tent left up when driving is damage. |
 | Van bed | van | Made up inside. | Sleep inside; level still matters. | Latch the cabinets. |
-| Sleeping bag and pad, by temperature rating | both | Choose at home against the real low for the dates. | Sleep. | Air and stow. Spring, summer and fall only. |
+| Sleeping bag and pad, by temperature rating | both | Choose at home for the coldest night of the trip (see "Cold nights" below). | Sleep. | Air and stow. Spring, summer and fall only. |
 | Air heater | van | Built in. | Takes the edge off a cool spring or fall night. | Built in. |
+
+### Cold nights
+
+A rule of thumb for picking the bag and the pad at home. It is not a forecast. The height is the person's own number, or the camp record's with the Field Guide. People carry one bag and one pad for the whole trip, so go by the coldest night.
+
+| The coldest night of the trip | Bag | Pad |
+|---|---|---|
+| October 15 to May 15, over 6,000 ft (over 5,000 ft at 40 N and north), or 8,000 ft and up in any month | rated 20F or colder | R 4 or more |
+| October 15 to May 15 at any lower height, or the height is not known | rated colder than the lowest night in the forecast for the week you go | R 4 or more |
+| May 16 to October 14, under 8,000 ft | a light bag or quilt, 30F to 40F | an ordinary pad (R 2) |
+
+The two cold rows also call for warm layers: a down jacket, fleece, long underwear. Look at the forecast the week you go, whatever the row says. This is the same rule the packing list on davelalande.com/planner uses.
 
 ## Recovery and the rig
 

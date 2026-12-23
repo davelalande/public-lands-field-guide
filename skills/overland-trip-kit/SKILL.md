@@ -1,12 +1,12 @@
 ---
 name: overland-trip-kit
-version: 1.0.4
+version: 1.1.0
 description: Gets a truck or van ready for an overlanding, boondocking or dispersed camping trip in the US. Use when someone asks what to pack or check, wants a packing list or camp checklist, asks how long their water, gas, battery or solar will last, how much water to carry, or wants a one-page trip sheet. Gear is named by kind, never by brand. Every number is the person's own or a labeled rule of thumb. States no facts about any place and never says a trip is safe.
 license: MIT-0. Credit is welcome, never required.
 compatibility: Needs nothing. scripts/rig.py needs Python 3.8 or newer. Pairs with the Public Lands Field Guide skill and the davelalande.com MCP connector for place facts.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.0.4"
+  version: "1.1.0"
   home: https://tinycorp.ai/install
 ---
 
@@ -33,6 +33,8 @@ Water, gas and power, with `scripts/rig.py`. Run `python scripts/rig.py --help`.
 
 If the davelalande.com connector is in your tool list, `rig_math` does water and gas and `trip_check` does a whole trip on dates. Neither does power; `rig.py` does. For a trip from one town to another over several nights, `plan_route` picks a recorded camp a night (straight-line miles; a night with no camp is a real gap); then `trip_check` does the gas and water, and `posted_orders` and `road_to_camp` check each leg.
 
+With a plan in hand, the connector's `trip_plan` with action `gear` writes a packing list with a reason on each line, from each night's date, height and road. If the plan is saved, `trip_plan` with action `check` answers "anything new for my trip?" for every night. Save a plan only when the person asks.
+
 Never say "enough." Say "by this arithmetic, about N days, with these assumptions," and list them. Power is not a promise either: sun, shade, cloud and season change the answer a lot.
 
 ## The checklists
@@ -42,6 +44,8 @@ Six lists, in [references/checklists.md](references/checklists.md): a week out, 
 ## Gear by kind
 
 [references/gear-by-kind.md](references/gear-by-kind.md) takes each kind of gear through set up, use and pack up. Kinds only, never a brand. If the person asks what to buy, name the kind, say what it does for the trip, ask what they already carry, and say it is their call. Never name a brand or a product, never say a thing is needed to be safe.
+
+**The bag and the pad: the coldest night decides.** A night from October 15 to May 15 can freeze at any height. For those nights, say: a bag rated colder than the lowest night in the forecast for the week you go (20F or colder at a high camp), a pad of R 4 or more, and warm layers. Never call those nights mild because the camp is low. The whole rule is under "Cold nights" in [references/gear-by-kind.md](references/gear-by-kind.md). It is a rule of thumb, not a forecast.
 
 ## The trip sheet
 
@@ -55,7 +59,7 @@ Spring, summer and fall only. A date in December, January or February gets "this
 
 Details in [references/honesty.md](references/honesty.md).
 
-- **No facts about a place.** No camp, rule, road, weather, fire order or water source comes from this kit.
+- **No facts about a place.** No camp, rule, road, weather, fire order, spring or creek comes from this kit.
 - **Never say a place is open, legal, passable or safe,** and never say a trip is safe.
 - **Never a general stay limit.** Limits differ by forest and by region. Say "as posted; ask the office."
 - **Natural water is untested: filter or boil.**

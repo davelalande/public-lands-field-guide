@@ -15,6 +15,6 @@ These are not records and they do not say a place is open, legal, passable or sa
 9. [ ] **The town run** planned from the recorded fuel, groceries, water and dump, in straight-line miles. The drive is longer.
 10. [ ] **A paper map and an offline map** of the forest and the way in. Ask the ranger district for its Motor Vehicle Use Map.
 11. [ ] **Tell someone**: leave them the trip sheet with the forest, the camp, the backup camp, who is going, the day you will be back, and the day they should call the ranger district or the county sheriff if they have not heard from you.
-12. [ ] **The morning you leave**: run `posted_orders` and `changes_since` again, read what is new, and call the office.
+12. [ ] **The morning you leave**: run `posted_orders` and `changes_since` again (for a saved plan, `trip_plan` with action `check` reads every night at once), read what is new and what could not be read, and call the office.
 
 For the full packing and camp checklists and water, gas and power math, see the Overland Trip Kit (https://tinycorp.ai/install).

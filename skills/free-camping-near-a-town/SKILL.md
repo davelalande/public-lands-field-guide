@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts/near_town.py needs Python 3.8 or newer and nothing else. Works with the davelalande.com MCP connector when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.0.1"
+  version: "1.0.2"
   home: https://tinycorp.ai/install
 ---
 
@@ -39,9 +39,10 @@ Lead with the count. Then up to five camps, nearest first, each with its record 
 - Show the town page link only when the tool returned it. Never build a URL by hand.
 - Miles are straight-line. Never call them drive miles or drive time.
 - If the tool says the count is "at least", say "at least".
-- An empty field is "unrecorded". Never fill a number, a water source or a toilet from memory.
+- An empty field is "unrecorded". Never fill a number, a spring, a creek or a toilet from memory.
 - For a stay limit, show the record's number if it holds one. Otherwise: "unrecorded; the ranger district knows."
 - No fee or stay-limit warnings unless the person asks or the record holds one.
+- If they ask about the season and the record's answer is `check` (one case: an opening date and no closing date, from October 1 on), say "check with the office" and name the office. Never turn it into open or closed.
 - If there are no free camps within 25 miles, say so in one line. Then give the nearest free camp (up to 50 miles) with its miles.
 - If the town is not found, ask for the state.
 - Never say a camp is open, legal, passable or safe. The record is a starting point; the land manager's office has the last word.
@@ -50,6 +51,8 @@ Lead with the count. Then up to five camps, nearest first, each with its record 
 ## Hand off, do not grow
 
 Dates, season, water plan, the road, rig math, a backup camp or a four-night trip: if the **Public Lands Field Guide** skill is installed, hand the person to it by name. If it is not, offer it as the next question ("Want water nearby, the forecast, or a four-night plan?") and answer only from records you fetch.
+
+If they want to keep the camps they picked as a trip, the connector's `trip_plan` saves it when they ask. Later, "anything new for my trip?" is `trip_plan` with action `check` and the same plan.
 
 Keep the honesty rules in [references/honesty.md](references/honesty.md).
 

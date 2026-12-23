@@ -20,7 +20,7 @@ These come from the API's own root text and the MCP server's rules. They bind bo
 ## What never to say
 
 - Never say a place is open, legal, passable or safe. Not "open," "you can camp there," "the road is fine," "safe to drink."
-- Never estimate a missing field: not a water source, a stay limit, a season, a price or a road class.
+- Never estimate a missing field: not a spring or a creek, a stay limit, a season, a price or a road class.
 - Never turn "no rules recorded" into "no rules" or "no closure."
 - Never say "no restrictions." Say "nothing recorded," or, from `posted_orders`, "nothing posted when we read it."
 - Never turn "Could not read" or "not read" from `posted_orders` into "none."
@@ -35,6 +35,8 @@ These come from the API's own root text and the MCP server's rules. They bind bo
 - Never plan snow or winter. Spring, summer and fall only.
 - Never showcase a paid group site. Free first, then unpriced.
 - Never send personal data to the API: no names, no email, no exact home location. The API needs none.
+- Never say "nothing is kept." What our servers keep is on the privacy page (https://davelalande.com/privacy/): a short note of each call (the tool, the time, a forest or town from the answer), ordinary server logs, and a trip plan only when someone saves one.
+- Never turn a season answer of "check" into open or closed. Say "check with the office" and name the office.
 - Never claim "first," "only" or "comprehensive." Say what is recorded and what is not.
 
 ## Manners in the field

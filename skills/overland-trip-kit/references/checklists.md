@@ -26,6 +26,7 @@ How to use them:
 
 - [ ] Camp and a backup camp picked, so a full or closed camp is not the end of the trip.
 - [ ] The dates, with the year said out loud.
+- [ ] Sleeping bag and pad picked for the coldest night of the trip. From October 15 to May 15 a night can freeze at any height: check the forecast the week you go and bring a bag rated colder than its lowest night. ("Cold nights" in [gear-by-kind.md](gear-by-kind.md) has the whole rule.)
 - [ ] The forest's posted orders on fire, food storage and closures read on the forest's own site, then the office called to confirm. Not finding an order is not the same as there being none. (The Field Guide's `posted_orders` quotes them for the forests it reads.)
 - [ ] The camp's rules read from the posting or the office: stay limit, season, fire rules. Stay limits differ by forest and by region, so use the posted one and nothing general.
 - [ ] The road asked about at the ranger district: its condition today, and its Motor Vehicle Use Map. This kit holds no road facts. (The Field Guide's `road_to_camp` gives the Forest Service record of the road, not today's condition.)

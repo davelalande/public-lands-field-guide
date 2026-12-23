@@ -29,6 +29,7 @@ LAND      <national forest or BLM field office>. Ranger district: <from land_at,
 
 CAMP      <name>. <record link>
           Cost: <free, fee or unpriced, with the record's evidence>
+          Permit or closure: <the record's access_note, whole. No note: "none noted, ask the office". Closed on your night: use another camp.>
           Stay limit: <as recorded, or "unrecorded">. Season: <as recorded for the dates, or "unrecorded">.
           Water: <the record's words, or "no water recorded here">. Nearest named stream: <name, straight-line miles; a map feature, not drinking water>.
           Toilet: <nearest recorded, straight-line miles, or "unrecorded">.
@@ -93,4 +94,5 @@ Camp records: American Adventurer (davelalande.com). <record links>
 - **Gas and water.** Copy the tool's own lines and its assumptions. If the person gave their own tank, water or mileage, use those and say so.
 - **Forecast.** Only what the forecast holds for the dates inside its window. Never an average, never "typical weather for that month".
 - **Without the connector.** `scripts/aa.py` (Field Guide 1.4 or newer) calls the same tools: `trip-check`, `rig`, `orders`, `road`, `land-at` and `changes`. With neither, fill what you can read from the record pages, do the arithmetic by hand or with the Overland Trip Kit's rig script (rig.py, in the Kit), and write "not read: ask <office>" on the ROAD and POSTED ORDERS lines.
+- **The link that goes with it.** `https://davelalande.com/trip/?camps=<slug>,<slug>&start=YYYY-MM-DD&end=YYYY-MM-DD` opens the same camps on a phone and prints on one page: up to 12 camps in order, one night each. It does not show permits or closures, so keep those lines on the sheet.
 - **Credit.** When the sheet uses a record, its last line carries the credit and the record links. Add each source the sheet used.

@@ -91,7 +91,7 @@ It never says "enough," and it never says a trip is safe.
 | `skills/public-lands-field-guide/SKILL.md` | The Field Guide's instructions |
 | `.../scripts/aa.py` | Read-only helper for the API and seven connector tools (trip check, rig math, posted orders, the recorded road, whose land, what changed, coverage). Python 3.8+, standard library only. Camps, forests, weather, fire, water near a point (springs, waterfalls, hot springs, lakes, reservoirs, rivers, creeks, fill points), the nearest recorded toilets (20,621), and resupply near a point: drinking water, showers, dump stations, fuel, groceries, propane |
 | `.../references/` | Order of work, honesty rules, tools, a before-you-go list, trip sheet, what you can ask, coverage, sources |
-| `.../checks/` | 39 questions that test the data path (needs internet) |
+| `.../checks/` | 40 questions that test the data path (needs internet) |
 | `skills/forest-trip-planner/SKILL.md` | The planner skill's instructions: possible free camps for several nights, each night an area with up to three backups within 3 miles (straight line), a move of about 10 to 45 miles between areas, the Forest Service road sentence for each camp, and a link that opens the same plan in the trip planner on davelalande.com/planner |
 | `.../checks/` | 10 offline checks of the skill text and the link shape, and 6 live read-only checks (run with `--live`; needs internet) |
 | `skills/overland-trip-kit/SKILL.md` | The Kit's instructions |
@@ -101,7 +101,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.1.0`, Public Lands Field Guide `1.7.0`, Overland Trip Kit `1.1.1`, Play Dispersed 3D `1.3.3`, Forest Trip Planner `1.1.1`. Plugin `1.7.0`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.1.1`, Public Lands Field Guide `1.7.1`, Overland Trip Kit `1.1.2`, Play Dispersed 3D `1.3.3`, Forest Trip Planner `1.1.2`. Plugin `1.7.1`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
@@ -186,7 +186,7 @@ Limits, stated plainly:
 - `posted_orders` quotes what a forest posted on its own alerts page, for the forests we read. "Nothing posted when we read it" is not "no fire ban," and "could not read" is never "none."
 - `road_to_camp` gives the Forest Service's recorded road to a camp in 20 national forests. It is the record, not today's condition. Anywhere else roads are not in the records, and the skill sends you to the office.
 - Distances are straight-line miles, not drive time. `plan_route` plans town to town on those miles, says plainly when a night has no camp, and checks no road, closure or fire order.
-- A camp can carry an `access_note`: a permit it needs, or a season when the public is shut out (619 camps on December 23, 2026). The skills say it with the camp's name. A camp without one may still need a permit.
+- A camp can carry an `access_note`: a permit it needs, or a season when the public is shut out (622 camps on December 23, 2026). The skills read it before they call a camp free tonight, and say it with the camp's name. A camp without one may still need a permit.
 - A season can read "check with the office": the record does not settle that date (one case: an opening date, no closing date, and it is October 1 or later). That is not open and not closed.
 - "Nothing new" for a saved plan covers weather alerts, seasons, camp records and the orders posted by the forests we read. It says what it could not read. It does not read road conditions or whether a camp is taken.
 - What our servers keep: a short note of each connector call (the tool, the time, a forest or town from the answer), ordinary server logs, and a trip plan only when someone saves one. No account, no name, no email. The whole list: https://davelalande.com/privacy/

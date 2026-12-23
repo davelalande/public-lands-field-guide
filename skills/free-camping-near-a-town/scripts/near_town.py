@@ -9,7 +9,8 @@ It reads the same two addresses the Field Guide's aa.py "town" command reads:
 and keeps only the camps whose cost verdict is "free". Distances are straight-line miles.
 A null or missing field is UNRECORDED; nothing is estimated. If no free camp is on record
 inside the radius, it widens once to 50 miles and gives the nearest free camp, with its miles.
-A camp's permit or closed season (access_note) is printed right after its name. For one of the 30 big
+A camp's permit or closed season (access_note) is printed right after its name. A camp that is closed now
+is not counted and not in the list: it is named in a line of its own. For one of the 30 big
 cities it also gives the page of free camps within 100 miles, read from davelalande.com/free-camping-near/ .
 Exit code 0 = answered, 2 = town not found (ask for the state), 1 = could not read.
 Makes no account and sends no personal data.
@@ -25,10 +26,11 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://davelalande.com"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.0"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.1"
 CREDIT = "Camp records: American Adventurer (davelalande.com)"
 OSM = "Where a record's source names OpenStreetMap, also credit: (c) OpenStreetMap contributors (ODbL)."
 WIDE = 50
+SHUT = re.compile(r"^(?:closed|road closed|no camping)\b|\bcloses (?:this area|the land)\b", re.I)
 PACE = 0.5
 _last = [0.0]
 
@@ -179,6 +181,12 @@ def trim(c):
     }
 
 
+def shut(c):
+    """True when the camp's own note says it is closed, or allows no camping, today. The cost stays "free": it is only about money."""
+    note = c.get("access_note") or ""
+    return bool(SHUT.search(note)) and "; not closed on" not in note
+
+
 def free_near(lat, lon, radius):
     url, data = get("/api/near", {"lat": lat, "lon": lon, "radius": radius, "limit": 100})
     free = [c for c in data.get("camps", []) if c.get("cost") == "free"]
@@ -188,6 +196,7 @@ def free_near(lat, lon, radius):
 def answer(name, state, radius, limit):
     (lat, lon, tname, tstate, _), others = find_town(name, state)
     url, data, free = free_near(lat, lon, radius)
+    closed, free = [c for c in free if shut(c)], [c for c in free if not shut(c)]
     out = {
         "request_url": url,
         "source": "American Adventurer records (davelalande.com); the record's own source is named inside",
@@ -207,12 +216,15 @@ def answer(name, state, radius, limit):
         "free_count_note": ("counted among the nearest 100 camps the API returned (any cost), so a busy area may hold more"
                             if len(data.get("camps", [])) >= 100 else "counted among all camps the API returned inside the radius"),
         "camps": [trim(c) for c in free[:limit]],
+        "closed_now_count": len(closed),
+        "closed_now": [{"name": c.get("name"), "slug": c.get("slug"), "miles": c.get("miles"), "access_note": c.get("access_note"), "record_url": c.get("url")} for c in closed[:limit]],
         "zero_result": None,
     }
     if not free:
         url2, data2, free2 = free_near(lat, lon, WIDE)
+        free2 = [c for c in free2 if not shut(c)]
         out["zero_result"] = {
-            "said": "No free camps on record within %g miles of %s, %s." % (radius, tname, tstate),
+            "said": ("Every free camp on record within %g miles of %s, %s is closed now." if closed else "No free camps on record within %g miles of %s, %s.") % (radius, tname, tstate),
             "widened_radius_miles": WIDE,
             "request_url": url2,
             "nearest_free_camp": trim(free2[0]) if free2 else None,
@@ -244,6 +256,9 @@ def text(o):
         c = z["nearest_free_camp"]
         out.append(("Nearest free camp on record (within %d miles): " % WIDE + line(c)) if c
                    else "None within %d miles either." % WIDE)
+    if o["closed_now"]:
+        out.append("Closed now, so not counted above (%d): %s." % (o["closed_now_count"], "; ".join(
+            "%s, %s mi (%s)" % (c["name"], c["miles"], (c["access_note"] or "").split(" Source, read ")[0].rstrip(".")) for c in o["closed_now"])))
     if o["city_page"]:
         p = o["city_page"]
         out.append("Free camps within 100 miles of %s: %d (%s). %s" % (t["name"], p["free_camps_within_100_miles"], p["says"], p["url"]))

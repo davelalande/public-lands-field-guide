@@ -107,6 +107,13 @@ def check(c):
             bad.append("no camp here carries its permit note")
         elif named[0]["access_note"].split(" Source, read ")[0].rstrip(".") not in nt.text(o):
             bad.append("the permit note is in the data but not in the plain answer")
+    elif kind == "closed":
+        if any(nt.shut(cp) for cp in o["camps"]):
+            bad.append("a camp that is closed now is in the free list")
+        if not o["closed_now"]:
+            bad.append("no camp here is said to be closed (check whether the closure ended)")
+        elif "Closed now, so not counted above" not in nt.text(o):
+            bad.append("the closed camps are in the data but not in the plain answer")
     elif kind == "city_page":
         if (o.get("city_page") or {}).get("url") != c["url"]:
             bad.append("expected the page %s, got %r" % (c["url"], o.get("city_page")))

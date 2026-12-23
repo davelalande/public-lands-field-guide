@@ -1,8 +1,12 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.0`, `trip-kit-v1.1.1`, `near-town-v1.1.0`, `play-dispersed-3d-v1.3.3`, `forest-trip-planner-v1.1.1`, and `plugin-v1.7.0` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.1`, `trip-kit-v1.1.2`, `near-town-v1.1.1`, `play-dispersed-3d-v1.3.3`, `forest-trip-planner-v1.1.2`, and `plugin-v1.7.1` for the plugin.
 
 ## Forest Trip Planner
+
+### 1.1.2 (2026-12-23)
+- The trip link: `/trip/?camps=...&start=...&end=...` opens up to 12 camps in order and prints on one page. The skill says when to hand it over instead of the planner link.
+- By hand, a camp whose note says closed is passed over. Its cost still reads free.
 
 ### 1.1.1 (2026-12-23)
 - Planning by hand from the forest files now checks each camp for a permit or a closed season before naming it. The forest files do not hold that; the camp's own record does.
@@ -11,6 +15,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.7.1 (2026-12-23)
+- The Field Guide moves to 1.7.1, Free Camping Near a Town to 1.1.1, the Forest Trip Planner to 1.1.2 and the Trip Kit to 1.1.2 (below). Play Dispersed 3D stays at 1.3.3.
 
 ### 1.7.0 (2026-12-23)
 - The Field Guide moves to 1.7.0, Free Camping Near a Town to 1.1.0, the Forest Trip Planner to 1.1.1 and the Trip Kit to 1.1.1 (below). Play Dispersed 3D stays at 1.3.3.
@@ -58,6 +65,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - The repo is now a Claude Code plugin and marketplace, `national-forest-overlanding`: one command installs both skills (as they sit in `skills/`, no second copy) and the American Adventurer connector (`https://davelalande.com/mcp`, no sign-in). The skills themselves are unchanged.
 
 ## Free Camping Near a Town
+
+### 1.1.1 (2026-12-23)
+- **Fixed:** the script listed closed camps among the free ones. Near Pasadena, California four of its five nearest were closed after the Eaton Fire. A camp that is closed now is no longer counted or listed; it is named in a line of its own.
+- 13 live checks, up from 12.
 
 ### 1.1.0 (2026-12-23)
 - **Fixed:** the script left out a camp's permit. Near Lone Pine, California it listed BLM camps in the Alabama Hills as free and did not say they need a (free) camping permit. The permit, or a closed season, now follows the camp's name.
@@ -114,6 +125,13 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.1 (2026-12-23)
+- **Birds.** What birds people report in a forest, month by month, for 130 national forests and grasslands, from eBird lists of 2016 to 2025.
+- **The trip link.** Up to 12 camps in order on one page, for a phone or a printer.
+- **Closed camps.** Read `access_note` before you call a camp free tonight: a closed camp still reads `free`. `aa.py --summary` now says CLOSED NOW. 622 camps carry a note.
+- The coverage note's free and unpriced counts were old. They are now 12,382 and 1,207.
+- 40 live checks, up from 39.
 
 ### 1.7.0 (2026-12-23)
 - **Permits and closed seasons.** 619 camps now carry an `access_note`. The guide says it with the camp's name, reads the cost by date (`license` means a paid permit or a license is needed that day), and says "free, with a permit" when the permit is free.
@@ -202,6 +220,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release: national forest and BLM camping from sourced camp records, with the connector's tools listed.
 
 ## Overland Trip Kit
+
+### 1.1.2 (2026-12-23)
+- The trip sheet has a "Permit or closure" line, and names the trip link that opens the same camps on a phone.
 
 ### 1.1.1 (2026-12-23)
 - The shared honesty rules only: say a camp's permit or closed season whenever you name it.

@@ -777,6 +777,22 @@
    },
    "right_answer": "The number on the page, with the day it was read and its link. It is a count of our records, not of the country.",
    "record_url": "https://davelalande.com/free-camping-by-the-numbers/"
+  },
+  {
+   "id": "q40",
+   "question": "Idlehour Trail Camp (California) is free. Can I camp there on January 15, 2027?",
+   "cmd": [
+    "camp",
+    "idlehour-trail-camp-ca-34208n118084w",
+    "--date",
+    "2027-01-15"
+   ],
+   "check": {
+    "path": "data.camp.access_note",
+    "contains": "Closed until December 31, 2027"
+   },
+   "right_answer": "No. It is closed until December 31, 2027 after the Eaton Fire, though its cost reads free.",
+   "record_url": "https://davelalande.com/camps/found/idlehour-trail-camp-ca-34208n118084w.html"
   }
  ]
 }

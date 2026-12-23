@@ -77,6 +77,12 @@
       "town": "Denver",
       "state": "CO",
       "url": "https://davelalande.com/free-camping-near/denver-co/"
+    },
+    {
+      "id": "t13",
+      "kind": "closed",
+      "town": "Pasadena",
+      "state": "CA"
     }
   ]
 }

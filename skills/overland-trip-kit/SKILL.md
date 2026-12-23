@@ -1,12 +1,12 @@
 ---
 name: overland-trip-kit
-version: 1.1.1
+version: 1.1.2
 description: Gets a truck or van ready for an overlanding, boondocking or dispersed camping trip in the US. Use when someone asks what to pack or check, wants a packing list or camp checklist, asks how long their water, gas, battery or solar will last, how much water to carry, or wants a one-page trip sheet. Gear is named by kind, never by brand. Every number is the person's own or a labeled rule of thumb. States no facts about any place and never says a trip is safe.
 license: MIT-0. Credit is welcome, never required.
 compatibility: Needs nothing. scripts/rig.py needs Python 3.8 or newer. Pairs with the Public Lands Field Guide skill and the davelalande.com MCP connector for place facts.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.1"
+  version: "1.1.2"
   home: https://tinycorp.ai/install
 ---
 
@@ -50,6 +50,8 @@ Six lists, in [references/checklists.md](references/checklists.md): a week out, 
 ## The trip sheet
 
 One printable page, format in [references/trip-sheet.md](references/trip-sheet.md). This kit fills the rig and supplies block: RIG, GAS, WATER and POWER. With the Public Lands Field Guide and its connector present, they fill the place lines. Without them, write "Place facts: not from this kit" and leave those lines out.
+
+If the person already has camp pages from davelalande.com for their nights, give them the trip link with the sheet: `https://davelalande.com/trip/?camps=<slug>,<slug>&start=YYYY-MM-DD&end=YYYY-MM-DD`. It takes up to 12 camps in order, one night each, and prints on one page. The slug is the last part of a camp page's address, without `.html`. Never make one up. The page holds the place facts; this kit still states none. It does not show permits or closures, so tell the person to read each camp's page before they go.
 
 ## Seasons
 

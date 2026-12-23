@@ -6,7 +6,7 @@
   python run_checks.py n2 o3      run only those
 Exit code 0 = all passed, 1 = at least one failed.
 
-Offline checks (o1 to o10) read only SKILL.md (1.1.0: areas, moves, loop / stay / two-forest links). Live checks (n1 to n6) are plain GETs, paced, one fixed User-Agent.
+Offline checks (o1 to o10) read only SKILL.md (1.1.0: areas, moves, loop / stay / two-forest links). Live checks (n1 to n7) are plain GETs, paced, one fixed User-Agent.
 Python 3.8+, standard library only.
 """
 import json
@@ -20,7 +20,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.join(HERE, "..", "SKILL.md")
 SITE = "https://davelalande.com"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) forest-trip-planner-checks/1.1.0"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) forest-trip-planner-checks/1.1.2"
 TEXT = open(SKILL, encoding="utf-8").read()
 BODY = TEXT.split("---", 2)[2] if TEXT.startswith("---") else TEXT
 STANDING = [
@@ -202,11 +202,24 @@ def n6():
     return all(t in names for t in need), "%d tools; new ones listed: %s" % (len(names), have or "none yet")
 
 
+
+def n7():
+    link = re.search(r"https://davelalande\.com/trip/\?camps=([a-z0-9,-]+)&start=(\d{4}-\d{2}-\d{2})&end=(\d{4}-\d{2}-\d{2})", BODY)
+    if not link:
+        return False, "no trip link example in SKILL.md"
+    s, b = get("/trip/?" + link.group(0).split("?", 1)[1])
+    page = b.decode("utf-8")
+    slugs = link.group(1).split(",")
+    gone = [x for x in slugs if get("/api/camps/" + x)[0] != 200]
+    return s == 200 and "qs.get('camps')" in page and "qs.get('start')" in page and "qs.get('end')" in page and "slice(0, 12)" in page and not gone, "%d camps in the example; the page reads camps, start and end" % len(slugs)
+
+
 OFFLINE = [("o1", "name and version", o1), ("o2", "banned words", o2), ("o3", "standing lines", o3), ("o4", "example link parses", o4),
            ("o5", "credit line", o5), ("o6", "data files named", o6), ("o7", "links stay on our two sites", o7),
            ("o8", "new rule in, old rule out", o8), ("o9", "loop, stay, two-forest and old links read", o9), ("o10", "numbers match the plan maker", o10)]
 LIVE = [("n1", "forest index", n1), ("n2", "planner SKILL.md is served", n2), ("n3", "one pack has the fields", n3),
-        ("n4", "roads.json: 65 forests", n4), ("n5", "plans.json: 75 trips", n5), ("n6", "tools/list has the tools the skill names", n6)]
+        ("n4", "roads.json: 65 forests", n4), ("n5", "plans.json: 75 trips", n5), ("n6", "tools/list has the tools the skill names", n6),
+        ("n7", "the trip link opens a page that reads it", n7)]
 
 
 def main():

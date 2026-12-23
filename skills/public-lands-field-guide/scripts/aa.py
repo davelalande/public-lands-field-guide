@@ -447,7 +447,9 @@ def fmt_camp(c):
         bits.append("stay limit unrecorded")
     bits.append("water on record" if c.get("water") else "no water recorded")
     if c.get("access_note"):                                 # a permit it needs, or a season when the public is shut out: right after the name
-        bits.insert(1, "PERMIT OR CLOSED SEASON: " + c["access_note"].split(" Source, read ")[0])
+        said = c["access_note"].split(" Source, read ")[0]
+        now = re.search(r"^(?:closed|road closed|no camping)\b|\bcloses (?:this area|the land)\b", said, re.I) and "; not closed on" not in said
+        bits.insert(1, ("CLOSED NOW, DO NOT OFFER: " if now else "PERMIT OR CLOSED SEASON: ") + said)
     return " | ".join(str(b) for b in bits) + "\n    url: " + str(c.get("url"))
 
 

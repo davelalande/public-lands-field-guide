@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts/near_town.py needs Python 3.8 or newer and nothing else. Works with the davelalande.com MCP connector when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.0"
+  version: "1.1.1"
   home: https://tinycorp.ai/install
 ---
 
@@ -36,6 +36,7 @@ Lead with the count. Then up to five camps, nearest first, each with its record 
 ## Rules
 
 - List only records whose cost is free. A fee or unpriced record never appears in the free list.
+- **Read `access_note` first.** A closed camp still reads `free`, because `cost` is only about money. If the note says closed, road closed or no camping now, leave it out of the count and the list, then name it in one line as closed. The script does this.
 - If a camp has an `access_note` (a permit it needs, or a season when the public is shut out), say it right after the name. A free permit is "free, with a permit," never only "free."
 - **A big city.** 30 cities have a page of free camps within 100 straight-line miles, with which way to drive and the lowest camps for the cold months. Give it when the person starts from a city, or when nothing is on record within 25 miles. The script prints it. Without the script, take the link from the list at https://davelalande.com/free-camping-near/ .
 - Show the town page link only when the tool returned it. Never build a URL by hand.

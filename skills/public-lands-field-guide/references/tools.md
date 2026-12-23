@@ -126,8 +126,9 @@ One bag and one pad for the whole trip, so the coldest night decides. The two co
 
 ## access_note: a permit, or a season when the public is shut out
 
-619 camps carried one on December 23, 2026. The connector and the API both send it as `access_note`, right after the camp's name. `camp_detail` gives the whole note (who to call, how far ahead, the price, the sources and the day we read them); lists give one sentence and the source.
+622 camps carried one on December 23, 2026. That day 34 of them were closed to camping, to vehicles or to everyone; 28 of those are winter wildlife areas in Wyoming. The connector and the API both send it as `access_note`, right after the camp's name. `camp_detail` gives the whole note (who to call, how far ahead, the price, the sources and the day we read them); lists give one sentence and the source.
 
+- **Closed now is not in `cost`.** Idlehour Trail Camp in California reads `free` and is closed until December 31, 2027. Read the note first. When it says closed, road closed or no camping for the night asked, leave the camp out of the answer or list it last as closed. A note that ends "not closed on <date>" is about another season.
 - Say the note whenever you name the camp, right after the name. The `summary` and `spoken` lines already hold the short form: do not drop it.
 - **Cost goes by the date.** On dates a paid permit is needed, `cost` reads `license` and `cost_evidence` says why. Send `date` with `camp_detail` when the person has one. A rule can start later: Missouri's conservation areas need no permit until the end of February 2027, and a $5 permit from March 2027.
 - **A free permit is still a permit.** McGregor Range in New Mexico reads `free`, and needs a free Fort Bliss permit and camping set up 1 to 2 weeks ahead. Say "free, with a permit."
@@ -145,6 +146,28 @@ Use it for "where can I camp free near Bozeman and catch trout?" Send `species` 
 - Each camp comes with the water, the years Montana Fish, Wildlife & Parks (FWP) recorded or stocked the fish, and straight-line miles.
 
 Say "recorded" or "stocked," with the years, and name FWP. A record is not a promise of fish today. Never quote a fishing rule and never say a water is open: send the person to FWP's regulations. For a protected fish give only the rules line the tool gives. Montana is the only state in these records.
+
+## Birds people report in a forest (a page, not a tool)
+
+`https://davelalande.com/birds/<forest-slug>/?m=6` answers "what birds am I likely to notice in this forest in June?" The slug is the one the forest page uses, and `m` is the month (1 to 12). The front page, https://davelalande.com/birds/ , lists the 130 national forests and grasslands that have one. If a forest is not on it, say so, and do not guess an address.
+
+- Each page ranks birds by how many of that month's birders' lists name them, from eBird reports made in 2016 to 2025. Say it that way: "on about 5 of 10 lists in June," never "a 50% chance."
+- A report is what a person wrote down, not a count of the birds that live there. A bird that is missing from the page may still be there. Night birds are reported less, because most people go out by day.
+- A month with fewer than 50 lists is left out. Say there are too few reports for it, and do not fill it in from memory.
+- The numbers cover the whole forest. Never turn them into a spot, a road or a camp, and never help anyone find a nest. Some easily disturbed birds are left off on purpose; say so if asked.
+- Credit: EOD - eBird Observation Dataset, Cornell Lab of Ornithology, through GBIF.org, CC BY 4.0, https://doi.org/10.15468/aomfnb.
+
+## The trip link: camps in order, on one page
+
+`https://davelalande.com/trip/?camps=<slug>,<slug>&start=YYYY-MM-DD&end=YYYY-MM-DD`
+
+Build it when the person has settled on camps and wants them on a phone or on paper. The slug is the last part of the camp page's address, without `.html`.
+
+- Up to 12 camps, in the order of the nights, one night each. More than 12 are dropped without a word, so split a longer trip into two links. A camp named twice counts once.
+- `start` is the first night and `end` the last. Send both. Each camp's season is read for its own night.
+- **The page does not show `access_note`.** Say each permit beside the link, and never put in a camp whose note says closed on that night.
+- Use slugs from an answer, never from memory. A slug the page does not know is left out.
+- For one forest with backups for each night, the planner link is better: `plan_forest_trip` gives it as `planner_link`.
 
 ## Pages and files that are not tools
 

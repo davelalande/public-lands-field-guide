@@ -1,0 +1,3 @@
+# LF everywhere, so sha256sum -c CHECKSUMS.txt also passes on a Windows clone
+* text=auto eol=lf
+*.png binary

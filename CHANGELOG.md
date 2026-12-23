@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.3`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.3.3`, `forest-trip-planner-v1.1.0`, and `plugin-v1.5.0` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.5.4`, `trip-kit-v1.0.4`, `near-town-v1.0.1`, `play-dispersed-3d-v1.3.3`, `forest-trip-planner-v1.1.0`, and `plugin-v1.5.0` for the plugin.
 
 ## Unreleased
 
@@ -97,6 +97,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.5.4 (2026-12-23)
+- 24 tools, not 22. `SKILL.md` and `references/tools.md` now teach `trip_plan` (saves a trip plan, only when the person asks, with a private edit link and a read-only share link; its `gear` action returns a gear list) and `fish_near_camps` (Montana only: free camps near water where Montana Fish, Wildlife & Parks recorded a fish; a record is not a promise of fish today). `trip_plan` is the only tool that stores anything.
+- `references/coverage.md`: 19,034 camps (was 19,036). Two boat ramps are no longer counted as camps. Scripts and checks are unchanged.
 
 ### 1.5.3 (2026-12-19)
 - Five roads, not three. `SKILL.md` and `references/tools.md` said the `game` tool serves "three 2027 game roads". The game has five real public-land roads (three in Montana, one in Utah, one in Arizona; the Utah and Arizona roads are on BLM land), and the skill now says five. The two newest Montana roads may not have a road brief yet. A link given to the person never carries `ai=1`. Scripts and `checks/questions.json` are unchanged.

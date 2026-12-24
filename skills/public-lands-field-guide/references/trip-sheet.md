@@ -29,7 +29,7 @@ LAND      <national forest or BLM field office>. Ranger district: <from land_at,
 
 CAMP      <name>. <record link>
           Cost: <free, fee or unpriced, with the record's evidence>
-          Permit or closure: <the record's access_note, whole. No note: "none noted, ask the office". Closed on your night: use another camp.>
+          Permit or closure: <the record's access_note, whole. No note: "none noted, ask the office". Closed, listed as closed or "check first" on your night: use another camp.>
           Stay limit: <as recorded, or "unrecorded">. Season: <as recorded for the dates, or "unrecorded">.
           Water: <the record's words, or "no water recorded here">. Nearest named stream: <name, straight-line miles; a map feature, not drinking water>.
           Toilet: <nearest recorded, straight-line miles, or "unrecorded">.
@@ -42,10 +42,10 @@ UNRECORDED, AND WHO TO ASK
           Always on this list: today's road condition, permits, sky view for Starlink.
 
 ROAD      The record's road nearest the camp pin (road_to_camp): <road number and name>.
-          The Forest Service record lists it for <vehicle classes>, <dates as recorded>. Maintenance level <n>. Surface: <as recorded>.
+          The Forest Service or BLM record lists it for <vehicle classes>, <dates as recorded>. Maintenance level <n>. Surface: <as recorded>.
           Road to pin: <distance as the record gives it>.
           This is the record, not today's condition, and not a promise the road is open. Ask <office>. Read the signs and gates.
-          <Or: "Unrecorded: this camp is outside the forests road_to_camp covers. Ask <office>.">
+          <Or: "Unrecorded: no road on record within a mile of the pin. Ask <office>.">
 
 TOWN RUN  <town>, <straight-line miles>; the drive is longer. Planned for day <n>.
           Fuel: <name, miles>. Groceries: <name, miles>. Water: <name, miles, or "unrecorded">. Dump: <name, miles, or "unrecorded">.

@@ -16,7 +16,9 @@ Camp records: American Adventurer (davelalande.com)
 - The count comes from the tool. If the tool says it is a floor ("at least"), say "At least 90 free camps ...".
 - One line per camp: name, straight-line miles, land manager (or "manager unrecorded"), one recorded fact (water, toilet), the record link.
 - A permit or a closed season (`access_note`) goes right after the camp's name: "BLM Designated Campsite (needs a free Alabama Hills camping permit), 1.9 mi, BLM."
-- Say the record date once: "Record date: 2026-09-24."
+- Closed camps go in one line after the list, never in it: "Closed by the record, so not counted above (2): <camp>, <miles> mi (Listed as closed: the Forest Service's record says closed)."
+- A camp whose note starts "Check first" goes in its own line: "Free on record but not offered, call the ranger station first (1): <camp>, <miles> mi."
+- Say the record date once: "Record date: 2026-12-07."
 - An empty field is "unrecorded". Say nothing about a field the record does not hold, except a stay limit when asked.
 - Stay limit, when asked: the record's number if it holds one. Otherwise: "unrecorded; the ranger district knows."
 

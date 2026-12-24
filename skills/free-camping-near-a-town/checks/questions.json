@@ -1,5 +1,5 @@
 {
-  "about": "18 checks (17 live, one offline) of the data path behind 'where can I camp for free near <town>?'. They run scripts/near_town.py in this same process. They test our records and the script, not a language model. A town's count changes when the records are rebuilt, so the checks never pin a count: they test that camps exist, that each one is free on its record, that each record link answers 200, and that the envelope keeps its five keys.",
+  "about": "20 checks (19 live, one offline) of the data path behind 'where can I camp for free near <town>?'. They run scripts/near_town.py in this same process. They test our records and the script, not a language model. A town's count changes when the records are rebuilt, so the checks never pin a count: they test that camps exist, that each one is free on its record, that each record link answers 200, and that the envelope keeps its five keys.",
   "written": "2026-11-24",
   "checks": [
     {
@@ -115,6 +115,19 @@
       "state": "",
       "expect": ["Virginia City", "MT"],
       "also": true
+    },
+    {
+      "id": "t19",
+      "kind": "check_first",
+      "town": "Beaver",
+      "state": "UT"
+    },
+    {
+      "id": "t20",
+      "kind": "count",
+      "town": "Bozeman",
+      "state": "MT",
+      "page": "https://davelalande.com/near/bozeman-mt/"
     },
     {
       "id": "t18",

@@ -11,7 +11,7 @@ These come from the API's own root text and the MCP server's rules. They bind bo
 - "Confirm with <the land manager's office> before you go. Signs on the ground and the office win."
 - "Nothing is recorded for that. I cannot verify it." For road conditions today, a permit no record names, and any forest `posted_orders` does not read.
 - For posted orders: the forest's words as written, with the read time. "Nothing posted when we read it on <date>. Confirm with <office>." Not "no fire ban."
-- For a recorded road: "The Forest Service record lists this road for <vehicle classes>. That is the record, not today's condition."
+- For a recorded road: "The Forest Service (or BLM) record lists this road for <vehicle classes>. That is the record, not today's condition."
 - "I could not read that. That is not the same as none." When a call fails.
 - "Free" and "unpriced" as the records give them. Unpriced means we found no price. Say so.
 - Quote the forecast as written, with its read time. Quote wildfire reports as reports.
@@ -36,6 +36,8 @@ These come from the API's own root text and the MCP server's rules. They bind bo
 - Never showcase a paid group site. Free first, then unpriced.
 - Never send personal data to the API: no names, no email, no exact home location. The API needs none.
 - Never say "nothing is kept." What our servers keep is on the privacy page (https://davelalande.com/privacy/): a short note of each call (the tool, the time, a forest or town from the answer), ordinary server logs, and a trip plan only when someone saves one.
+- Never offer a camp whose `cost` reads `closed`, or whose note starts "Closed", "Listed as closed", "Road closed", "No camping" or "Check first". If the person asks for it by name, say the note's words and the day it was read, and name the office. Never say "closed now": say "closed, read <date>."
+- Never turn "not listed as closed" into open.
 - Never name a camp without its `access_note`, when it has one: a permit it needs, or a season when the public is shut out. A camp with a free permit is "free, with a permit," never only "free."
 - Never turn a season answer of "check" into open or closed. Say "check with the office" and name the office.
 - Never claim "first," "only" or "comprehensive." Say what is recorded and what is not.

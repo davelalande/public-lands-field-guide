@@ -7,10 +7,12 @@ It reads the same two addresses the Field Guide's aa.py "town" command reads:
   https://davelalande.com/towns.json     (the town's point; a small place comes from towns_more.json)
   https://davelalande.com/api/near       (camps near that point, nearest first)
 and keeps only the camps whose cost verdict is "free". Distances are straight-line miles.
+For 25 miles it also asks https://davelalande.com/api/camps for the town: the same count as the town's page.
 A null or missing field is UNRECORDED; nothing is estimated. If no free camp is on record
 inside the radius, it widens once to 50 miles and gives the nearest free camp, with its miles.
 A camp's permit or closed season (access_note) is printed right after its name. A camp that is closed now
-is not counted and not in the list: it is named in a line of its own. For one of the 30 big
+is not counted and not in the list: it is named in a line of its own. So is a camp whose note says "Check first":
+it counts as free on record, and it is not offered. For one of the 30 big
 cities it also gives the page of free camps within 100 miles, read from davelalande.com/free-camping-near/ .
 Exit code 0 = answered, 2 = town not found (ask for the state), 1 = could not read.
 Makes no account and sends no personal data.
@@ -27,11 +29,12 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://davelalande.com"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.3"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.4"
 CREDIT = "Camp records: American Adventurer (davelalande.com)"
 OSM = "Where a record's source names OpenStreetMap, also credit: (c) OpenStreetMap contributors (ODbL)."
 WIDE = 50
-SHUT = re.compile(r"^(?:closed|road closed|no camping)\b|\bcloses (?:this area|the land)\b", re.I)
+SHUT = re.compile(r"^(?:closed|listed as closed|road closed|no camping)\b|\bcloses (?:this area|the land)\b", re.I)
+CHECK = re.compile(r"^check first\b", re.I)               # the land manager's record says closed with no reason, or two sources disagree
 NOT_A_CAMP = re.compile(r"^(?:no camping found|not a public camp|not a camp)\b", re.I)     # the note says the place is no public camp
 PACE = 0.5
 _last = [0.0]
@@ -229,21 +232,41 @@ def trim(c):
 
 
 def shut(c):
-    """True when the camp's own note says it is closed, or allows no camping, today. The cost stays "free": it is only about money."""
+    """True when the record says closed, or the camp's own note says it is closed or allows no camping today."""
     note = c.get("access_note") or ""
-    return bool(SHUT.search(note)) and "; not closed on" not in note
+    return c.get("cost") == "closed" or (bool(SHUT.search(note)) and "; not closed on" not in note)
 
 
-def free_near(lat, lon, radius):
+def near(lat, lon, radius):
+    """-> (url, the API's answer, the free camps nearest first, the camps that are closed)"""
     url, data = get("/api/near", {"lat": lat, "lon": lon, "radius": radius, "limit": 100})
-    free = [c for c in data.get("camps", []) if c.get("cost") == "free" and not NOT_A_CAMP.search(c.get("access_note") or "")]
-    return url, data, free
+    rows = [c for c in data.get("camps", []) if c.get("cost") in ("free", "closed") and not NOT_A_CAMP.search(c.get("access_note") or "")]
+    return url, data, [c for c in rows if not shut(c)], [c for c in rows if shut(c)]
+
+
+def town_answer(name, state, lat, lon):
+    """The site's own answer for a town (the same count as its page) -> (url, answer), or (None, None) when it does not match this town."""
+    try:
+        url, d = get("/api/camps", {"q": "%s, %s" % (name, state), "limit": 100})
+    except CouldNotRead:
+        return None, None
+    f = d.get("focus") or {}
+    same = d.get("matched") == "town" and isinstance(d.get("total"), int) and abs((f.get("lat") or 0) - lat) < 0.001 and abs((f.get("lon") or 0) - lon) < 0.001
+    return (url, d) if same else (None, None)
 
 
 def answer(name, state, radius, limit):
     (lat, lon, tname, tstate, *_), others = find_town(name, state)
-    url, data, free = free_near(lat, lon, radius)
-    closed, free = [c for c in free if shut(c)], [c for c in free if not shut(c)]
+    url, data, free, closed = near(lat, lon, radius)
+    least, how = len(data.get("camps", [])) >= 100, None
+    count = len(free)
+    town_url, t = town_answer(tname, tstate, lat, lon) if float(radius) == 25 else (None, None)
+    if t:                                                 # the whole count, and how you get there, as on the town's page
+        rows = t.get("camps") or []
+        url, free, least = town_url, [c for c in rows if c.get("cost") == "free" and not shut(c)], False
+        count, how = t["total"] - sum(1 for c in rows if shut(c)), (t.get("how_you_get_there") or {}).get("in_words")
+    doubt, free = [c for c in free if CHECK.search(c.get("access_note") or "")], [c for c in free if not CHECK.search(c.get("access_note") or "")]
+    brief = lambda rows: [{"name": c.get("name"), "slug": c.get("slug"), "miles": c.get("miles"), "access_note": c.get("access_note"), "record_url": c.get("url")} for c in rows[:limit]]
     out = {
         "request_url": url,
         "source": "American Adventurer records (davelalande.com); the record's own source is named inside",
@@ -255,23 +278,26 @@ def answer(name, state, radius, limit):
         "unrecorded_rule": "A null or missing field is UNRECORDED. Do not estimate it.",
         "town": {"name": tname, "state": tstate, "lat": lat, "lon": lon, "source": "davelalande.com/towns.json"},
         "town_also_in_states": others,
-        "town_page": None,
+        "town_page": t.get("town_page") if t else None,
         "city_page": city_page(tname, tstate),
         "radius_miles": float(radius),
-        "free_count": len(free),
-        "free_count_is_minimum": len(data.get("camps", [])) >= 100,
-        "free_count_note": ("counted among the nearest 100 camps the API returned (any cost), so a busy area may hold more"
-                            if len(data.get("camps", [])) >= 100 else "counted among all camps the API returned inside the radius"),
+        "free_count": count,
+        "free_count_is_minimum": least,
+        "free_count_note": ("the town page's own count" if t else "counted among the nearest 100 camps the API returned (any cost), so a busy area may hold more"
+                            if least else "counted among all camps the API returned inside the radius"),
+        "how_you_get_there": how,
         "camps": [trim(c) for c in free[:limit]],
         "closed_now_count": len(closed),
-        "closed_now": [{"name": c.get("name"), "slug": c.get("slug"), "miles": c.get("miles"), "access_note": c.get("access_note"), "record_url": c.get("url")} for c in closed[:limit]],
+        "closed_now": brief(closed),
+        "check_first_count": len(doubt),
+        "check_first": brief(doubt),
         "zero_result": None,
     }
     if not free:
-        url2, data2, free2 = free_near(lat, lon, WIDE)
-        free2 = [c for c in free2 if not shut(c)]
+        url2, data2, free2, _ = near(lat, lon, WIDE)
+        free2 = [c for c in free2 if not CHECK.search(c.get("access_note") or "")]
         out["zero_result"] = {
-            "said": ("Every free camp on record within %g miles of %s, %s is closed now." if closed else "No free camps on record within %g miles of %s, %s.") % (radius, tname, tstate),
+            "said": ("Every free camp on record within %g miles of %s, %s needs a call first." if doubt else "No free camps on record within %g miles of %s, %s.") % (radius, tname, tstate),
             "widened_radius_miles": WIDE,
             "request_url": url2,
             "nearest_free_camp": trim(free2[0]) if free2 else None,
@@ -289,12 +315,17 @@ def line(c):
     return ", ".join(bits) + ". " + (c["record_url"] or "record link unrecorded")
 
 
+def said(rows):
+    return "; ".join("%s, %s mi (%s)" % (c["name"], c["miles"], (c["access_note"] or "listed as closed").split(" Source, read ")[0].rstrip(".")) for c in rows)
+
+
 def text(o):
     t = o["town"]
     out = []
-    if o["free_count"]:
-        out.append("%s%d free camps are on record within %g miles of %s, %s. The %d nearest:"
-                   % ("At least " if o["free_count_is_minimum"] else "", o["free_count"], o["radius_miles"], t["name"], t["state"], len(o["camps"])))
+    if o["camps"]:
+        out.append("%s%d free camp%s on record within %g miles of %s, %s.%s The %d nearest:"
+                   % ("At least " if o["free_count_is_minimum"] else "", o["free_count"], " is" if o["free_count"] == 1 else "s are", o["radius_miles"], t["name"], t["state"],
+                      " " + o["how_you_get_there"] if o["how_you_get_there"] else "", len(o["camps"])))
         out += ["%d. %s" % (i, line(c)) for i, c in enumerate(o["camps"], 1)]
         out.append("Each is free on its record's evidence. Miles are straight-line, not drive miles.")
     else:
@@ -306,8 +337,11 @@ def text(o):
     if o["town_also_in_states"]:
         out.insert(0, "Assumed %s, %s. There is also one in %s: add the state if you meant another." % (t["name"], t["state"], ", ".join(o["town_also_in_states"])))
     if o["closed_now"]:
-        out.append("Closed now, so not counted above (%d): %s." % (o["closed_now_count"], "; ".join(
-            "%s, %s mi (%s)" % (c["name"], c["miles"], (c["access_note"] or "").split(" Source, read ")[0].rstrip(".")) for c in o["closed_now"])))
+        out.append("Closed by the record, so not counted above (%d): %s." % (o["closed_now_count"], said(o["closed_now"])))
+    if o["check_first"]:
+        out.append("Free on record but not offered, call the ranger station first (%d): %s." % (o["check_first_count"], said(o["check_first"])))
+    if o["town_page"]:
+        out.append("The %s page: %s" % (t["name"], o["town_page"]))
     if o["city_page"]:
         p = o["city_page"]
         out.append("Free camps within 100 miles of %s: %d (%s). %s" % (t["name"], p["free_camps_within_100_miles"], p["says"], p["url"]))

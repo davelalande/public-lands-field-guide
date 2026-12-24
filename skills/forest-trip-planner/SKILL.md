@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts are not needed: plain web fetches of the public forest files are enough. Works with the davelalande.com MCP connector when present (https://davelalande.com/mcp, no sign-in).
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.4"
+  version: "1.1.5"
   home: https://tinycorp.ai/install
 ---
 
@@ -92,11 +92,12 @@ https://davelalande.com/planner/?forest=<forest-slug>&n=<camp>~<backup>~<backup>
 
 - `forest`: the forest slug, for example `san-juan-national-forest`.
 - `n`: one stop (one area) per comma, in order. Each stop is the camp first, then up to three backups, joined by `~`. Camp slugs exactly as the pack writes them.
-- `x`: optional. Nights at each stop, in trip order, dots between: `x=3.2.2` is 3 + 2 + 2 nights. Left out, every stop is 1 night. Each number is 1 to 5.
+- `x`: optional. Nights at each stop, in trip order, dots between: `x=3.2.2` is 3 + 2 + 2 nights. Left out, every stop is 1 night. Each number is 1 to 5 (1 to 7 with `y=se`).
 - `s`: optional. The shape: `l` loop, `o` one-way, `s` stay. Left out, it is a loop.
 - `f2` and `n2`: optional. Stops in a second forest, written like `n` (a third forest is `f3` and `n3`). `n` holds only camps of `forest`. `o` says which forest each stop comes from, in trip order (1 is `forest`, 2 is `f2`, 3 is `f3`); it is needed only with `f2`.
 - `y`: optional. The travel style: `h` hop, `hs` hop and stay, `se` season. With a style a plan may use up to 5 forests (`f4`, `n4`, `f5`, `n5`, written like `f2` and `n2`).
 - `h`: optional. How far apart the stops are (`hop_mi`): `n` nearby, `x` next forest, `f` far, or a number of miles from 10 to 250.
+- `fish` and `fishmi`: optional, for forests in Montana, California and Washington. The planner then shows only the camps near a water with that fish on record: `fish` is `trout`, `cutthroat`, `any` or one fish, such as `brook-trout`, `golden-trout` or `kokanee`; `fishmi` is `1` or `5` (straight-line miles). Say "on record", with the years: it is a record, not a promise of fish. Protected fish are not in it. A fish the forest has no record of is ignored.
 - `d`: optional start date, `YYYYMMDD`. `v`: optional vehicle, one of `car`, `awd`, `hc`, `4x4`.
 - Vehicle words for the person: `car` Ordinary car; `awd` SUV or crossover with all-wheel drive; `hc` High-clearance truck or SUV; `4x4` 4x4 with low range.
 - Keep the whole link under 1,900 characters. If it runs over, drop third backups first, then second backups, then first backups, and say so. Never drop a night's camp.
@@ -127,7 +128,7 @@ The planner link holds one forest at a time with backups for each night. This on
 
 - Up to 12 camp slugs, in the order of the nights, one night each. `start` is the first night. `&end=` is optional: leave it out. More than 12: the page shows the first 12 and a link that opens the rest, starting on the next date.
 - It opens on the trip: each night with its date, a small map, cost and season.
-- Each night shows the camp's permit or closure for its date: "Closed", "Road closed", "No camping" or "Permit needed, not free". The printed page and the GPX file say it too.
+- Each night shows the camp's permit or closure for its date: "Closed", "Listed as closed", "Road closed", "No camping", "Check first" or "Permit needed, not free". The printed page and the GPX file say it too.
 - **Still read each `access_note` yourself and say it.** Never put in a camp whose note says closed on that night: the page shows it as closed, but the person needs another camp.
 - Backups do not go in. Name them in your answer.
 
@@ -140,8 +141,8 @@ https://davelalande.com/trip/?camps=lakeside-campground-mt-47306n113576w,richmon
 ## By hand (no connector)
 
 1. Fetch https://davelalande.com/planner/f/index.json. `forests` is a list of `[name, camps, slug, states, kind, bytes]`. Find the forest. If two match, ask the person which.
-2. Fetch https://davelalande.com/planner/f/<slug>.json. The pack holds `forest` (name, states, `road_data`) and `camps`. Each camp has `s` (slug), `n` (name), `la`, `lo`, `cost` (`free`, `fee`, `unpriced`, `license`), `ct` (`drive`, `walk`, `boat` and others), `el` (feet or null), `road` (or null), `water` (or null).
-3. Build the pool: camps where `cost` is `free` and `ct` is `drive`. Walk-in, hike-in and boat-in camps are never a drive-up night. Skip camps whose `mgr` or name says national park or NPS. If the person asks for fee camps too, add `cost` `fee` and label each "Fee". Never call a camp free unless `cost` is `free`. **Then check permits:** the pack does not hold them. For each camp and backup you are about to name, read `https://davelalande.com/api/camps/<slug>?date=YYYY-MM-DD` with that night's date. If it has an `access_note` (a permit it needs, or a season when the public is shut out), say it right after the name. If its `cost` there reads `license`, it needs a paid permit or a license on that date: it is not a free night, so take the next camp in the area. If the note says closed, road closed or no camping, or that the public is shut out on that date or can be, take the next camp too. The `cost` of a closed camp still reads `free`.
+2. Fetch https://davelalande.com/planner/f/<slug>.json. The pack holds `forest` (name, states, `road_data`) and `camps`. Each camp has `s` (slug), `n` (name), `la`, `lo`, `cost` (`free`, `fee`, `unpriced`, `license`), `ct` (`drive`, `walk`, `boat` and others), `el` (feet or null), `road` (or null), `water` (or null), and sometimes `w`: words from the camp page's own label, such as "permit needed" or "pass required". Say them right after the cost: "Free, permit needed".
+3. Build the pool: camps where `cost` is `free` and `ct` is `drive`. Walk-in, hike-in and boat-in camps are never a drive-up night. Skip camps whose `mgr` or name says national park or NPS. If the person asks for fee camps too, add `cost` `fee` and label each "Fee". Never call a camp free unless `cost` is `free`. **Then check permits and closures:** the pack does not hold them all (a closed camp has `cost` `unpriced` there). For each camp and backup you are about to name, read `https://davelalande.com/api/camps/<slug>?date=YYYY-MM-DD` with that night's date. If it has an `access_note` (a permit it needs, or a season when the public is shut out), say it right after the name. If its `cost` there reads `license`, it needs a paid permit or a license on that date: it is not a free night, so take the next camp in the area. If its `cost` there reads `closed`, or the note says closed, listed as closed, road closed, no camping or check first, or that the public is shut out on that date or can be, take the next camp too.
 4. Make areas: take the pool camp with the most other unplaced pool camps within 3 miles (straight line; ties to the smaller slug). It is an area's camp; its backups are the up to 3 nearest of those camps. Mark them all placed and repeat. A camp alone is an area of one. Backups come only from the area, never from farther away; if there are none, say "No other free drive-up camp within 3 miles (straight line)." and you may name the nearest pool camp out to 15 miles as a far backup the person can add.
 5. Night 1: the area with the most backups. Each next night is a move to a new area 10 to 45 miles away (straight line), aiming for 25 (when two fit, take the one nearer 25, then the one with more backups), that is at least 10 miles from every night already chosen, and does not turn back toward the one before. For a loop, the last area is within 45 miles of night 1. For a one-way trip, each move gains ground toward the other end of the forest's free camps. If no area is 10 to 45 miles away, look 5 to 60 and say "Short move" or "Long move". Never pick the nearest camp.
 6. Count nights: 1 to 5 nights, one per area. 6 to 14 nights, stay about 3 per area (7 nights is 3 + 2 + 2), never more than 5 in one; if nights are left over, say "We plan no more than 5 nights in one area, so 2 nights are left out." and call a good area "a good area to stay up to 5 nights". If the forest has fewer areas a day's move apart than the trip needs, give the areas it has and say so: "Our records hold 2 free drive-up areas within a day's move here, so this plan has 2." Never pad, never repeat a camp. In a thin forest a national forest fee campground may stand in for a night, labeled "fee campground (not free)"; never as a backup.

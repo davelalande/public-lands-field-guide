@@ -5,7 +5,7 @@ This checks OUR DATA PATH (the live API and the script), not a language model.
 Python standard library only; it runs near_town.py in this same process (no subprocess).
 Read-only. About 60 paced calls (it asks each camp record's page for a 200). Usage:
 
-  python run_checks.py            run all 12
+  python run_checks.py            run all 20
   python run_checks.py t4 t6      run only those
 Exit code 0 = all passed, 1 = at least one failed.
 """
@@ -123,8 +123,20 @@ def check(c):
             bad.append("a camp that is closed now is in the free list")
         if not o["closed_now"]:
             bad.append("no camp here is said to be closed (check whether the closure ended)")
-        elif "Closed now, so not counted above" not in nt.text(o):
+        elif "Closed by the record, so not counted above" not in nt.text(o):
             bad.append("the closed camps are in the data but not in the plain answer")
+    elif kind == "check_first":
+        if any(nt.CHECK.search(cp.get("access_note") or "") for cp in o["camps"]):
+            bad.append("a camp whose note says check first is offered")
+        if not o["check_first"]:
+            bad.append("no camp here says check first (check whether the office answered)")
+        elif "Free on record but not offered" not in nt.text(o):
+            bad.append("the check-first camps are in the data but not in the plain answer")
+    elif kind == "count":       # the count is the town page's own, not "at least"
+        if o["free_count_is_minimum"] or o["free_count"] <= 100 or not o["how_you_get_there"]:
+            bad.append("expected the town page's whole count and how you get there, got %r" % o["free_count"])
+        if o["town_page"] != c["page"]:
+            bad.append("expected the page %s, got %r" % (c["page"], o["town_page"]))
     elif kind == "city_page":
         if (o.get("city_page") or {}).get("url") != c["url"]:
             bad.append("expected the page %s, got %r" % (c["url"], o.get("city_page")))

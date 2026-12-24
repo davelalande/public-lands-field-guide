@@ -35,7 +35,7 @@ Commands below use `scripts/aa.py`. With the MCP connector, the matching tool is
 ## 4. Road: the record does not hold it
 
 - Road conditions and passability are not in the records. Do not say a rig "can make it."
-- For a camp in one of the 20 national forests `road_to_camp` covers (its answer's `coverage` names them), call it with the camp and the rig class. Quote the road number, the vehicle classes and dates the Forest Service record lists, and the distance from the road to the pin. It is the record, not today's condition. The record has no SUV, van or truck class: those are shown against both classes. "Unrecorded" means unrecorded: name the office it gives.
+- Call `road_to_camp` with the camp and the rig class. It reads Forest Service and BLM road records within a mile of the pin. Quote the road number, the vehicle classes and dates the record lists, and the distance from the road to the pin. It is the record, not today's condition. The record has no SUV, van or truck class: those are shown against both classes. "Unrecorded" means unrecorded: name the office it gives.
 - Say what is recorded: `camp_type` (for example drive), whether the land record classes it 4x4 (`aa.py find ... ` with `access` filter on the API), `terrain.slope_pct` (the hillside, not the pad: never call a site level).
 - Name the office (the land manager) for current road status. Tell the person to look at signs and gates.
 

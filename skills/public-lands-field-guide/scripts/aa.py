@@ -450,8 +450,9 @@ def fmt_camp(c):
     if c.get("access_note"):                                 # a permit it needs, or a season when the public is shut out: right after the name
         said = c["access_note"].split(" Source, read ")[0]
         none = re.search(r"^(?:no camping found|not a public camp|not a camp)\b", said, re.I)
-        now = re.search(r"^(?:closed|road closed|no camping)\b|\bcloses (?:this area|the land)\b", said, re.I) and "; not closed on" not in said
-        bits.insert(1, ("NOT A PUBLIC CAMP, DO NOT OFFER: " if none else "CLOSED NOW, DO NOT OFFER: " if now else "PERMIT OR CLOSED SEASON: ") + said)
+        now = re.search(r"^(?:closed|listed as closed|road closed|no camping)\b|\bcloses (?:this area|the land)\b", said, re.I) and "; not closed on" not in said
+        ask = re.search(r"^check first\b", said, re.I)
+        bits.insert(1, ("NOT A PUBLIC CAMP, DO NOT OFFER: " if none else "CLOSED BY THE RECORD, DO NOT OFFER: " if now else "CALL FIRST, DO NOT OFFER AS THE PICK: " if ask else "PERMIT OR CLOSED SEASON: ") + said)
     return " | ".join(str(b) for b in bits) + "\n    url: " + str(c.get("url"))
 
 
@@ -509,10 +510,13 @@ def summarize(env):
     return "\n".join(out)
 
 
-def keep_cost(data, cost, limit):
+def keep_cost(data, cost, limit, call="/api/near"):
     """/api/near ignores a cost filter (checked 2026-11-11), so filter here and say so."""
     camps = data.get("camps", [])
-    if cost:
+    if cost and not call:                                    # a town's answer holds free camps only, and its total counts them all
+        camps = [c for c in camps if c.get("cost") == cost]
+        data["filtered_here"] = "The free camps of the town's own answer, closest first; the total is the count on the town's page."
+    elif cost:
         camps = [c for c in camps if c.get("cost") == cost]
         data["filtered_here"] = "Kept only camps whose cost verdict is %r, from the nearest %d returned by /api/near; the API's own total counts all costs." % (cost, len(data.get("camps", [])))
     data["camps"] = camps[:limit]
@@ -620,12 +624,12 @@ def main(argv=None):
     p.add_argument("--summary", action="store_true", help="short plain-text summary instead of JSON")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("root")
-    s = sub.add_parser("find"); s.add_argument("q"); s.add_argument("--state"); s.add_argument("--cost", choices=["free", "fee", "unpriced"])
+    s = sub.add_parser("find"); s.add_argument("q"); s.add_argument("--state"); s.add_argument("--cost", choices=["free", "fee", "unpriced", "license", "closed"])
     s.add_argument("--water", action="store_true"); s.add_argument("--forest"); s.add_argument("--rules", action="store_true")
     s.add_argument("--open", dest="open_"); s.add_argument("--limit", type=int, default=10)
     s = sub.add_parser("camp"); s.add_argument("slug"); s.add_argument("--date")
     s = sub.add_parser("near"); s.add_argument("lat"); s.add_argument("lon"); s.add_argument("--radius", default="25")
-    s.add_argument("--cost", choices=["free", "fee", "unpriced"]); s.add_argument("--limit", type=int, default=10)
+    s.add_argument("--cost", choices=["free", "fee", "unpriced", "license", "closed"]); s.add_argument("--limit", type=int, default=10)
     s = sub.add_parser("poi"); s.add_argument("lat"); s.add_argument("lon"); s.add_argument("category"); s.add_argument("--radius", default="25")
     s = sub.add_parser("toilets"); s.add_argument("lat"); s.add_argument("lon"); s.add_argument("--radius", default="25"); s.add_argument("--limit", type=int, default=5)
     s = sub.add_parser("water"); s.add_argument("lat"); s.add_argument("lon"); s.add_argument("--radius", default="10"); s.add_argument("--type", help="spring, hot_spring, waterfall, lake, reservoir, river, creek or fill_point"); s.add_argument("--limit", type=int, default=10)
@@ -675,8 +679,11 @@ def main(argv=None):
         url, data = get("/api/near", {"lat": a.lat, "lon": a.lon, "radius": a.radius, "type": "toilets", "limit": a.limit})
     elif a.cmd == "town":
         (lat, lon, name, st, *_), also = find_town(a.name, a.state)
-        url, data = get("/api/near", {"lat": lat, "lon": lon, "radius": a.radius, "limit": 100})
-        keep_cost(data, "free", a.limit)
+        url, data = get("/api/camps", {"q": "%s, %s" % (name, st), "limit": 100}) if float(a.radius) == 25 else (None, {})      # the town's own answer: the same count as its page
+        f = data.get("focus") or {}
+        if data.get("matched") != "town" or abs((f.get("lat") or 0) - lat) > 0.001 or abs((f.get("lon") or 0) - lon) > 0.001:
+            url, data = get("/api/near", {"lat": lat, "lon": lon, "radius": a.radius, "limit": 100})
+        keep_cost(data, "free", a.limit, "/api/near" if "/api/near" in url else None)
         data["town"] = {"name": name, "state": st, "lat": lat, "lon": lon, "source": "davelalande.com/towns.json", "also_in_states": also}
     elif a.cmd == "forest":
         if "-" in a.q and re.fullmatch(r"[a-z0-9-]+", a.q):

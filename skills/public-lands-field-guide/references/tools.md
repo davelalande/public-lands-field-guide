@@ -24,13 +24,13 @@ Answers carry a short `spoken` field (25 to 40 words) to be read aloud by a voic
 
 ## posted_orders
 
-`posted_orders` quotes what a national forest has posted on its own alerts page about fire, food storage or closures, word for word: title, order number, dates as posted, the link and the time we read it, with an office to confirm with. It reads only some forests (`what_we_cover` says which). "Nothing posted when we read it on <date>" is not "no fire ban"; "Could not read since <date>" and "not read" are never "none." Only the alerts page is read: an order posted elsewhere, or after our read, is not there. Give it a `forest`. The answer is brief by default (the first three orders in full, the rest as titles and links, a smaller payload); send `brief: false` (up to eight orders, each up to 1,500 characters) or a `limit` for more of the forest's words.
+`posted_orders` quotes what a national forest has posted on its own alerts page about fire, food storage or closures, word for word: title, order number, dates as posted, the link and the time we read it, with an office to confirm with. It reads five forests: Custer Gallatin, Lolo, Beaverhead-Deerlodge, Idaho Panhandle and Nez Perce-Clearwater. For any other it says "not read" and gives that forest's own alerts page, and the office phone when we hold it. On December 24, 2026 the last read that worked was December 21, so expect "could not read since": pass on the link and the phone. "Nothing posted when we read it on <date>" is not "no fire ban"; "Could not read since <date>" and "not read" are never "none." Only the alerts page is read: an order posted elsewhere, or after our read, is not there. Give it a `forest`. The answer is brief by default (the first three orders in full, the rest as titles and links, a smaller payload); send `brief: false` (up to eight orders, each up to 1,500 characters) or a `limit` for more of the forest's words.
 
 `aa.py orders FOREST`
 
 ## road_to_camp
 
-`road_to_camp` gives the Forest Service Motor Vehicle Use Map record of the road nearest a named camp's pin, set against the rig class you give (`car`, `SUV`, `high-clearance`, `van`, `truck`), with an optional `date`: road number and name, the vehicle classes and dates the record lists, maintenance level, recorded surface and the distance from the road to the pin. It covers camps in 20 national forests. BLM roads and other forests answer "unrecorded" plus the office to ask. The record has no SUV, van or truck class, so those are shown against both classes. It is the record, not today's condition: never say a rig can make it.
+`road_to_camp` gives the Forest Service (Motor Vehicle Use Map) or BLM record of the road nearest a named camp's pin, set against the rig class you give (`car`, `SUV`, `high-clearance`, `van`, `truck`), with an optional `date`: road number and name, the vehicle classes and dates the record lists, maintenance level, recorded surface and the distance from the road to the pin. The records cover more than 100 national forests and grasslands, and BLM land in 11 states. With no road on record within a mile of the pin the answer is "unrecorded" plus the office to ask. The record has no SUV, van or truck class, so those are shown against both classes. It is the record, not today's condition: never say a rig can make it.
 
 `aa.py road SLUG RIG` with `--date YYYY-MM-DD` when you have one. RIG is `car`, `SUV`, `high-clearance`, `van` or `truck`.
 
@@ -131,11 +131,12 @@ One bag and one pad for the whole trip, so the coldest night decides. The two co
 
 ## access_note: a permit, or a season when the public is shut out
 
-801 records carried one on December 24, 2026. That day 55 of them were closed to camping, to vehicles or to everyone; 28 of those are winter wildlife areas in Wyoming. The connector and the API both send it as `access_note`, right after the camp's name. `camp_detail` gives the whole note (who to call, how far ahead, the price, the sources and the day we read them); lists give one sentence and the source.
+1,241 records carried one on December 24, 2026. 446 of those are closed camps: 45 by an order or in the land manager's own words (the note starts "Closed", "No camping" or "Road closed"), and 401 because the Forest Service's record says closed (the note starts "Listed as closed"). Winter wildlife areas in Wyoming are closed for part of the year besides. The connector and the API both send it as `access_note`, right after the camp's name. `camp_detail` gives the whole note (who to call, how far ahead, the price, the sources and the day we read them); lists give one sentence and the source.
 
-- **Not a public camp.** Another 69 of these records are not public camps: BLM's own page names no camping there, or the place is for volunteers, a host or an outfitter, or the record stands for a whole field office. The note starts "No camping found", "Not a public camp" or "Not a camp". Leave them out of a camp answer.
-- **`cost=free` counts more than free camps.** The API's total for it includes closed camps and some places that are not camps, so it is larger than the number of free camps. For "how many free camps are there," use https://davelalande.com/counts.json.
-- **Closed now is not in `cost`.** Idlehour Trail Camp in California reads `free` and is closed until December 31, 2027. Read the note first. When it says closed, road closed or no camping for the night asked, leave the camp out of the answer or list it last as closed. A note that ends "not closed on <date>" is about another season.
+- **Not a public camp.** Another 76 of these records are not public camps: BLM's own page names no camping there, or the place is for volunteers, a host or an outfitter, or the record stands for a whole field office. The note starts "No camping found", "Not a public camp" or "Not a camp". Leave them out of a camp answer.
+- **How many are there?** Since December 24, 2026 a list with a price (`cost=free`, `cost=fee`) holds campsites only, and its total is the number our pages give. With no price the total is every record, and some of those are not camps. https://davelalande.com/counts.json has each count with its day.
+- **A closed camp has `cost` `closed`.** Idlehour Trail Camp in California is closed until December 31, 2027. Leave such a camp out of the answer, or list it last as closed, with the note's own words. "Listed as closed" rests on the Forest Service's record, read on the day the note gives: say "listed as closed, call the ranger station," and never say that another camp is open because its record is not closed.
+- **"Check first"** means the record says closed but gives no reason, or another source shows the camp open. The camp keeps its price. Never offer it as the pick or the backup; name it only if the person asks, with the note. A note that ends "not closed on <date>" is about another season.
 - Say the note whenever you name the camp, right after the name. The `summary` and `spoken` lines already hold the short form: do not drop it.
 - **Cost goes by the date.** On dates a paid permit is needed, `cost` reads `license` and `cost_evidence` says why. Send `date` with `camp_detail` when the person has one. A rule can start later: Missouri's conservation areas need no permit until the end of February 2027, and a $5 permit from March 2027.
 - **A free permit is still a permit.** McGregor Range in New Mexico reads `free`, and needs a free Fort Bliss permit and camping set up 1 to 2 weeks ahead. Say "free, with a permit."
@@ -144,15 +145,16 @@ One bag and one pad for the whole trip, so the coldest night decides. The two co
 - No `access_note` means none is on our list. It does not mean no permit is needed. Read the camp's `rules` too: 2,690 records hold permit text from the agency. The office has the last word.
 - Working from the forest files (`/planner/f/<slug>.json`)? They do not carry the note. Read `https://davelalande.com/api/camps/<slug>` for each camp you are about to name.
 
-## fish_near_camps: free camps near recorded fish (Montana only)
+## fish_near_camps: free camps near recorded fish (Montana, California and Washington)
 
-Use it for "where can I camp free near Bozeman and catch trout?" Send `species` and a town or a point.
+Use it for "where can I camp free near Bozeman and catch trout?" Send `species` and a town, a point, a `forest` or a `state`.
 
 - `species`: one fish ("brook trout", "westslope cutthroat", "walleye") or a kind: `trout`, `cutthroat`, `bass`, `crappie`, `any`.
-- `town` ("Bozeman, MT"), or `lat` and `lon`. `radius_miles` is 25 if you leave it out. With nothing on record that close it looks out to 50, then 100 miles, and says so.
-- Each camp comes with the water, the years Montana Fish, Wildlife & Parks (FWP) recorded or stocked the fish, and straight-line miles.
+- `town` ("Bozeman, MT"), or `lat` and `lon`, or a national `forest`, or `state` alone for the whole state. `radius_miles` is 25 if you leave it out. With nothing on record that close it looks out to 50, then 100 miles, and says so.
+- Each camp comes with the water, the years the state recorded or stocked the fish, and straight-line miles. The sources are Montana Fish, Wildlife & Parks (FWP), the California Department of Fish and Wildlife (CDFW) and the Washington Department of Fish and Wildlife (WDFW).
+- `since` keeps records from that year or later. Most of California's lake surveys are from 2010 or before: say the years.
 
-Say "recorded" or "stocked," with the years, and name FWP. A record is not a promise of fish today. Never quote a fishing rule and never say a water is open: send the person to FWP's regulations. For a protected fish give only the rules line the tool gives. Montana is the only state in these records.
+Say "recorded" or "stocked," with the years, and name the state agency. A record is not a promise of fish today, and no record is not "no fish." Never quote a fishing rule and never say a water is open: give the answer's `regulations` link. For a protected fish the tool gives no camps and no places: say its regulations line as written, and nothing more. These three states are the only ones in the records.
 
 ## Birds people report in a forest: `forest_weather` with a month
 
@@ -179,7 +181,7 @@ Build it when the person has settled on camps and wants them on a phone or on pa
 
 - Up to 12 camps, in the order of the nights, one night each. More than 12: the page shows the first 12 and a link that opens the rest, starting on the next date. A camp named twice counts once.
 - `start` is the first night. `&end=` is optional: leave it out. Each camp's season is read for its own night.
-- Each night shows "Closed", "Road closed", "No camping" or "Permit needed, not free" when the camp's note says so for that date. The line under it says why. The printed page and the GPX file say it too.
+- Each night shows "Closed", "Listed as closed", "Road closed", "No camping", "Check first" or "Permit needed, not free" when the camp's note says so for that date. The line under it says why. The printed page and the GPX file say it too.
 - **Still read each `access_note` yourself and say it.** Never put in a camp whose note says closed on that night: the page shows it as closed, but the person needs another camp.
 - Use slugs from an answer, never from memory. A slug the page does not know is left out, and the page names it.
 - For one forest with backups for each night, the planner link is better: `plan_forest_trip` gives it as `planner_link`.
@@ -218,7 +220,13 @@ Read them with a plain fetch, or with `aa.py city`, `aa.py routes` and `aa.py nu
 - Say "on record in American Adventurer's records," never "in America." It is not a full count, not a map of where camping is allowed, and not a ranking of states.
 - Do not add the numbers up, round them again or carry them past their day.
 
-**Fish recorded near free camps in Montana**: https://davelalande.com/fishing-montana/ . It searches by Montana town and by fish. A link can open it on both: `?near=bozeman-mt&fish=trout`.
+**Fish recorded near free camps**: https://davelalande.com/fishing/ is the front page for three states, read December 24, 2026: Montana (2,942 free camps within a mile of a water with fish on record, 65 kinds), California (303 within 5 miles, 14 kinds) and Washington (165 within 5 miles, 9 kinds). Each has its own page, `/fishing-montana/`, `/fishing-california/` and `/fishing-washington/`, that searches by town and by fish. A link can open one on both: `https://davelalande.com/fishing-montana/?near=bozeman-mt&fish=trout`. Miles are straight lines, camp to water.
+
+**The Wildlife Field Guide**: https://davelalande.com/field-guide/ is a set of pages for people, one an animal. On December 24, 2026 it held 12: Osprey, Bald Eagle, Common Raven, American Robin, Clark's Nutcracker, Northern Flicker, Hermit Thrush, White-crowned Sparrow, Yellow-rumped Warbler, Sandhill Crane, Common Poorwill and the channel catfish. The list, with each page's address, is https://davelalande.com/field-guide/animals.json : read it, and never build an address.
+
+- Use it when someone asks what an animal looks or sounds like, or which month and forest to look for a bird. A bird's page has a credited photo, the marks to check, a real National Park Service call, and the forests that report it most each month with a free camp near.
+- "Reported" is how many birders' lists name the bird, never a chance of seeing it. Never help anyone find a nest.
+- It is not the Public Lands Field Guide, which is this skill. Say "the Wildlife Field Guide" when you give the link.
 
 ## The game tool
 

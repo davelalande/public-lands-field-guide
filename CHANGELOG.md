@@ -1,8 +1,14 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.4`, `trip-kit-v1.1.3`, `near-town-v1.1.3`, `play-dispersed-3d-v1.3.5`, `forest-trip-planner-v1.1.4`, and `plugin-v1.7.4` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.5`, `trip-kit-v1.1.4`, `near-town-v1.1.4`, `play-dispersed-3d-v1.3.5`, `forest-trip-planner-v1.1.5`, and `plugin-v1.7.5` for the plugin.
 
 ## Forest Trip Planner
+
+### 1.1.5 (2026-12-24)
+- **A fish in the planner link.** `fish` and `fishmi` open the planner on the camps near a water with that fish on record, for forests in Montana, California and Washington.
+- **Closed camps.** Their cost reads `closed` in the camp's own record (and `unpriced` in the forest files), so planning by hand now passes them over by cost as well as by note. It also passes over a camp whose note says "Check first".
+- The forest files carry label words such as "permit needed" (`w`): say them after the cost.
+- A season trip may stay up to 7 nights at a stop.
 
 ### 1.1.4 (2026-12-23)
 - **Travel style and hop distance.** Ask how much time the person has and send it as `style` (`hop`, `hop_stay` or `season`). `hop_mi` says how far apart the stops are. The planner link carries both (`y` and `h`).
@@ -23,6 +29,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.7.5 (2026-12-24)
+- The Field Guide moves to 1.7.5, Free Camping Near a Town to 1.1.4, the Forest Trip Planner to 1.1.5 and the Trip Kit to 1.1.4 (below). Play Dispersed 3D stays at 1.3.5.
 
 ### 1.7.4 (2026-12-24)
 - The Field Guide moves to 1.7.4, Free Camping Near a Town to 1.1.3 and Play Dispersed 3D to 1.3.5 (below). The Trip Kit stays at 1.1.3 and the Forest Trip Planner at 1.1.4.
@@ -82,6 +91,13 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - The repo is now a Claude Code plugin and marketplace, `national-forest-overlanding`: one command installs both skills (as they sit in `skills/`, no second copy) and the American Adventurer connector (`https://davelalande.com/mcp`, no sign-in). The skills themselves are unchanged.
 
 ## Free Camping Near a Town
+
+### 1.1.4 (2026-12-24)
+- **The whole count.** Inside 25 miles the script gives the town page's own number (249 near Bozeman, where it used to say "at least"), and says how many you can drive to, how many you walk or boat to, and how many the record does not say.
+- **Closed camps are named again.** Closed camps now have `cost` `closed`. The script names the ones near the town in a line of their own; version 1.1.3 leaves them out without a word.
+- **"Check first" camps are not offered.** The record says closed with no reason, or two sources disagree. They are named in their own line.
+- Fishing is Montana, California and Washington.
+- Two new checks, 20 in all.
 
 ### 1.1.3 (2026-12-24)
 - **Fixed:** the script did not know towns by the names people use. "Butte, MT", "Park City, UT" and "Nashville, TN" answered "town not found". It now follows the connector's rule and also reads the site's longer list: more than 32,000 US towns and places.
@@ -159,6 +175,15 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.5 (2026-12-24)
+- **Closed camps have `cost` `closed`.** 446 camps: 45 by an order or in the land manager's own words, 401 because the Forest Service's record says closed. `aa.py` marks them "CLOSED BY THE RECORD, DO NOT OFFER", and marks "Check first" camps "CALL FIRST". `find` and `near` take `--cost closed` and `--cost license`.
+- **Fish in three states.** Montana, California and Washington, with a front page at davelalande.com/fishing/ . A protected fish gets the state's regulations line and no places.
+- **The Wildlife Field Guide.** A new set of pages for people at davelalande.com/field-guide/ : 11 birds and the channel catfish, with photos and real calls.
+- **What the tools read, corrected.** `road_to_camp` reads Forest Service and BLM road records (the text still said 20 national forests). `posted_orders` reads five forests, now named.
+- `aa.py town` gives the town page's own count inside 25 miles.
+- The counts of December 24, 2026: 18,999 camps, 12,199 of them free; 1,241 records carry a note.
+- One check follows a changed record: Roadrunner Campground in California now reads `fee`.
 
 ### 1.7.4 (2026-12-24)
 - **Closures and permits.** 28 camps are closed by the land manager's own word, each with the day we read it, and are in no free or fee total. Seven of them in Arizona are closed for flood damage until December 31, 2027, by Forest Service order. 801 records carry an `access_note`, up from 636, and 69 of those are not public camps: leave them out of an answer. `aa.py` says "NOT A PUBLIC CAMP" on those.
@@ -272,6 +297,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release: national forest and BLM camping from sourced camp records, with the connector's tools listed.
 
 ## Overland Trip Kit
+
+### 1.1.4 (2026-12-24)
+- The honesty rules and the trip sheet say what to do with a camp that is closed, listed as closed or marked "check first": use another camp. The road line may come from a Forest Service or a BLM record.
 
 ### 1.1.3 (2026-12-23)
 - The trip link needs only a start date, and the page now shows each night's permit or closure.

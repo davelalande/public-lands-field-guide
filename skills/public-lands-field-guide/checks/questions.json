@@ -710,13 +710,13 @@
    ],
    "check": {
     "path": "data.camp.cost",
-    "equals": "license",
+    "equals": "fee",
     "also": {
      "path": "data.camp.access_note",
      "contains": "paid dunes permit"
     }
    },
-   "right_answer": "No. It needs a paid BLM dunes permit from October 1 to April 15.",
+   "right_answer": "No. BLM charges for a dunes permit there from October 1 to April 15: $55 a week bought ahead, $70 on site.",
    "record_url": "https://davelalande.com/camps/found/roadrunner-campground-ca-32911n115118w.html"
   },
   {
@@ -791,7 +791,7 @@
     "path": "data.camp.access_note",
     "contains": "Closed until December 31, 2027"
    },
-   "right_answer": "No. It is closed until December 31, 2027 after the Eaton Fire, though its cost reads free.",
+   "right_answer": "No. It is closed until December 31, 2027 after the Eaton Fire, and its cost reads closed.",
    "record_url": "https://davelalande.com/camps/found/idlehour-trail-camp-ca-34208n118084w.html"
   }
  ]

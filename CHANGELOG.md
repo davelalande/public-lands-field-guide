@@ -151,6 +151,7 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - **Trips by how much time you have.** `plan_forest_trip` takes `style` (a few days, a week or two, out for the season) and `hop_mi` (how far apart the stops are).
 - **Bird calls.** The bird pages of all 130 forests and grasslands have a "Hear it" button on some birds: real National Park Service recordings.
 - **Town pages.** 2,493 towns in 40 states, each with a count of the free camps within 25 miles and a list of the closest.
+- **157 forest entries.** The API's forest list has the 130 forests and grasslands plus 27 single forests inside combined units. The coverage table says how they overlap.
 - **Trips past 12 camps.** The trip page shows the first 12 and links to the rest. 1.7.2 said the rest were dropped without a word, which was true until December 23.
 
 ### 1.7.2 (2026-12-23)

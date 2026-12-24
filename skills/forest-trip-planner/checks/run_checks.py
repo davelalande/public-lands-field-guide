@@ -211,7 +211,7 @@ def n7():
     page = b.decode("utf-8")
     slugs = link.group(1).split(",")
     gone = [x for x in slugs if get("/api/camps/" + x)[0] != 200]
-    return s == 200 and "qs.get('camps')" in page and "qs.get('start')" in page and "slice(0, 12)" in page and "Road closed" in page and "No camping" in page and not gone, "%d camps in the example; the page reads camps and start, and has the words for a closure" % len(slugs)
+    return s == 200 and "qs.get('camps')" in page and "qs.get('start')" in page and "This link holds " in page and "Road closed" in page and "No camping" in page and not gone, "%d camps in the example; the page reads camps and start, has the words for a closure and links to the camps past 12" % len(slugs)
 
 
 OFFLINE = [("o1", "name and version", o1), ("o2", "banned words", o2), ("o3", "standing lines", o3), ("o4", "example link parses", o4),

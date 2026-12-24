@@ -7,7 +7,7 @@ This is a dated copy, written 2026-11-11. Counts are from the live API that day 
 
 | Job | What we hold today | Count (live API, 2026-11-11) | Gap, and who to ask |
 |---|---|---|---|
-| Pick a place | Camp records on national forest, BLM and some state and other public land | 19,034 camps; 130 forests and grasslands | National parks are out by design. State lands are named only. |
+| Pick a place | Camp records on national forest, BLM and some state and other public land | 19,034 camps; 130 forests and grasslands. The API's forest list, `/api/forests`, has 157 entries: those 130, plus 27 single forests that the Forest Service manages under a combined name, such as the Pisgah (read December 23, 2026). Their camps are in both, so never add the two up. | National parks are out by design. State lands are named only. |
 | Where can I go (any point) | `land_at` (live 2026-11-11), national forests and BLM land: the Forest Service unit and ranger district, or the BLM field office, by the record. Elsewhere it names no manager. | any point | The ranger district it names; elsewhere the managing office |
 | Who manages it | Per camp: `land_manager` and forest | per camp | Edges and private parcels inside a forest are not in the records |
 | Cost | A three-state verdict: free, fee or unpriced, with the evidence | 12,330 free; 1,220 unpriced (December 23, 2026) | A permit or a closed season is noted (`access_note`) only on the camps we have checked: 636 on December 23, 2026. A camp can be closed and still read free, so read the note first. No note does not mean no permit. Name the office. |

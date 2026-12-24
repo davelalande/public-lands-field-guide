@@ -34,7 +34,7 @@ CREDIT = "Camp records: American Adventurer (davelalande.com)"
 OSM = "Where a record's source names OpenStreetMap, also credit: (c) OpenStreetMap contributors (ODbL)."
 WIDE = 50
 SHUT = re.compile(r"^(?:closed|listed as closed|road closed|no camping)\b|\bcloses (?:this area|the land)\b", re.I)
-CHECK = re.compile(r"^check first\b", re.I)               # the land manager's record says closed with no reason, or two sources disagree
+CHECK = re.compile(r"^check (?:first|before you go)\b", re.I)               # the land manager's record says closed with no reason, or two sources disagree
 NOT_A_CAMP = re.compile(r"^(?:no camping found|not a public camp|not a camp)\b", re.I)     # the note says the place is no public camp
 PACE = 0.5
 _last = [0.0]
@@ -238,10 +238,17 @@ def shut(c):
 
 
 def near(lat, lon, radius):
-    """-> (url, the API's answer, the free camps nearest first, the camps that are closed)"""
+    """-> (url, the API's answer, the free camps nearest first, the camps that are closed). A camp across the Grand Canyon is in neither list: near in a line, hours by road."""
     url, data = get("/api/near", {"lat": lat, "lon": lon, "radius": radius, "limit": 100})
-    rows = [c for c in data.get("camps", []) if c.get("cost") in ("free", "closed") and not NOT_A_CAMP.search(c.get("access_note") or "")]
-    return url, data, [c for c in rows if not shut(c)], [c for c in rows if shut(c)]
+    rows = [c for c in data.get("camps", []) if c.get("cost") in ("free", "closed") and not c.get("across_the_canyon") and not NOT_A_CAMP.search(c.get("access_note") or "")]
+    closed = [c for c in rows if shut(c)]
+    if (data.get("left_out") or {}).get("closed"):        # the API leaves closed camps out of its list and says how many; it lists them when asked
+        try:
+            more = get("/api/camps", {"cost": "closed", "lat": lat, "lon": lon, "radius": radius, "limit": 100})[1].get("camps") or []
+            closed += [c for c in more if c.get("slug") not in {x.get("slug") for x in closed} and not c.get("across_the_canyon")]
+        except CouldNotRead:
+            pass
+    return url, data, [c for c in rows if not shut(c)], closed
 
 
 def town_answer(name, state, lat, lon):
@@ -291,16 +298,24 @@ def answer(name, state, radius, limit):
         "closed_now": brief(closed),
         "check_first_count": len(doubt),
         "check_first": brief(doubt),
+        "across_the_canyon": sum(1 for c in data.get("camps", []) if c.get("across_the_canyon") and c.get("cost") == "free"),
         "zero_result": None,
     }
     if not free:
         url2, data2, free2, _ = near(lat, lon, WIDE)
         free2 = [c for c in free2 if not CHECK.search(c.get("access_note") or "")]
+        out["across_the_canyon"] = sum(1 for c in data2.get("camps", []) if c.get("across_the_canyon") and c.get("cost") == "free")
+        far = (t or {}).get("nearest_camp") if not free2 and not doubt else None      # past 50 miles the town's own answer knows the nearest one
+        if isinstance(far, dict) and far.get("slug"):
+            try:
+                far = dict(get("/api/camps/" + far["slug"])[1].get("camp") or {}, miles=far.get("miles"))
+            except CouldNotRead:
+                far = None
         out["zero_result"] = {
             "said": ("Every free camp on record within %g miles of %s, %s needs a call first." if doubt else "No free camps on record within %g miles of %s, %s.") % (radius, tname, tstate),
             "widened_radius_miles": WIDE,
             "request_url": url2,
-            "nearest_free_camp": trim(free2[0]) if free2 else None,
+            "nearest_free_camp": trim(free2[0]) if free2 else trim(far) if isinstance(far, dict) and far.get("slug") and far.get("cost") == "free" else None,
         }
     return out
 
@@ -332,8 +347,11 @@ def text(o):
         z = o["zero_result"]
         out.append(z["said"])
         c = z["nearest_free_camp"]
-        out.append(("Nearest free camp on record (within %d miles): " % WIDE + line(c)) if c
+        out.append(("Nearest free camp on record (%s %d miles): " % ("within" if c["miles"] is not None and c["miles"] <= WIDE else "none within", WIDE) + line(c)) if c
                    else "None within %d miles either." % WIDE)
+    if o["across_the_canyon"]:
+        k = o["across_the_canyon"]
+        out.append("%d free camp%s across the Grand Canyon %s hours away by road, so %s not counted here." % (k, "" if k == 1 else "s", "is" if k == 1 else "are", "it is" if k == 1 else "they are"))
     if o["town_also_in_states"]:
         out.insert(0, "Assumed %s, %s. There is also one in %s: add the state if you meant another." % (t["name"], t["state"], ", ".join(o["town_also_in_states"])))
     if o["closed_now"]:

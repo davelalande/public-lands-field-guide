@@ -451,7 +451,7 @@ def fmt_camp(c):
         said = c["access_note"].split(" Source, read ")[0]
         none = re.search(r"^(?:no camping found|not a public camp|not a camp)\b", said, re.I)
         now = re.search(r"^(?:closed|listed as closed|road closed|no camping)\b|\bcloses (?:this area|the land)\b", said, re.I) and "; not closed on" not in said
-        ask = re.search(r"^check first\b", said, re.I)
+        ask = re.search(r"^check (?:first|before you go)\b", said, re.I)
         bits.insert(1, ("NOT A PUBLIC CAMP, DO NOT OFFER: " if none else "CLOSED BY THE RECORD, DO NOT OFFER: " if now else "CALL FIRST, DO NOT OFFER AS THE PICK: " if ask else "PERMIT OR CLOSED SEASON: ") + said)
     return " | ".join(str(b) for b in bits) + "\n    url: " + str(c.get("url"))
 

@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.6`, `trip-kit-v1.1.4`, `near-town-v1.1.4`, `play-dispersed-3d-v1.3.6`, `forest-trip-planner-v1.1.5`, and `plugin-v1.7.6` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.7`, `trip-kit-v1.1.4`, `near-town-v1.1.5`, `play-dispersed-3d-v1.3.6`, `forest-trip-planner-v1.1.5`, and `plugin-v1.7.7` for the plugin.
 
 ## Forest Trip Planner
 
@@ -29,6 +29,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.7.7 (2026-12-24)
+- The Field Guide moves to 1.7.7 and Free Camping Near a Town to 1.1.5 (below). The other three stay as they are.
 
 ### 1.7.6 (2026-12-24)
 - Play Dispersed 3D moves to 1.3.6 and the Field Guide to 1.7.6 (below). The other three stay as they are.
@@ -94,6 +97,13 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - The repo is now a Claude Code plugin and marketplace, `national-forest-overlanding`: one command installs both skills (as they sit in `skills/`, no second copy) and the American Adventurer connector (`https://davelalande.com/mcp`, no sign-in). The skills themselves are unchanged.
 
 ## Free Camping Near a Town
+
+### 1.1.5 (2026-12-24)
+- **The Grand Canyon.** For Tusayan, Arizona the script named a camp on the North Rim, 30 miles away in a line and hours by road. Camps across the canyon are now counted apart and never the nearest.
+- When nothing free is within 50 miles, the script now gives the nearest one the records hold, with its miles.
+- A camp whose note starts "Check before you go" (53 records) is no longer offered; it is named in the line of camps to call about first, as "Check first" camps are.
+- The line of closed camps is back. The API leaves closed camps out of its lists now and gives their number, so the script asks for them.
+- One new check, 21 in all. The check for closed camps now asks for Government Camp, Oregon.
 
 ### 1.1.4 (2026-12-24)
 - **The whole count.** Inside 25 miles the script gives the town page's own number (249 near Bozeman, where it used to say "at least"), and says how many you can drive to, how many you walk or boat to, and how many the record does not say.
@@ -182,6 +192,13 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.7 (2026-12-24)
+- The counts after a day of corrections: 18,999 camps, 12,194 of them free, 4,520 with a fee, 1,063 with no price on record, 776 that need a license or pass, 446 closed; 1,254 records carry a note.
+- `license` is not always a hunting or fishing license: at Telephone Cove in Nevada and at one beach camp on Padre Island it is the park's entrance pass.
+- `camp_detail` with a `date` gives the price for that day where a camp charges for part of the year only.
+- `aa.py` marks "Check before you go" camps "CALL FIRST" too.
+- The API's forest list has 202 entries, not 175.
 
 ### 1.7.6 (2026-12-24)
 - The `game` tool's words: an assistant that drives does it in a browser on the person's own computer, never in a cloud browser.

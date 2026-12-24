@@ -131,7 +131,7 @@ One bag and one pad for the whole trip, so the coldest night decides. The two co
 
 ## access_note: a permit, or a season when the public is shut out
 
-622 camps carried one on December 23, 2026. That day 34 of them were closed to camping, to vehicles or to everyone; 28 of those are winter wildlife areas in Wyoming. The connector and the API both send it as `access_note`, right after the camp's name. `camp_detail` gives the whole note (who to call, how far ahead, the price, the sources and the day we read them); lists give one sentence and the source.
+636 camps carried one on December 23, 2026. That day 34 of them were closed to camping, to vehicles or to everyone; 28 of those are winter wildlife areas in Wyoming. The connector and the API both send it as `access_note`, right after the camp's name. `camp_detail` gives the whole note (who to call, how far ahead, the price, the sources and the day we read them); lists give one sentence and the source.
 
 - **Closed now is not in `cost`.** Idlehour Trail Camp in California reads `free` and is closed until December 31, 2027. Read the note first. When it says closed, road closed or no camping for the night asked, leave the camp out of the answer or list it last as closed. A note that ends "not closed on <date>" is about another season.
 - Say the note whenever you name the camp, right after the name. The `summary` and `spoken` lines already hold the short form: do not drop it.

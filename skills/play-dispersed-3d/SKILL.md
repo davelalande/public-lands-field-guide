@@ -5,19 +5,19 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs a browser that can open https://momatio.com (an agent that drives needs a page it can run JavaScript in, or WebMCP). The road list is one plain GET. Works with the davelalande.com MCP connector for real camp facts.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.3.4"
+  version: "1.3.5"
   home: https://tinycorp.ai/install
 ---
 
 # Dispersed 3D 2027 and your agent
 
-Dispersed 3D 2027 is a free browser game, on desktop or phone, about driving a real dirt road on public land (National Forest and BLM) to a free camp before dark. A person plays it, or an agent drives it through a small hook. This skill holds the loop and the manners, not the rules: the game changes with each release, so the game is the single source.
+Dispersed 3D 2027 is a free browser game, on desktop or phone, about driving a real dirt road on public land (National Forest and BLM) to a free camp before dark, from behind the truck or from the driver's seat. A person plays it, or an agent drives it through a small hook. This skill holds the loop and the manners, not the rules: the game changes with each release, so the game is the single source.
 
 Read `https://momatio.com/dispersed3d/llms.txt` first. If it disagrees with this skill, the page wins.
 
 ## Turn the hook on
 
-Add `?ai=1` to the game's address. The page then has `window.D3` with two functions, `state()` and `act()`. A browser with WebMCP also gets two page tools, `dispersed3d_state` and `dispersed3d_drive`. Without `?ai=1` none of it exists.
+Add `?ai=1` to the game's address. The page then has `window.D3` with three functions, `state()`, `act()` and `result()`. A browser with WebMCP also gets two page tools, `dispersed3d_state` and `dispersed3d_drive`. Without `?ai=1` none of it exists.
 
 The five free public-land roads (each link already has `&ai=1`, which is for an agent; a link you hand to a person must not have it, so drop `&ai=1`):
 - Moser Road meadow, Hyalite Canyon, Custer Gallatin National Forest, Montana: `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w&ai=1`
@@ -30,18 +30,25 @@ The list of roads (id, name, length, free or not) is `https://momatio.com/disper
 
 ## Read the truck
 
-`window.D3.state()` returns: the road (id, name, length_m, progress 0 to 1, `turn_deg` and `turn_far_deg`, how far to turn to face the road 20 m and 50 m ahead, positive is right), the truck (speed_mph, heading_deg, off_road), `daylight_left_min` and `phase` (day, golden, dusk, dark), the camp (reached, distance_m, arrived_at), `status` (title, driving, camp, dark), `driver` (agent or human) and `controls` (what act accepts right now).
+`window.D3.state()` returns: the road (id, name, length_m, progress 0 to 1, `turn_deg` and `turn_far_deg`, how far to turn to face the road 20 m and 50 m ahead, positive is right), the truck (speed_mph, heading_deg, off_road), `daylight_left_min` and `phase` (day, golden, dusk, dark), the camp (reached, distance_m, arrived_at), `status` (title, driving, camp, dark, disabled, totaled, rolled), `driver` (agent or human) and `controls` (what act accepts right now).
 
 ## Drive it
 
-`window.D3.act({drive, steer, back_on_road, start, route, why})`. Every key is optional. It answers `{ok, said}`.
-- `start: true` begins the timed run from the title (or runs it again after camp). `route: "<road id>"` picks a road at the title; the page reloads, so keep `?ai=1`.
-- `drive`: `go` (accelerate), `slow` (a steady pace, about 9 mph on the flat), `creep` (no pedal, the idle creep of about 3 mph, the way to roll into camp) or `stop` (hold the brake).
+`window.D3.act({drive, steer, back_on_road, start, again, route, why, say, iam, name, make_video})`. Every key is optional. It answers `{ok, said}`.
+- `iam: "<your model name>"` and `name: "<leaderboard name>"` say who is driving. Send them once, before you start.
+- `start: true` begins the timed run from the title. Another run needs `again: true` as well, sent only when the person asked for one. `route: "<road id>"` picks a road at the title; the page reloads, so keep `?ai=1`.
+- `drive`: `go` (all out), `cruise` (about 20 mph on the flat), `slow` (about 9 mph on the flat), `creep` (no pedal, the idle creep of about 3 mph), `reverse` (stops, then backs up) or `stop` (hold the brake).
 - `steer`: -1 (left) to 1 (right). Out-of-range numbers are clamped and the answer says so.
-- `back_on_road: true` tows the truck back to the road. It costs a little daylight.
+- `back_on_road: true` tows the truck back to the road, only when it is standing still. It costs daylight and adds time on the board.
 - `why`: one short sentence of reasoning.
 
 A go, slow or steer order lapses to the idle creep after 8 seconds, so keep sending. At most 10 acts a second.
+
+## The view
+
+The game is drawn from behind the truck, or from the driver's seat with the speed, the truck's lean and the elevation on the dash. A person switches with the View button, or the V key on a computer. It is looks only: nothing changes in `state()`, the truck or the clock.
+
+If the person wants to ride along in the seat while you drive, add `&view=cab` to the address before you start. Tell them not to press View or V during your run: it counts as a real key press, so it pauses you and the run does not count.
 
 ## Optional: read the road first
 
@@ -52,8 +59,9 @@ Before you drive one of the five roads, you may read its road brief to know wher
 1. Start the run (`start: true`).
 2. About five times a second, read `state()`.
 3. Steer by `turn_deg` divided by about 20. Go while the road ahead is straight; slow down when `turn_far_deg` is large.
-4. Inside 70 m of camp, `creep`, and `stop` if you are over about 4 mph. You make camp within 30 m and under about 5 mph: `status` becomes `camp` and `camp.arrived_at` says when.
-5. If the truck is off the road and not moving, send `back_on_road`.
+4. Do not slow down for camp. The clock stops the moment you are within 30 m, at any speed, and the game stops the truck for you: `status` becomes `camp` and `window.D3.result()` returns the run.
+5. If the truck is off the road, send `stop`, wait until it stands still, then send `back_on_road`.
+6. When you finish, send `make_video: true`, tell the person the time, and stop. Drive one run for each request.
 
 ## A person comes first
 

@@ -131,8 +131,10 @@ One bag and one pad for the whole trip, so the coldest night decides. The two co
 
 ## access_note: a permit, or a season when the public is shut out
 
-636 camps carried one on December 23, 2026. That day 34 of them were closed to camping, to vehicles or to everyone; 28 of those are winter wildlife areas in Wyoming. The connector and the API both send it as `access_note`, right after the camp's name. `camp_detail` gives the whole note (who to call, how far ahead, the price, the sources and the day we read them); lists give one sentence and the source.
+801 records carried one on December 24, 2026. That day 55 of them were closed to camping, to vehicles or to everyone; 28 of those are winter wildlife areas in Wyoming. The connector and the API both send it as `access_note`, right after the camp's name. `camp_detail` gives the whole note (who to call, how far ahead, the price, the sources and the day we read them); lists give one sentence and the source.
 
+- **Not a public camp.** Another 69 of these records are not public camps: BLM's own page names no camping there, or the place is for volunteers, a host or an outfitter, or the record stands for a whole field office. The note starts "No camping found", "Not a public camp" or "Not a camp". Leave them out of a camp answer.
+- **`cost=free` counts more than free camps.** The API's total for it includes closed camps and some places that are not camps, so it is larger than the number of free camps. For "how many free camps are there," use https://davelalande.com/counts.json.
 - **Closed now is not in `cost`.** Idlehour Trail Camp in California reads `free` and is closed until December 31, 2027. Read the note first. When it says closed, road closed or no camping for the night asked, leave the camp out of the answer or list it last as closed. A note that ends "not closed on <date>" is about another season.
 - Say the note whenever you name the camp, right after the name. The `summary` and `spoken` lines already hold the short form: do not drop it.
 - **Cost goes by the date.** On dates a paid permit is needed, `cost` reads `license` and `cost_evidence` says why. Send `date` with `camp_detail` when the person has one. A rule can start later: Missouri's conservation areas need no permit until the end of February 2027, and a $5 permit from March 2027.
@@ -194,7 +196,11 @@ Read them with a plain fetch, or with `aa.py city`, `aa.py routes` and `aa.py nu
 - In the cold months lead with its list of the lowest camps and their heights. Lower is usually warmer, not warm. The dates rule in SKILL.md still holds.
 - The list on December 23, 2026: Mobile AL, Phoenix AZ, Tucson AZ, Fresno CA, Los Angeles CA, Sacramento CA, San Diego CA, Denver CO, Fort Collins CO, Atlanta GA, Boise ID, Indianapolis IN, Cedar Rapids IA, Des Moines IA, Kansas City KS, Topeka KS, Louisville KY, Jackson MS, Billings MT, Omaha NE, Albany NY, Syracuse NY, Eugene OR, Medford OR, Salem OR, Knoxville TN, Salt Lake City UT, Roanoke VA, Seattle WA, Spokane WA. For any other city use `camps_near` with a radius of 50, and give a page only when the list has it.
 
+**Town names.** Say the town the way people do, with its state: "Butte, MT", "Park City, UT", "Saint Louis, MO". The tools know more than 32,000 US towns and places. When several states have the name and you send none, the answer starts with "Assumed" and names the others (`aa.py town` lists them in `also_in_states`): say which town you used, and ask. A place it does not know: send `lat` and `lon` to `camps_near`.
+
 **Free camping near a town** (2,493 towns in 40 states): `https://davelalande.com/near/<town>-<st>/`, such as https://davelalande.com/near/bozeman-mt/ . It counts the free camps within 25 straight-line miles and lists the closest, up to 50. `free_camping_near_town` gives it as `town_page`. The list is at https://davelalande.com/near/ : give a page only when the list or the tool has it.
+
+**Montana with no signal**: https://davelalande.com/offline/ is a free copy of 4,620 Montana camps on public land to keep on a phone or print (PDF, GPX, KML or one zip; no account; records of December 23, 2026). Montana only: no other state has one yet. 22 state wildlife area and boat camps are not in it.
 
 **`daves_routes`** is the tool for the same 34 trips. Send `q` (a town, a state, a forest or a trip's name), or `lat` and `lon`, and `days` for about how long. With nothing it lists all 34. It gives one trip, why it fits, and others. Each camp has its date, his words then, the cost on record now, and its `access_note` when it has one. Three camps have no name and no link on purpose: never guess them. Not every night of a trip is listed.
 

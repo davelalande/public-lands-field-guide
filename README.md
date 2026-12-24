@@ -42,7 +42,7 @@ Moser Road meadow, a free camp in Hyalite Canyon, Montana, is a good first drive
 https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w
 ```
 
-Dispersed 3D 2027 is played by you, in a browser, on desktop or phone, or driven by an agent: add `?ai=1` to a road's address and the page offers `window.D3.state()` and `window.D3.act()` (and, in a browser with WebMCP, the tools `dispersed3d_state` and `dispersed3d_drive`). A person's key or touch always pauses the agent for 5 seconds. Seats, watch links and Week challenges belonged to the original Dispersed 3D and are retired with it. The road list is at https://momatio.com/dispersed3d/2027/routes/index.json, and the connector answers real camp facts.
+Dispersed 3D 2027 is played by you, in a browser, on desktop or phone, from behind the truck or from the driver's seat, or driven by an agent: add `?ai=1` to a road's address and the page offers `window.D3.state()` and `window.D3.act()` (and, in a browser with WebMCP, the tools `dispersed3d_state` and `dispersed3d_drive`). A person's key or touch always pauses the agent for 5 seconds. Seats, watch links and Week challenges belonged to the original Dispersed 3D and are retired with it. The road list is at https://momatio.com/dispersed3d/2027/routes/index.json, and the connector answers real camp facts.
 
 ## A 30-second look: the Field Guide
 
@@ -84,7 +84,7 @@ It never says "enough," and it never says a trip is safe.
 | `skills/free-camping-near-a-town/SKILL.md` | The town skill's instructions |
 | `.../scripts/near_town.py` | Free camps on record near a town, nearest first. Python 3.8+, standard library only |
 | `.../references/` | The answer shape, honesty rules |
-| `.../checks/` | 12 live checks of the data path (needs internet) |
+| `.../checks/` | 17 live checks of the data path (needs internet) and 1 offline |
 | `skills/play-dispersed-3d/SKILL.md` | The game skill's instructions |
 | `.../references/` | What an agent can do today (send a road link, read the road list), how a careful overlander plays |
 | `.../checks/` | Live read-only checks (plain GET) that the road list and the docs match the live game |
@@ -101,7 +101,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.1.2`, Public Lands Field Guide `1.7.3`, Overland Trip Kit `1.1.3`, Play Dispersed 3D `1.3.4`, Forest Trip Planner `1.1.4`. Plugin `1.7.3`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.1.3`, Public Lands Field Guide `1.7.4`, Overland Trip Kit `1.1.3`, Play Dispersed 3D `1.3.5`, Forest Trip Planner `1.1.4`. Plugin `1.7.4`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
@@ -175,6 +175,7 @@ The Forest Trip Planner skill needs no new tool. It works by hand from the publi
 Six sets of pages the skills know when to hand over (no connector, no sign-in):
 
 - https://davelalande.com/free-camping-near/ : free camps within 100 miles of 30 big cities, with the lowest camps for the cold months.
+- https://davelalande.com/offline/ : a free copy of 4,620 Montana camps on public land to keep on a phone or print (PDF, GPX, KML or one zip; no account; records of December 23, 2026). Montana only: no other state has one yet. 22 state wildlife area and boat camps are not in it.
 - https://davelalande.com/near/ : 2,493 towns in 40 states, each with a count of the free camps within 25 miles and a list of the closest.
 - https://davelalande.com/birds/ : the birds people report in 130 national forests and grasslands, month by month, with real calls to hear for some of them.
 - https://davelalande.com/daves-routes/ : 34 real trips, camp by camp, to copy.
@@ -188,7 +189,7 @@ Limits, stated plainly:
 - `posted_orders` quotes what a forest posted on its own alerts page, for the forests we read. "Nothing posted when we read it" is not "no fire ban," and "could not read" is never "none."
 - `road_to_camp` gives the Forest Service's recorded road to a camp in 20 national forests. It is the record, not today's condition. Anywhere else roads are not in the records, and the skill sends you to the office.
 - Distances are straight-line miles, not drive time. `plan_route` plans town to town on those miles, says plainly when a night has no camp, and checks no road, closure or fire order.
-- A camp can carry an `access_note`: a permit it needs, or a season when the public is shut out (636 camps on December 23, 2026). The skills read it before they call a camp free tonight, and say it with the camp's name. A camp without one may still need a permit.
+- A camp can carry an `access_note`: a permit it needs, or a season when the public is shut out (801 records on December 24, 2026). The skills read it before they call a camp free tonight, and say it with the camp's name. A camp without one may still need a permit.
 - A season can read "check with the office": the record does not settle that date (one case: an opening date, no closing date, and it is October 1 or later). That is not open and not closed.
 - "Nothing new" for a saved plan covers weather alerts, seasons, camp records and the orders posted by the forests we read. It says what it could not read. It does not read road conditions or whether a camp is taken.
 - What our servers keep: a short note of each connector call (the tool, the time, a forest or town from the answer), ordinary server logs, and a trip plan only when someone saves one. No account, no name, no email. The whole list: https://davelalande.com/privacy/

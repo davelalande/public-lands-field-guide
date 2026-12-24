@@ -4,7 +4,7 @@
   near_town.py "Sisters" --state OR [--limit 5] [--radius 25] [--json]
 
 It reads the same two addresses the Field Guide's aa.py "town" command reads:
-  https://davelalande.com/towns.json     (the town's point)
+  https://davelalande.com/towns.json     (the town's point; a small place comes from towns_more.json)
   https://davelalande.com/api/near       (camps near that point, nearest first)
 and keeps only the camps whose cost verdict is "free". Distances are straight-line miles.
 A null or missing field is UNRECORDED; nothing is estimated. If no free camp is on record
@@ -21,16 +21,18 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
 
 BASE = "https://davelalande.com"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.2"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.3"
 CREDIT = "Camp records: American Adventurer (davelalande.com)"
 OSM = "Where a record's source names OpenStreetMap, also credit: (c) OpenStreetMap contributors (ODbL)."
 WIDE = 50
 SHUT = re.compile(r"^(?:closed|road closed|no camping)\b|\bcloses (?:this area|the land)\b", re.I)
+NOT_A_CAMP = re.compile(r"^(?:no camping found|not a public camp|not a camp)\b", re.I)     # the note says the place is no public camp
 PACE = 0.5
 _last = [0.0]
 
@@ -116,23 +118,68 @@ def split_town_state(name):
     return name, None
 
 
-def find_town(name, state):
+# 12/24/2026: town names the way people say them. The same block is in near_town.py and aa.py; it follows the rule the connector uses.
+EVERYDAY = {     # the Census files these under a longer official name
+    ("butte silver bow", "MT"): "Butte", ("anaconda deer lodge", "MT"): "Anaconda", ("anaconda deer lodge county", "MT"): "Anaconda",
+    ("nashville davidson", "TN"): "Nashville", ("lexington fayette", "KY"): "Lexington", ("louisville jefferson county", "KY"): "Louisville",
+    ("augusta richmond county", "GA"): "Augusta", ("athens clarke county", "GA"): "Athens", ("macon bibb", "GA"): "Macon",
+    ("macon bibb county", "GA"): "Macon", ("cusseta chattahoochee county", "GA"): "Cusseta", ("georgetown quitman county", "GA"): "Georgetown",
+    ("hartsville trousdale county", "TN"): "Hartsville", ("lynchburg moore county", "TN"): "Lynchburg", ("urban honolulu", "HI"): "Honolulu",
+    ("city of creede", "CO"): "Creede", ("ranson corporation", "WV"): "Ranson", ("el paso de robles paso robles", "CA"): "Paso Robles",
+    ("san buenaventura ventura", "CA"): "Ventura", ("carson", "NV"): "Carson City", ("salt lake", "UT"): "Salt Lake City",
+    ("boise city", "ID"): "Boise", ("village of oak creek big park", "AZ"): "Village of Oak Creek",
+}
+
+
+def plain(s):
+    """'Saint Louis' = 'St. Louis', 'Fort Collins' = 'Ft. Collins', "Coeur d'Alene" = 'coeur dalene'; no accents, no capitals"""
+    s = "".join(c for c in unicodedata.normalize("NFKD", str(s or "").lower()) if not unicodedata.combining(c))
+    s = re.sub(r"[^a-z0-9]+", " ", re.sub(r"['\u2019.]", "", s))
+    return " ".join({"saint": "st", "mount": "mt", "fort": "ft"}.get(w, w) for w in s.split())
+
+
+def towns_in(data):
+    """[(lat, lon, name to print, state, people, name on file)] of a town file. Its rows may be any length; "whole" may be missing."""
+    whole, out = data.get("whole") or {}, []
+    for i, t in enumerate(data.get("towns") or []):
+        if len(t) < 4:
+            continue
+        n = whole.get(str(i)) or (t[5] if len(t) > 5 and t[5] else t[2])
+        n = t[2] if "/" in n and n != t[2] else n
+        out.append((t[0], t[1], EVERYDAY.get((plain(n), t[3])) or EVERYDAY.get((plain(t[2]), t[3])) or n, t[3], (t[4] if len(t) > 4 else 0) or 0, t[2]))
+    return out
+
+
+def named(rows, name, state):
+    """The rows that carry this name, best first: a town really called that comes before one whose name on file is cut to it; then the bigger."""
+    want, apart = plain(name), plain(re.sub(r"['\u2019]", " ", name or ""))
+    hits = [t for t in rows if (not state or t[3] == state.upper()) and (want in (plain(t[2]), plain(t[5])) or apart == plain(re.sub(r"['\u2019]", " ", t[2])))]
+    real = [t for t in hits if want == plain(t[2]) or apart == plain(re.sub(r"['\u2019]", " ", t[2]))]
+    return sorted(real or hits, key=lambda t: -t[4])
+
+
+def look_up(name, state):
+    """-> (rows, best first; the state used). Reads the site's town list, and its longer list of small places only when the first one cannot settle it."""
     url, data = get("/towns.json")
-    whole = name.strip().lower()
-    # 11/25 (Grok Bot review 6): people write "Bozeman, MT" or "Moab, Utah". Peel the state off, unless the whole
-    # string is itself a town name or a state was given separately.
-    if not state and not any(t[2].lower() == whole for t in data["towns"]):
+    rows = towns_in(data)
+    if not state:                                     # "Bozeman, MT" or "Moab, Utah": take the state off, unless the whole text is a town's name
         town, code = split_town_state(name)
-        if code:
+        if code and not named(rows, name, None):
             name, state = town, code
-    want = name.strip().lower()
-    hits = [t for t in data["towns"] if t[2].lower() == want and (not state or t[3].upper() == state.upper())]
+    hits = named(rows, name, state)
+    if not hits or (not state and not hits[0][4]):
+        url, more = get("/towns_more.json")
+        near = lambda a, b: abs(a[0] - b[0]) * 69 <= 12 and abs(a[1] - b[1]) * 53 <= 12
+        hits += [t for t in named(towns_in(more), name, state) if not any(o[3] == t[3] and near(o, t) for o in hits)]
+    return name, hits, state
+
+
+def find_town(name, state):
+    name, hits, state = look_up(name, state)
     if not hits:
         raise NotFound("town not found: no town named %r%s in the town list. Ask the person for the state."
                        % (name, " in " + state.upper() if state else ""))
-    hits.sort(key=lambda t: -(t[4] or 0))
-    others = sorted({t[3] for t in hits[1:] if t[3] != hits[0][3]})
-    return hits[0], others
+    return hits[0], sorted({t[3] for t in hits[1:] if t[3] != hits[0][3]})
 
 
 def stay_of(slug):
@@ -189,12 +236,12 @@ def shut(c):
 
 def free_near(lat, lon, radius):
     url, data = get("/api/near", {"lat": lat, "lon": lon, "radius": radius, "limit": 100})
-    free = [c for c in data.get("camps", []) if c.get("cost") == "free"]
+    free = [c for c in data.get("camps", []) if c.get("cost") == "free" and not NOT_A_CAMP.search(c.get("access_note") or "")]
     return url, data, free
 
 
 def answer(name, state, radius, limit):
-    (lat, lon, tname, tstate, _), others = find_town(name, state)
+    (lat, lon, tname, tstate, *_), others = find_town(name, state)
     url, data, free = free_near(lat, lon, radius)
     closed, free = [c for c in free if shut(c)], [c for c in free if not shut(c)]
     out = {
@@ -256,6 +303,8 @@ def text(o):
         c = z["nearest_free_camp"]
         out.append(("Nearest free camp on record (within %d miles): " % WIDE + line(c)) if c
                    else "None within %d miles either." % WIDE)
+    if o["town_also_in_states"]:
+        out.insert(0, "Assumed %s, %s. There is also one in %s: add the state if you meant another." % (t["name"], t["state"], ", ".join(o["town_also_in_states"])))
     if o["closed_now"]:
         out.append("Closed now, so not counted above (%d): %s." % (o["closed_now_count"], "; ".join(
             "%s, %s mi (%s)" % (c["name"], c["miles"], (c["access_note"] or "").split(" Source, read ")[0].rstrip(".")) for c in o["closed_now"])))

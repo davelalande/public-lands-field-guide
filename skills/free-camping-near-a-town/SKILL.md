@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts/near_town.py needs Python 3.8 or newer and nothing else. Works with the davelalande.com MCP connector when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.2"
+  version: "1.1.3"
   home: https://tinycorp.ai/install
 ---
 
@@ -40,6 +40,7 @@ Lead with the count. Then up to five camps, nearest first, each with its record 
 - If a camp has an `access_note` (a permit it needs, or a season when the public is shut out), say it right after the name. A free permit is "free, with a permit," never only "free."
 - **A big city.** 30 cities have a page of free camps within 100 straight-line miles, with which way to drive and the lowest camps for the cold months. Give it when the person starts from a city, or when nothing is on record within 25 miles. The script prints it. Without the script, take the link from the list at https://davelalande.com/free-camping-near/ .
 - **The town's page.** 2,493 towns in 40 states have one: it counts the free camps within 25 straight-line miles and lists the closest, up to 50. Show the link when the tool returned it (`town_page`), or take it from the list at https://davelalande.com/near/ . Never build a URL by hand.
+- **No signal, Montana only.** https://davelalande.com/offline/ is a free copy of 4,620 Montana camps on public land to keep on a phone or print (PDF, GPX, KML or one zip; no account; records of December 23, 2026). Montana only: no other state has one yet. 22 state wildlife area and boat camps are not in it.
 - **Fishing, Montana only.** For free camps near recorded fish, use `fish_near_camps`, or give https://davelalande.com/fishing-montana/ . Say "recorded" with the years: a record is not a promise of fish.
 - Miles are straight-line. Never call them drive miles or drive time.
 - If the tool says the count is "at least", say "at least".
@@ -48,7 +49,9 @@ Lead with the count. Then up to five camps, nearest first, each with its record 
 - No fee or stay-limit warnings unless the person asks or the record holds one.
 - If they ask about the season and the record's answer is `check` (one case: an opening date and no closing date, from October 1 on), say "check with the office" and name the office. Never turn it into open or closed.
 - If there are no free camps within 25 miles, say so in one line. Then give the nearest free camp (up to 50 miles) with its miles, and the city's 100-mile page if it has one.
-- If the town is not found, ask for the state.
+- Say the town the way people do, with its state: "Butte, MT", "Park City, UT", "Saint Louis, MO". The tools know more than 32,000 US towns and places.
+- If the tool says it assumed a state, say which town you used and that others share the name.
+- If the town is not found, ask for the state, or for the nearest bigger town.
 - Never say a camp is open, legal, passable or safe. The record is a starting point; the land manager's office has the last word.
 - Spring, summer and fall only. Never plan or picture snow or winter.
 

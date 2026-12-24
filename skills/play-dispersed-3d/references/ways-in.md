@@ -4,7 +4,7 @@ Read `https://momatio.com/dispersed3d/llms.txt` first. This page is the short ve
 
 ## Three ways in
 
-1. **Drive it yourself.** Open a road with `?ai=1` added, read `window.D3.state()`, steer with `window.D3.act({drive, steer, back_on_road, start, route, why})`. The loop is in SKILL.md. A browser with WebMCP gets the same through `dispersed3d_state` and `dispersed3d_drive`.
+1. **Drive it yourself.** Open a road with `?ai=1` added, read `window.D3.state()`, steer with `window.D3.act({drive, steer, back_on_road, start, again, route, why, say, iam, name, make_video})`, and read the finished run with `window.D3.result()`. The loop is in SKILL.md. A browser with WebMCP gets the same through `dispersed3d_state` and `dispersed3d_drive`.
 2. **Send the person a road link** and let them drive. Without `?route=` they pick the road on the title screen.
 3. **Ask the connector** at `https://davelalande.com/mcp` for facts about real camps, never memory.
 
@@ -25,7 +25,7 @@ The road list: `https://momatio.com/dispersed3d/2027/routes/index.json`.
 
 ## Retired with the original game
 
-Seats, watch links, the Call and Week challenges. They are gone, not paused. The 2027 page reads these settings in its address: `route`, `ai`, `touch`, `truck`, `physics`, `stats`, `steer`, `autostart` and `mode`. Old `?via`, `?seat`, `?watch` and `?w` links open the page and do nothing special. The connector's `game` tool serves the 2027 game only (action `road` gives a road brief); the earlier game, its leaderboard, Calls and trip codes are retired.
+Seats, watch links, the Call and Week challenges. They are gone, not paused. The 2027 page reads these settings in its address: `route`, `ai`, `touch`, `truck`, `physics`, `stats`, `steer`, `view` (`behind`, `cab` for the driver's seat, or `level` for the seat with a level horizon), `autostart` and `mode`. Old `?via`, `?seat`, `?watch` and `?w` links open the page and do nothing special. The connector's `game` tool serves the 2027 game only (action `road` gives a road brief); the earlier game, its leaderboard, Calls and trip codes are retired.
 
 ## Looking around
 

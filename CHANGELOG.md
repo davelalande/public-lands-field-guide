@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.3`, `trip-kit-v1.1.3`, `near-town-v1.1.2`, `play-dispersed-3d-v1.3.4`, `forest-trip-planner-v1.1.4`, and `plugin-v1.7.3` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.4`, `trip-kit-v1.1.3`, `near-town-v1.1.3`, `play-dispersed-3d-v1.3.5`, `forest-trip-planner-v1.1.4`, and `plugin-v1.7.4` for the plugin.
 
 ## Forest Trip Planner
 
@@ -23,6 +23,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.7.4 (2026-12-24)
+- The Field Guide moves to 1.7.4, Free Camping Near a Town to 1.1.3 and Play Dispersed 3D to 1.3.5 (below). The Trip Kit stays at 1.1.3 and the Forest Trip Planner at 1.1.4.
 
 ### 1.7.3 (2026-12-23)
 - The Field Guide moves to 1.7.3, the Forest Trip Planner to 1.1.4, Free Camping Near a Town to 1.1.2 and Play Dispersed 3D to 1.3.4 (below). The Trip Kit stays at 1.1.3.
@@ -80,6 +83,11 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Free Camping Near a Town
 
+### 1.1.3 (2026-12-24)
+- **Fixed:** the script did not know towns by the names people use. "Butte, MT", "Park City, UT" and "Nashville, TN" answered "town not found". It now follows the connector's rule and also reads the site's longer list: more than 32,000 US towns and places.
+- When several states have the name and none was given, the first line says which town was assumed and where the others are.
+- Points to the free Montana copy for places with no signal. 18 checks, up from 13.
+
 ### 1.1.2 (2026-12-23)
 - 2,493 towns in 40 states have their own page. The skill hands it over.
 - In Montana it points to free camps near recorded fish.
@@ -106,6 +114,11 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - A town written with its state is now found ("Bozeman, MT", "Sisters OR", "Moab, Utah", "West Yellowstone, Montana"). It used to answer "town not found" and ask for the state you had already given. A whole name that is itself a town, or a separate `--state`, still wins. 10 live checks (2 new).
 
 ## Play Dispersed 3D
+
+### 1.3.5 (2026-12-24)
+- The driver's seat: the View button, or V on a computer, switches between behind the truck and the seat. An agent's person can ride along with `&view=cab`, set before the run.
+- Brought in step with the game's own guide: `result()`, `iam` and `name`, `cruise` and `reverse`, putting the truck back only when it stands still, and racing through camp instead of creeping in.
+- `references/careful-overlander.md` rewritten for the 2027 game. The old one described the first game.
 
 ### 1.3.4 (2026-12-23)
 - Seats, watch links, the Call and Week challenges are called retired, not "still paused": they ended with the original game.
@@ -146,6 +159,12 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.4 (2026-12-24)
+- **Closures and permits.** 28 camps are closed by the land manager's own word, each with the day we read it, and are in no free or fee total. Seven of them in Arizona are closed for flood damage until December 31, 2027, by Forest Service order. 801 records carry an `access_note`, up from 636, and 69 of those are not public camps: leave them out of an answer. `aa.py` says "NOT A PUBLIC CAMP" on those.
+- **Town names.** Say a town the way people do: "Butte, MT", "Park City, UT" and "Nashville, TN" now work in `aa.py town`, as they do in the connector.
+- **Montana with no signal.** A free copy of 4,620 Montana camps to keep on a phone or print. No other state has one yet.
+- The map counts what every page counts, 18,965 camps with 12,304 of them free, and names 344 other places apart. The forest list has 175 entries, 45 of them single forests under a combined name.
 
 ### 1.7.3 (2026-12-23)
 - **Trips by how much time you have.** `plan_forest_trip` takes `style` (a few days, a week or two, out for the season) and `hop_mi` (how far apart the stops are).

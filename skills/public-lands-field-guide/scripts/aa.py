@@ -45,6 +45,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -448,8 +449,9 @@ def fmt_camp(c):
     bits.append("water on record" if c.get("water") else "no water recorded")
     if c.get("access_note"):                                 # a permit it needs, or a season when the public is shut out: right after the name
         said = c["access_note"].split(" Source, read ")[0]
+        none = re.search(r"^(?:no camping found|not a public camp|not a camp)\b", said, re.I)
         now = re.search(r"^(?:closed|road closed|no camping)\b|\bcloses (?:this area|the land)\b", said, re.I) and "; not closed on" not in said
-        bits.insert(1, ("CLOSED NOW, DO NOT OFFER: " if now else "PERMIT OR CLOSED SEASON: ") + said)
+        bits.insert(1, ("NOT A PUBLIC CAMP, DO NOT OFFER: " if none else "CLOSED NOW, DO NOT OFFER: " if now else "PERMIT OR CLOSED SEASON: ") + said)
     return " | ".join(str(b) for b in bits) + "\n    url: " + str(c.get("url"))
 
 
@@ -516,14 +518,99 @@ def keep_cost(data, cost, limit):
     data["camps"] = camps[:limit]
 
 
-def find_town(name, state):
+US_STATES = {
+    "alabama": "AL", "alaska": "AK", "arizona": "AZ", "arkansas": "AR", "california": "CA", "colorado": "CO",
+    "connecticut": "CT", "delaware": "DE", "florida": "FL", "georgia": "GA", "hawaii": "HI", "idaho": "ID",
+    "illinois": "IL", "indiana": "IN", "iowa": "IA", "kansas": "KS", "kentucky": "KY", "louisiana": "LA",
+    "maine": "ME", "maryland": "MD", "massachusetts": "MA", "michigan": "MI", "minnesota": "MN",
+    "mississippi": "MS", "missouri": "MO", "montana": "MT", "nebraska": "NE", "nevada": "NV",
+    "new hampshire": "NH", "new jersey": "NJ", "new mexico": "NM", "new york": "NY", "north carolina": "NC",
+    "north dakota": "ND", "ohio": "OH", "oklahoma": "OK", "oregon": "OR", "pennsylvania": "PA",
+    "rhode island": "RI", "south carolina": "SC", "south dakota": "SD", "tennessee": "TN", "texas": "TX",
+    "utah": "UT", "vermont": "VT", "virginia": "VA", "washington": "WA", "west virginia": "WV",
+    "wisconsin": "WI", "wyoming": "WY",
+}
+STATE_CODES = set(US_STATES.values())
+
+
+def split_town_state(name):
+    """'Bozeman, MT', 'Sisters OR' or 'Moab, Utah' -> ('Bozeman', 'MT'). Returns (name, None) when no state is attached."""
+    name = (name or "").strip()
+    if "," in name:
+        town, tail = [p.strip() for p in name.rsplit(",", 1)]
+        code = US_STATES.get(tail.lower()) or (tail.upper() if tail.upper() in STATE_CODES else None)
+        return (town, code) if town and code else (name, None)
+    words = name.split()
+    for n in (2, 1):
+        if len(words) > n:
+            tail = " ".join(words[-n:])
+            code = US_STATES.get(tail.lower()) or (tail.upper() if n == 1 and tail.upper() in STATE_CODES else None)
+            if code:
+                return " ".join(words[:-n]), code
+    return name, None
+
+
+# 12/24/2026: town names the way people say them. The same block is in near_town.py and aa.py; it follows the rule the connector uses.
+EVERYDAY = {     # the Census files these under a longer official name
+    ("butte silver bow", "MT"): "Butte", ("anaconda deer lodge", "MT"): "Anaconda", ("anaconda deer lodge county", "MT"): "Anaconda",
+    ("nashville davidson", "TN"): "Nashville", ("lexington fayette", "KY"): "Lexington", ("louisville jefferson county", "KY"): "Louisville",
+    ("augusta richmond county", "GA"): "Augusta", ("athens clarke county", "GA"): "Athens", ("macon bibb", "GA"): "Macon",
+    ("macon bibb county", "GA"): "Macon", ("cusseta chattahoochee county", "GA"): "Cusseta", ("georgetown quitman county", "GA"): "Georgetown",
+    ("hartsville trousdale county", "TN"): "Hartsville", ("lynchburg moore county", "TN"): "Lynchburg", ("urban honolulu", "HI"): "Honolulu",
+    ("city of creede", "CO"): "Creede", ("ranson corporation", "WV"): "Ranson", ("el paso de robles paso robles", "CA"): "Paso Robles",
+    ("san buenaventura ventura", "CA"): "Ventura", ("carson", "NV"): "Carson City", ("salt lake", "UT"): "Salt Lake City",
+    ("boise city", "ID"): "Boise", ("village of oak creek big park", "AZ"): "Village of Oak Creek",
+}
+
+
+def plain(s):
+    """'Saint Louis' = 'St. Louis', 'Fort Collins' = 'Ft. Collins', "Coeur d'Alene" = 'coeur dalene'; no accents, no capitals"""
+    s = "".join(c for c in unicodedata.normalize("NFKD", str(s or "").lower()) if not unicodedata.combining(c))
+    s = re.sub(r"[^a-z0-9]+", " ", re.sub(r"['\u2019.]", "", s))
+    return " ".join({"saint": "st", "mount": "mt", "fort": "ft"}.get(w, w) for w in s.split())
+
+
+def towns_in(data):
+    """[(lat, lon, name to print, state, people, name on file)] of a town file. Its rows may be any length; "whole" may be missing."""
+    whole, out = data.get("whole") or {}, []
+    for i, t in enumerate(data.get("towns") or []):
+        if len(t) < 4:
+            continue
+        n = whole.get(str(i)) or (t[5] if len(t) > 5 and t[5] else t[2])
+        n = t[2] if "/" in n and n != t[2] else n
+        out.append((t[0], t[1], EVERYDAY.get((plain(n), t[3])) or EVERYDAY.get((plain(t[2]), t[3])) or n, t[3], (t[4] if len(t) > 4 else 0) or 0, t[2]))
+    return out
+
+
+def named(rows, name, state):
+    """The rows that carry this name, best first: a town really called that comes before one whose name on file is cut to it; then the bigger."""
+    want, apart = plain(name), plain(re.sub(r"['\u2019]", " ", name or ""))
+    hits = [t for t in rows if (not state or t[3] == state.upper()) and (want in (plain(t[2]), plain(t[5])) or apart == plain(re.sub(r"['\u2019]", " ", t[2])))]
+    real = [t for t in hits if want == plain(t[2]) or apart == plain(re.sub(r"['\u2019]", " ", t[2]))]
+    return sorted(real or hits, key=lambda t: -t[4])
+
+
+def look_up(name, state):
+    """-> (rows, best first; the state used). Reads the site's town list, and its longer list of small places only when the first one cannot settle it."""
     url, data = get("/towns.json")
-    want = name.strip().lower()
-    hits = [t for t in data["towns"] if t[2].lower() == want and (not state or t[3].upper() == state.upper())]
+    rows = towns_in(data)
+    if not state:                                     # "Bozeman, MT" or "Moab, Utah": take the state off, unless the whole text is a town's name
+        town, code = split_town_state(name)
+        if code and not named(rows, name, None):
+            name, state = town, code
+    hits = named(rows, name, state)
+    if not hits or (not state and not hits[0][4]):
+        url, more = get("/towns_more.json")
+        near = lambda a, b: abs(a[0] - b[0]) * 69 <= 12 and abs(a[1] - b[1]) * 53 <= 12
+        hits += [t for t in named(towns_in(more), name, state) if not any(o[3] == t[3] and near(o, t) for o in hits)]
+    return name, hits, state
+
+
+def find_town(name, state):
+    name, hits, state = look_up(name, state)
     if not hits:
-        sys.exit("ERROR: no town named %r%s in towns.json. Try find or near with coordinates." % (name, " in " + state if state else ""))
-    hits.sort(key=lambda t: -(t[4] or 0))
-    return hits[0]
+        sys.exit("ERROR: no town named %r%s in the town list. Try find, or near with coordinates." % (name, " in " + state.upper() if state else ""))
+    return hits[0], sorted({t[3] for t in hits[1:] if t[3] != hits[0][3]})
 
 
 def main(argv=None):
@@ -587,10 +674,10 @@ def main(argv=None):
     elif a.cmd == "toilets":      # 11/17 (Dave: "Does our skill help you with finding a toilet?"): the 20,621 recorded toilets, nearest first
         url, data = get("/api/near", {"lat": a.lat, "lon": a.lon, "radius": a.radius, "type": "toilets", "limit": a.limit})
     elif a.cmd == "town":
-        lat, lon, name, st, _ = find_town(a.name, a.state)
+        (lat, lon, name, st, *_), also = find_town(a.name, a.state)
         url, data = get("/api/near", {"lat": lat, "lon": lon, "radius": a.radius, "limit": 100})
         keep_cost(data, "free", a.limit)
-        data["town"] = {"name": name, "state": st, "lat": lat, "lon": lon, "source": "davelalande.com/towns.json"}
+        data["town"] = {"name": name, "state": st, "lat": lat, "lon": lon, "source": "davelalande.com/towns.json", "also_in_states": also}
     elif a.cmd == "forest":
         if "-" in a.q and re.fullmatch(r"[a-z0-9-]+", a.q):
             url, data = get("/api/forests/" + a.q)

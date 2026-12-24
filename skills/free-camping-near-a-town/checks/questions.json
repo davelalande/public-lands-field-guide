@@ -1,5 +1,5 @@
 {
-  "about": "12 live checks of the data path behind 'where can I camp for free near <town>?'. They run scripts/near_town.py in this same process. They test our records and the script, not a language model. A town's count changes when the records are rebuilt, so the checks never pin a count: they test that camps exist, that each one is free on its record, that each record link answers 200, and that the envelope keeps its five keys.",
+  "about": "18 checks (17 live, one offline) of the data path behind 'where can I camp for free near <town>?'. They run scripts/near_town.py in this same process. They test our records and the script, not a language model. A town's count changes when the records are rebuilt, so the checks never pin a count: they test that camps exist, that each one is free on its record, that each record link answers 200, and that the envelope keeps its five keys.",
   "written": "2026-11-24",
   "checks": [
     {
@@ -83,6 +83,44 @@
       "kind": "closed",
       "town": "Pasadena",
       "state": "CA"
+    },
+    {
+      "id": "t14",
+      "kind": "town",
+      "town": "Butte, MT",
+      "state": "",
+      "expect": ["Butte", "MT"],
+      "also": false
+    },
+    {
+      "id": "t15",
+      "kind": "town",
+      "town": "Park City, UT",
+      "state": "",
+      "expect": ["Park City", "UT"],
+      "also": false
+    },
+    {
+      "id": "t16",
+      "kind": "town",
+      "town": "Saint Louis, MO",
+      "state": "",
+      "expect": ["St. Louis", "MO"],
+      "also": false
+    },
+    {
+      "id": "t17",
+      "kind": "town",
+      "town": "Virginia City",
+      "state": "",
+      "expect": ["Virginia City", "MT"],
+      "also": true
+    },
+    {
+      "id": "t18",
+      "kind": "rows",
+      "town": "Park City",
+      "state": "UT"
     }
   ]
 }

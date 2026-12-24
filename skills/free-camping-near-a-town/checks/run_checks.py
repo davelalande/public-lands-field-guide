@@ -72,9 +72,16 @@ def check(c):
         args += ["--radius", c["radius"]]
     if "limit" in c:
         args += ["--limit", str(c["limit"])]
-    o, err, code = run(args)
     bad = []
     kind = c["kind"]
+    if kind == "rows":          # offline: a row of any length is read, and the whole name is used from either place, or left out
+        five, six = [40.6573, -111.4938, "Park", "UT", 0], [40.6573, -111.4938, "Park", "UT", 0, "Park City"]
+        for doc, want in (({"towns": [five], "whole": {"0": "Park City"}}, "Park City"), ({"towns": [six]}, "Park City"), ({"towns": [five]}, "Park"), ({"towns": [five[:4]]}, "Park"), ({"towns": [six + ["x"]]}, "Park City")):
+            got = [t[2] for t in nt.towns_in(doc)]
+            if got != [want] or not nt.named(nt.towns_in(doc), "Park", "UT"):
+                bad.append("a row of %d values gave %r, expected %r" % (len(doc["towns"][0]), got, want))
+        return bad
+    o, err, code = run(args)
     if kind == "not_found":
         if code != 2 or "town not found" not in (err or ""):
             bad.append("expected a clean 'town not found' (exit 2), got exit %s: %s" % (code, err))
@@ -82,6 +89,10 @@ def check(c):
     if o is None:
         return ["could not run: %s" % err]
     bad += ["envelope is missing %s" % k for k in envelope_ok(o)]
+    if c.get("expect") and [o["town"]["name"], o["town"]["state"]] != c["expect"]:
+        bad.append("expected %s, got %s, %s" % (", ".join(c["expect"]), o["town"]["name"], o["town"]["state"]))
+    if "also" in c and c["also"] != ("Assumed " in nt.text(o)):
+        bad.append("the line that says which town was assumed is %s" % ("missing" if c["also"] else "there without need"))
     if kind == "town":
         if not o["camps"]:
             bad.append("no free camp listed")

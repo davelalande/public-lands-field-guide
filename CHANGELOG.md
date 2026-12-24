@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.5`, `trip-kit-v1.1.4`, `near-town-v1.1.4`, `play-dispersed-3d-v1.3.5`, `forest-trip-planner-v1.1.5`, and `plugin-v1.7.5` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.6`, `trip-kit-v1.1.4`, `near-town-v1.1.4`, `play-dispersed-3d-v1.3.6`, `forest-trip-planner-v1.1.5`, and `plugin-v1.7.6` for the plugin.
 
 ## Forest Trip Planner
 
@@ -29,6 +29,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.7.6 (2026-12-24)
+- Play Dispersed 3D moves to 1.3.6 and the Field Guide to 1.7.6 (below). The other three stay as they are.
 
 ### 1.7.5 (2026-12-24)
 - The Field Guide moves to 1.7.5, Free Camping Near a Town to 1.1.4, the Forest Trip Planner to 1.1.5 and the Trip Kit to 1.1.4 (below). Play Dispersed 3D stays at 1.3.5.
@@ -131,6 +134,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Play Dispersed 3D
 
+### 1.3.6 (2026-12-24)
+- **The right browser comes first.** An agent drives in a browser on the person's own computer: their open browser if it already works inside it, or one new window. Never in a cloud, remote, sandboxed or hidden browser: without a graphics card, 61 real seconds moved the game clock only 6 seconds in our test, and a run that slow does not count. With no browser there, it stops and says so.
+- How to open that window without asking: one Chrome profile folder of its own, used again every time. Chrome 136 and newer does not let a program steer the everyday profile.
+
 ### 1.3.5 (2026-12-24)
 - The driver's seat: the View button, or V on a computer, switches between behind the truck and the seat. An agent's person can ride along with `&view=cab`, set before the run.
 - Brought in step with the game's own guide: `result()`, `iam` and `name`, `cruise` and `reverse`, putting the truck back only when it stands still, and racing through camp instead of creeping in.
@@ -175,6 +182,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.6 (2026-12-24)
+- The `game` tool's words: an assistant that drives does it in a browser on the person's own computer, never in a cloud browser.
 
 ### 1.7.5 (2026-12-24)
 - **Closed camps have `cost` `closed`.** 446 camps: 45 by an order or in the land manager's own words, 401 because the Forest Service's record says closed. `aa.py` marks them "CLOSED BY THE RECORD, DO NOT OFFER", and marks "Check first" camps "CALL FIRST". `find` and `near` take `--cost closed` and `--cost license`.

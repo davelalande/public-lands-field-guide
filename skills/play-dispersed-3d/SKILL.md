@@ -2,10 +2,10 @@
 name: play-dispersed-3d
 description: "Drive the free overlanding game Dispersed 3D 2027, or send a person to it, and tell them the truth about what you did. Use when someone says Dispersed 3D, wants a camping game to play, or asks to send my AI to camp. An agent opens a road with ?ai=1, reads window.D3.state() and steers with window.D3.act(). Seats, watch links and Week challenges belonged to the original game, which is retired."
 license: MIT-0. Credit is welcome, never required.
-compatibility: Needs a browser that can open https://momatio.com (an agent that drives needs a page it can run JavaScript in, or WebMCP). The road list is one plain GET. Works with the davelalande.com MCP connector for real camp facts.
+compatibility: Needs a browser on the person's own computer that can open https://momatio.com, never a cloud or hidden one (an agent that drives needs a page it can run JavaScript in, or WebMCP). The road list is one plain GET. Works with the davelalande.com MCP connector for real camp facts.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.3.5"
+  version: "1.3.6"
   home: https://tinycorp.ai/install
 ---
 
@@ -14,6 +14,14 @@ metadata:
 Dispersed 3D 2027 is a free browser game, on desktop or phone, about driving a real dirt road on public land (National Forest and BLM) to a free camp before dark, from behind the truck or from the driver's seat. A person plays it, or an agent drives it through a small hook. This skill holds the loop and the manners, not the rules: the game changes with each release, so the game is the single source.
 
 Read `https://momatio.com/dispersed3d/llms.txt` first. If it disagrees with this skill, the page wins.
+
+## First: the right browser
+
+- Play on your person's own computer, in a browser window they can see. If you already work inside their open browser (an extension or a side panel), play there, in a new tab. If you do not, launch one new Chrome window on their computer, with its own profile folder.
+- Do NOT play it in the cloud: no cloud browser, no remote browser, no sandbox, no hidden (headless) browser. The game needs the computer's graphics card: without one, 61 real seconds moved the game clock only 6 seconds (measured December 24, 2026), and a run that slow does not count.
+- If you cannot open or control a browser on their computer, stop and tell them. Do not try it in the cloud, and do not make up a time. You can still send them a road to drive themselves: the same address without ai=1.
+- Launching that window, without asking them which way. On Windows, in a cmd window: `start "" "C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="%LOCALAPPDATA%\d3-driver" --remote-debugging-port=9222 --no-first-run "<the game's address>"` . (Give the full path: plain chrome can open a different browser.) Then connect to http://127.0.0.1:9222 and run your loop in that page. Chrome 136 and newer does not let a program steer the everyday profile, so the window needs its own folder. Use that same folder every time: on Windows each brand-new profile can count as a failed sign-in, so a new one for every try can lock your person out of the computer. (Older copies of our prompt said not to start a separate profile at all. One folder, used again every time, is the safe way.)
+- Keep the game's window in front until the run is over: a covered or minimized window runs slow. After about 10 seconds of driving, compare state().run.time_s with a real clock. If the game is more than 10% behind, this browser is too slow: stop and tell your person. Do not open their other tabs or sign in to anything.
 
 ## Turn the hook on
 
@@ -56,7 +64,7 @@ Before you drive one of the five roads, you may read its road brief to know wher
 
 ## The loop
 
-1. Start the run (`start: true`).
+1. Check the browser first (above): the person's own computer, a window they can see. Then start the run (`start: true`).
 2. About five times a second, read `state()`.
 3. Steer by `turn_deg` divided by about 20. Go while the road ahead is straight; slow down when `turn_far_deg` is large.
 4. Do not slow down for camp. The clock stops the moment you are within 30 m, at any speed, and the game stops the truck for you: `status` becomes `camp` and `window.D3.result()` returns the run.

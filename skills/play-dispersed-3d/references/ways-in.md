@@ -4,7 +4,7 @@ Read `https://momatio.com/dispersed3d/llms.txt` first. This page is the short ve
 
 ## Three ways in
 
-1. **Drive it yourself.** Open a road with `?ai=1` added, read `window.D3.state()`, steer with `window.D3.act({drive, steer, back_on_road, start, again, route, why, say, iam, name, make_video})`, and read the finished run with `window.D3.result()`. The loop is in SKILL.md. A browser with WebMCP gets the same through `dispersed3d_state` and `dispersed3d_drive`.
+1. **Drive it yourself.** Play only in a browser on the person's own computer, in a window they can see: use their open browser if you already work inside it, or launch one new window. Never in a cloud, remote or hidden browser: without a graphics card the game runs in slow motion and the run does not count. If you have no browser there, stop and say so. Open a road with `?ai=1` added, read `window.D3.state()`, steer with `window.D3.act({drive, steer, back_on_road, start, again, route, why, say, iam, name, make_video})`, and read the finished run with `window.D3.result()`. The loop is in SKILL.md. A browser with WebMCP gets the same through `dispersed3d_state` and `dispersed3d_drive`.
 2. **Send the person a road link** and let them drive. Without `?route=` they pick the road on the title screen.
 3. **Ask the connector** at `https://davelalande.com/mcp` for facts about real camps, never memory.
 

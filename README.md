@@ -42,7 +42,7 @@ Moser Road meadow, a free camp in Hyalite Canyon, Montana, is a good first drive
 https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w
 ```
 
-Dispersed 3D 2027 is played by you, in a browser, on desktop or phone, or driven by an agent: add `?ai=1` to a road's address and the page offers `window.D3.state()` and `window.D3.act()` (and, in a browser with WebMCP, the tools `dispersed3d_state` and `dispersed3d_drive`). A person's key or touch always pauses the agent for 5 seconds. Seats, watch links and Week challenges belonged to the original Dispersed 3D and are still paused. The road list is at https://momatio.com/dispersed3d/2027/routes/index.json, and the connector answers real camp facts.
+Dispersed 3D 2027 is played by you, in a browser, on desktop or phone, or driven by an agent: add `?ai=1` to a road's address and the page offers `window.D3.state()` and `window.D3.act()` (and, in a browser with WebMCP, the tools `dispersed3d_state` and `dispersed3d_drive`). A person's key or touch always pauses the agent for 5 seconds. Seats, watch links and Week challenges belonged to the original Dispersed 3D and are retired with it. The road list is at https://momatio.com/dispersed3d/2027/routes/index.json, and the connector answers real camp facts.
 
 ## A 30-second look: the Field Guide
 
@@ -101,7 +101,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.1.1`, Public Lands Field Guide `1.7.2`, Overland Trip Kit `1.1.3`, Play Dispersed 3D `1.3.3`, Forest Trip Planner `1.1.3`. Plugin `1.7.2`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.1.2`, Public Lands Field Guide `1.7.3`, Overland Trip Kit `1.1.3`, Play Dispersed 3D `1.3.4`, Forest Trip Planner `1.1.4`. Plugin `1.7.3`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
@@ -172,9 +172,11 @@ Live today (25 tools, listed in the order people ask): `free_camping_near_town`,
 
 The Forest Trip Planner skill needs no new tool. It works by hand from the public forest files, and it names two public data files that need no connector and no sign-in: https://davelalande.com/trip-plans/plans.json (a ready-made free trip for each of 75 national forests) and https://davelalande.com/spring-2027/roads.json (the dates the Forest Service lists for forest roads that reach our camps, 65 forests). Possible camps, not reservations. Every distance is a straight line.
 
-Four sets of pages the skills know when to hand over (no connector, no sign-in):
+Six sets of pages the skills know when to hand over (no connector, no sign-in):
 
 - https://davelalande.com/free-camping-near/ : free camps within 100 miles of 30 big cities, with the lowest camps for the cold months.
+- https://davelalande.com/near/ : 2,493 towns in 40 states, each with a count of the free camps within 25 miles and a list of the closest.
+- https://davelalande.com/birds/ : the birds people report in 130 national forests and grasslands, month by month, with real calls to hear for some of them.
 - https://davelalande.com/daves-routes/ : 34 real trips, camp by camp, to copy.
 - https://davelalande.com/free-camping-by-the-numbers/ : figures to quote, with a cite line, `index.md` and `numbers.csv`.
 - https://davelalande.com/fishing-montana/ : free camps near recorded fish, by Montana town.

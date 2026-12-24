@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts/near_town.py needs Python 3.8 or newer and nothing else. Works with the davelalande.com MCP connector when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.1"
+  version: "1.1.2"
   home: https://tinycorp.ai/install
 ---
 
@@ -39,7 +39,8 @@ Lead with the count. Then up to five camps, nearest first, each with its record 
 - **Read `access_note` first.** A closed camp still reads `free`, because `cost` is only about money. If the note says closed, road closed or no camping now, leave it out of the count and the list, then name it in one line as closed. The script does this.
 - If a camp has an `access_note` (a permit it needs, or a season when the public is shut out), say it right after the name. A free permit is "free, with a permit," never only "free."
 - **A big city.** 30 cities have a page of free camps within 100 straight-line miles, with which way to drive and the lowest camps for the cold months. Give it when the person starts from a city, or when nothing is on record within 25 miles. The script prints it. Without the script, take the link from the list at https://davelalande.com/free-camping-near/ .
-- Show the town page link only when the tool returned it. Never build a URL by hand.
+- **The town's page.** 2,493 towns in 40 states have one: it counts the free camps within 25 straight-line miles and lists the closest, up to 50. Show the link when the tool returned it (`town_page`), or take it from the list at https://davelalande.com/near/ . Never build a URL by hand.
+- **Fishing, Montana only.** For free camps near recorded fish, use `fish_near_camps`, or give https://davelalande.com/fishing-montana/ . Say "recorded" with the years: a record is not a promise of fish.
 - Miles are straight-line. Never call them drive miles or drive time.
 - If the tool says the count is "at least", say "at least".
 - An empty field is "unrecorded". Never fill a number, a spring, a creek or a toilet from memory.

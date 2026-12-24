@@ -20,7 +20,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.join(HERE, "..", "SKILL.md")
 SITE = "https://davelalande.com"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) forest-trip-planner-checks/1.1.3"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) forest-trip-planner-checks/1.1.4"
 TEXT = open(SKILL, encoding="utf-8").read()
 BODY = TEXT.split("---", 2)[2] if TEXT.startswith("---") else TEXT
 STANDING = [

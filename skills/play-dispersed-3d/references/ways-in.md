@@ -23,9 +23,9 @@ The road list: `https://momatio.com/dispersed3d/2027/routes/index.json`.
 - The hook has the pedals and steering a person has, nothing more. It cannot set position, speed or the clock.
 - Say who drove, and quote only a time read from `state()`.
 
-## Still paused
+## Retired with the original game
 
-Seats, watch links, the Call and Week challenges. The 2027 page reads these settings in its address: `route`, `ai`, `touch`, `truck`, `physics`, `stats`, `steer`, `autostart` and `mode`. Old `?via`, `?seat`, `?watch` and `?w` links open the page and do nothing special. The connector's `game` tool serves the 2027 game only (action `road` gives a road brief); the earlier game, its leaderboard, Calls and trip codes are retired.
+Seats, watch links, the Call and Week challenges. They are gone, not paused. The 2027 page reads these settings in its address: `route`, `ai`, `touch`, `truck`, `physics`, `stats`, `steer`, `autostart` and `mode`. Old `?via`, `?seat`, `?watch` and `?w` links open the page and do nothing special. The connector's `game` tool serves the 2027 game only (action `road` gives a road brief); the earlier game, its leaderboard, Calls and trip codes are retired.
 
 ## Looking around
 

@@ -70,7 +70,12 @@ Plain arithmetic: how many nights the water lasts for a number of people at a st
 
 `search_places` is the place to start when the person gives a name or a few words and you do not know which tool fits ("chisos", "hot springs montana", "bozeman"). It is the same search, in the same order, as the box on davelalande.com: free camps, towns, national forests and grasslands, mountain ranges and passes, 4x4 trails, and waterfalls, springs, lakes & creeks. It fixes small typos. Always show the davelalande.com page each result gives, so your person can check you.
 
-`plan_forest_trip` plans several nights (1 to 14) in ONE national forest. Send the `forest`, the `town` they start from (or `lat` and `lon`), or both. With a town, night 1 is in one of the closest areas and the trip stays near it; `start_from` gives the straight-line miles to night 1 and to the farthest night. With a town alone it uses the closest forest. Each night is an area: a possible free drive-up camp plus up to three backups within 3 straight-line miles. Optional: `start_date`, `vehicle` (`car`, `awd`, `hc` or `4x4`), `style` (`hop`, `hop_stay` or `season`), `shape` (`loop`, `oneway` or `stay`). For a trip between two towns, use `plan_route`.
+`plan_forest_trip` plans several nights (1 to 14) in one national forest, or from forest to forest with a `style`. Send the `forest`, the `town` they start from (or `lat` and `lon`), or both. With a town, night 1 is in one of the closest areas and the trip stays near it; `start_from` gives the straight-line miles to night 1 and to the farthest night. With a town alone it uses the closest forest. Each night is an area: a possible free drive-up camp plus up to three backups within 3 straight-line miles. Optional: `start_date`, `vehicle` (`car`, `awd`, `hc` or `4x4`), `style`, `hop_mi`, `shape` (`loop`, `oneway` or `stay`). For a trip between two towns, use `plan_route`.
+
+- `style` is how much time they have. `hop`: a few days, a new area each night. `hop_stay`: a week or two, about 3 nights in each area, then a big hop into the next forest. `season`: out for the season, one-way; only the first stay is firm, so plan again as they go.
+- `hop_mi` is how far apart the stops are, in straight-line miles: `nearby` (10 to 45), `next_forest` (45 to 150), `far` (150 to 250), or a number from 10 to 250. Left out, `hop` uses `nearby` and the other two use `next_forest`. With `hop_mi` and no `style`, the tool picks a style and says so.
+- When nothing on record fits that distance, the answer says so and names the nearest that works (`hop_note`). Pass that on.
+- A big hop comes with a `leap`: how far, which way, the forest it goes into, and what was not checked. The miles are straight lines, so the drive is longer. Never give a drive time.
 
 `four_by_four_trails` lists national forest trails that the Forest Service's Motor Vehicle Use Maps open to four-wheel-drive vehicles wider than 50 inches, near a point, a town or in a state, with the dates open and the nearest free camp. The trail class (1 to 5) says how built-up a trail is; it is not a difficulty rating.
 
@@ -160,6 +165,7 @@ Say "recorded" or "stocked," with the years, and name FWP. A record is not a pro
 - The page and the tool rank birds by how many of that month's birders' lists name them, from eBird reports made in 2016 to 2025. Say it that way: "on about 5 of 10 lists in June," never "a 50% chance."
 - A report is what a person wrote down, not a count of the birds that live there. A bird that is missing from the page may still be there. Night birds are reported less, because most people go out by day.
 - A month with fewer than 50 lists is left out. Say there are too few reports for it, and do not fill it in from memory.
+- Every forest page also has a "Hear it" button on 5 to 11 of its birds: a real National Park Service recording. We hold 11 birds' calls, so never promise a call for a bird without the button. The tool sends no sound: give the page.
 - The numbers cover the whole forest. Never turn them into a spot, a road or a camp, and never help anyone find a nest. Some easily disturbed birds are left off on purpose; say so if asked.
 - Credit: EOD - eBird Observation Dataset, Cornell Lab of Ornithology, through GBIF.org, CC BY 4.0, https://doi.org/10.15468/aomfnb.
 
@@ -169,7 +175,7 @@ Say "recorded" or "stocked," with the years, and name FWP. A record is not a pro
 
 Build it when the person has settled on camps and wants them on a phone or on paper. The slug is the last part of the camp page's address, without `.html`.
 
-- Up to 12 camps, in the order of the nights, one night each. More than 12 are dropped without a word, so split a longer trip into two links. A camp named twice counts once.
+- Up to 12 camps, in the order of the nights, one night each. More than 12: the page shows the first 12 and a link that opens the rest, starting on the next date. A camp named twice counts once.
 - `start` is the first night. `&end=` is optional: leave it out. Each camp's season is read for its own night.
 - Each night shows "Closed", "Road closed", "No camping" or "Permit needed, not free" when the camp's note says so for that date. The line under it says why. The printed page and the GPX file say it too.
 - **Still read each `access_note` yourself and say it.** Never put in a camp whose note says closed on that night: the page shows it as closed, but the person needs another camp.
@@ -187,6 +193,8 @@ Read them with a plain fetch, or with `aa.py city`, `aa.py routes` and `aa.py nu
 - Say which way to drive, the nearest camp with its miles, and the date the page was read. The miles are straight lines, so the drive is longer.
 - In the cold months lead with its list of the lowest camps and their heights. Lower is usually warmer, not warm. The dates rule in SKILL.md still holds.
 - The list on December 23, 2026: Mobile AL, Phoenix AZ, Tucson AZ, Fresno CA, Los Angeles CA, Sacramento CA, San Diego CA, Denver CO, Fort Collins CO, Atlanta GA, Boise ID, Indianapolis IN, Cedar Rapids IA, Des Moines IA, Kansas City KS, Topeka KS, Louisville KY, Jackson MS, Billings MT, Omaha NE, Albany NY, Syracuse NY, Eugene OR, Medford OR, Salem OR, Knoxville TN, Salt Lake City UT, Roanoke VA, Seattle WA, Spokane WA. For any other city use `camps_near` with a radius of 50, and give a page only when the list has it.
+
+**Free camping near a town** (2,493 towns in 40 states): `https://davelalande.com/near/<town>-<st>/`, such as https://davelalande.com/near/bozeman-mt/ . It counts the free camps within 25 straight-line miles and lists the closest, up to 50. `free_camping_near_town` gives it as `town_page`. The list is at https://davelalande.com/near/ : give a page only when the list or the tool has it.
 
 **`daves_routes`** is the tool for the same 34 trips. Send `q` (a town, a state, a forest or a trip's name), or `lat` and `lon`, and `days` for about how long. With nothing it lists all 34. It gives one trip, why it fits, and others. Each camp has its date, his words then, the cost on record now, and its `access_note` when it has one. Three camps have no name and no link on purpose: never guess them. Not every night of a trip is listed.
 

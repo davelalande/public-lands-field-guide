@@ -8,7 +8,7 @@ seat or submits anything; the ?ai=1 hook is checked by reading what the docs say
   python run_checks.py c3 c7    run only those
 Exit code 0 = all passed (a retired check does not count), 1 = at least one failed.
 
-c10 (the current Week's file in data/weeks/index.json) is RETIRED: Weeks are paused in Dispersed 3D 2027, so the file is
+c10 (the current Week's file in data/weeks/index.json) is RETIRED: Weeks ended with the original game, so the file is
 no longer expected to be current (the newest listed is 2026-W49). It is kept as a no-op so the numbering stays stable.
 """
 import json
@@ -202,7 +202,7 @@ def c9():
 
 
 def c10():
-    return None      # RETIRED: Weeks are paused in Dispersed 3D 2027. Kept so the numbers stay stable.
+    return None      # RETIRED: Weeks ended with the original game. Kept so the numbers stay stable.
 
 
 CHECKS = [("c1", "2027/routes/index.json loads and lists at least two roads", c1),
@@ -214,7 +214,7 @@ CHECKS = [("c1", "2027/routes/index.json loads and lists at least two roads", c1
           ("c7", "features.json for_agents keeps both links and describes the ?ai=1 hook", c7),
           ("c8", "2027/ping.txt answers 200 (plays are counted)", c8),
           ("c9", "the connector's tools/list names the game tool", c9),
-          ("c10", "RETIRED: the current Week's file (Weeks are paused in 2027)", c10)]
+          ("c10", "RETIRED: the current Week's file (Weeks ended with the original game)", c10)]
 
 
 def main():

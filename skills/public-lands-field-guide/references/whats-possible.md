@@ -8,6 +8,8 @@ Every answer comes from the records, with links and dates, and names what is unr
 |---|---|---|
 | A free camp near a town | "Find me a free camp near Bozeman, Montana for this weekend." | `free_camping_near_town`, or `aa.py town`. Free first, each with its record link. Add a backup. |
 | Free camps from a big city | "I live in Denver. Where do I go for free camps?" | The city's page, if it is one of the 30 (`aa.py city`, or the list at davelalande.com/free-camping-near/): free camps within 100 straight-line miles, which way to drive, the lowest camps for the cold months. Else `camps_near` with a radius of 50. |
+| A week or two, forest to forest | "I have ten days from Bozeman. Move me around, and out of the smoke." | `plan_forest_trip` with `style` `hop_stay` and `hop_mi` `next_forest` or `far`. Say each hop's straight-line miles, and that the drive is longer. Give the `planner_link`. |
+| A longer list near a town | "Show me more camps near Bozeman." | The town's page: 2,493 towns in 40 states have one. `free_camping_near_town` gives it as `town_page`. |
 | A real trip to copy | "Show me a real trip somebody took in Utah." | `daves_routes` with the place and the days: one of 34 real trips, 2017 to 2020, camp by camp. Give its page. Then open each camp's record today. |
 | A permit check | "Do I need a permit for that camp?" | `camp_detail` with their date. Say its `access_note`, or that none is noted and the office has the last word. |
 | Free camps near fish | "Where can I camp free near Bozeman and catch trout?" | `fish_near_camps` with the fish and the town. Montana only. Give its `page` link. |
@@ -26,8 +28,8 @@ Every answer comes from the records, with links and dates, and names what is unr
 | The road to a camp | "What kind of road goes in to that camp?" | `road_to_camp`. The Forest Service record, not today's condition. Never "your rig can make it." |
 | The forecast | "What is the weather at camp this week?" | `forest_weather`. The National Weather Service forecast, quoted, with its read time. About a week out, no further. |
 | A trip sheet | "Give me a one-page plan I can print and leave with my wife." | The format in trip-sheet.md. |
-| The trip on their phone | "Send me those four camps as one link." | `https://davelalande.com/trip/?camps=<slug>,<slug>&start=YYYY-MM-DD`, up to 12 camps in order. It shows a permit or a closure for each night. Say them yourself too. |
-| Birds in a forest | "What birds are people seeing in the Pisgah in June?" | `forest_weather` with `forest` and `month`, or `https://davelalande.com/birds/<forest-slug>/?m=6`. Say "on about 5 of 10 lists," never a chance of seeing one. |
+| The trip on their phone | "Send me those four camps as one link." | `https://davelalande.com/trip/?camps=<slug>,<slug>&start=YYYY-MM-DD`, 12 camps to a page, in order, with a link to the rest. It shows a permit or a closure for each night. Say them yourself too. |
+| Birds in a forest | "What birds are people seeing in the Pisgah in June?" | `forest_weather` with `forest` and `month`, or `https://davelalande.com/birds/<forest-slug>/?m=6`. Say "on about 5 of 10 lists," never a chance of seeing one. The page has real calls to hear for some birds. |
 | A short before-you-go list | "What should I do before I head out?" | The list in before-you-go.md. For the full rig, packing and camp checklists, the Overland Trip Kit has them; if you do not have it, you may say it exists (see SKILL.md). |
 | What the guide covers | "Do you have BLM land in Arizona?" | `what_we_cover`, or coverage.md. Say what is held and what is not. |
 

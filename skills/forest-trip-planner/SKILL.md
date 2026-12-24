@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts are not needed: plain web fetches of the public forest files are enough. Works with the davelalande.com MCP connector when present (https://davelalande.com/mcp, no sign-in).
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.3"
+  version: "1.1.4"
   home: https://tinycorp.ai/install
 ---
 
@@ -22,6 +22,43 @@ You can make the same plan for a person and hand them the link.
 - **A short trip is a loop.** 1 to 5 nights: a new area every night, and the last one within a day's move (45 miles or less) of night 1. A long trip (6 to 14 nights) stays about 3 nights in each area, never more than 5 in one, then moves. A one-way trip starts at one end of the forest's free camps and heads toward the other end; do not promise it finishes there.
 - **Home forest first.** Use a neighboring forest only when the named forest runs out of areas a day's move apart, or when the person asks. When a move crosses into the next forest, say so, and say to look at the drive.
 
+## Travel style: ask how much time off they have
+
+When the person has not said, ask once: "How much time off do you have: a few days, a week or two, or out for the season?" Pass the answer as `style` (connector) or follow the same row by hand. Leave `style` out for a plain 1 to 5 night trip or when they do not say.
+
+| | `hop`: a few days | `hop_stay`: a week or two | `season`: out for the season |
+|---|---|---|---|
+| Nights in one area | 1 | about 3 (2 to 4), never more than 5 | about 4 (2 to 7), never more than 7 |
+| The move | small, 10 to 45 mi (straight line) | a big hop, 45 to 150 mi (straight line), aiming for 100, into the next forest between stays | small or big, picked on the day |
+| Forests | the named forest; a neighbor only when it runs out of areas | starts in the named forest and moves on, up to 5 forests | starts in the named forest and moves on, up to 5 forests |
+| Route | loop (default) or one-way | one-way (default); a loop only when the last stay ends within 45 mi (straight line) of the first | one-way only |
+| Plans | 1 to 14 nights | 4 to 14 nights (under 4 is one stay) | the next 14 nights, then plan again |
+
+- A big hop never crosses a pair of forests the records list as split by a mountain range or water (`no_hop` in areas.json). A pair the road data could not reach is not on that list. If no other forest in range has a free area, the move stays in the forest and says so.
+- If a loop does not come back (the last stay is over 45 mi from the first), the plan is one-way and the answer says "You asked for a loop, but this trip does not come back around." A season plan is always one-way and says so. `hop` with `shape: stay` is a new area every night, and says the stay shape was not used.
+- A season plan is a sketch. Only the first stay is firm. Every later stop says "Possible next area. Check the National Weather Service forecast and the smoke map the morning you move." (the answer carries the forecast and smoke links; by hand, see Tomorrow's target below).
+- At 5 nights (7 in a season) say: "5 nights is the most this planner puts in one area. Many national forests limit a stay in one spot to 14 days, and some allow fewer. Check this forest's own rule." Name a forest's real limit only when you hold and link its posted rule.
+- Say once: "Every distance is a straight line; the drive is longer." Never give a drive time or a drive distance for a hop.
+
+### How far apart: `hop_mi`
+
+Moving to a spot nearby will not get you around weather. A storm or smoke plume often covers a whole forest, so for a person who wants to leave the weather, use `hop_mi` to make the nights farther apart, in another forest. Pass it with a `style`:
+
+| `hop_mi` | Aims for | Accepts (straight line) | Where |
+|---|---|---|---|
+| `nearby` | 25 mi | 10 to 45 mi | the same forest first |
+| `next_forest` | 100 mi | 45 to 150 mi | another forest |
+| `far` | 200 mi | 150 to 250 mi | another forest |
+| a number, 10 to 250 | that many mi | half of it to 1.5 times it, kept inside 10 to 250 | another forest from 45 up |
+
+- Left out: `hop` uses `nearby`; `hop_stay` and `season` use `next_forest`. A number outside 10 to 250 is an error. With a `hop_mi` and no `style`, the tool picks one (hop for 5 nights or fewer, else hop_stay) and says so.
+- If no forest on our records has a free area at that distance, the answer says so with both distances ("No forest on our records has a free area 150 to 250 mi (straight line) from here. The nearest that works is 118 mi: Rio Grande National Forest. Planned at 118.") and plans at the nearest distance that works. Never swap it silently.
+- Past 150 mi the road evidence is thinner: our road data reaches only some pairs of forests that far apart, and a pair it cannot reach is unknown, never banned. Four pairs are banned only past 150 mi (`no_hop_far` in areas.json); five are banned at any distance (`no_hop`).
+
+### A big hop into another forest
+
+It comes with a `leap`. Say the new area and its backups first. Then the miles and the way ("104 mi southeast (straight line). The drive is longer."), and give the directions link. Never give a drive time. Say what is not checked: seasonal road closures, snow and today's roads. "Arrive before dark" is part of the plan.
+
 ## When to use it
 
 - "Plan 3 nights of camping in the San Juan."
@@ -32,7 +69,7 @@ You can make the same plan for a person and hand them the link.
 
 ## Tools, in this order
 
-1. **`plan_forest_trip`** (connector, only if your connector lists it). Needs one of: `forest` (a name, spelled loosely), or where they start: `town` ("Bozeman, MT") or `lat` and `lon`. Send both when you know both: night 1 is then close to the town, and `start_from` says how far. A town alone uses the closest national forest. Optional: `nights` (1 to 14, default 3), `start_date` (YYYY-MM-DD), `vehicle` (`car`, `awd`, `hc`, `4x4`), `free_only`, `shape` (`loop`, `oneway` or `stay`; a loop is the default), `other_forests` (leave it out: the plan stays in the named forest and goes into a neighboring one only when the named forest cannot give every night an area; true if the person asked to go into the next forest; false keeps every night in the named forest). Each stop returns the camp, its page, the road sentence, the nearest mapped waterfall, spring, lake or creek, the move from the stop before ("Move: 25 mi northeast (straight line)."), up to three backups in the same area (a stop with none says so and may name the nearest camp as a far backup), and a Google Maps directions link. The answer ends with how the trip was shaped, the line back to night 1 for a loop, and `planner_link`. Give the person that link. A camp can carry an `access_note` (a permit it needs, or a time when it is closed): say it right after the camp's name. With a `start_date` it also has one `birds` line for the month of night 1: birds people report in that forest, not a promise. Pass it on with its credit.
+1. **`plan_forest_trip`** (connector, only if your connector lists it). Needs one of: `forest` (a name, spelled loosely), or where they start: `town` ("Bozeman, MT") or `lat` and `lon`. Send both when you know both: night 1 is then close to the town, and `start_from` says how far. A town alone uses the closest national forest. Optional: `nights` (1 to 14, default 3), `start_date` (YYYY-MM-DD), `vehicle` (`car`, `awd`, `hc`, `4x4`), `free_only`, `style` (`hop`, `hop_stay` or `season`; see Travel style), `hop_mi` (how far apart the stops are; see How far apart), `shape` (`loop`, `oneway` or `stay`; a loop is the default when there is no `style`), `other_forests` (leave it out: the plan stays in the named forest and goes into a neighboring one only when the named forest cannot give every night an area; true if the person asked to go into the next forest; false keeps every night in the named forest). Each stop returns the camp, its page, the road sentence, the nearest mapped waterfall, spring, lake or creek, the move from the stop before ("Move: 25 mi northeast (straight line)."), up to three backups in the same area (a stop with none says so and may name the nearest camp as a far backup), and a Google Maps directions link. The answer ends with how the trip was shaped, the line back to night 1 for a loop, and `planner_link`. Give the person that link. A camp can carry an `access_note` (a permit it needs, or a time when it is closed): say it right after the camp's name. With a `start_date` it also has one `birds` line for the month of night 1: birds people report in that forest, not a promise. Pass it on with its credit.
    If `plan_forest_trip` is not in your connector's tool list, use "By hand" below. The result is the same kind of link.
 2. **`road_to_camp`** (connector). One camp's road record, in full. Use it when the person asks about one camp in a plan.
 3. **`camp_now`** (connector). On the day, at a lat/lon or a town: whose land, nearest free camp, nearest water, toilet, fuel, grocery, the forecast. Use it when the person is already there.
@@ -58,6 +95,8 @@ https://davelalande.com/planner/?forest=<forest-slug>&n=<camp>~<backup>~<backup>
 - `x`: optional. Nights at each stop, in trip order, dots between: `x=3.2.2` is 3 + 2 + 2 nights. Left out, every stop is 1 night. Each number is 1 to 5.
 - `s`: optional. The shape: `l` loop, `o` one-way, `s` stay. Left out, it is a loop.
 - `f2` and `n2`: optional. Stops in a second forest, written like `n` (a third forest is `f3` and `n3`). `n` holds only camps of `forest`. `o` says which forest each stop comes from, in trip order (1 is `forest`, 2 is `f2`, 3 is `f3`); it is needed only with `f2`.
+- `y`: optional. The travel style: `h` hop, `hs` hop and stay, `se` season. With a style a plan may use up to 5 forests (`f4`, `n4`, `f5`, `n5`, written like `f2` and `n2`).
+- `h`: optional. How far apart the stops are (`hop_mi`): `n` nearby, `x` next forest, `f` far, or a number of miles from 10 to 250.
 - `d`: optional start date, `YYYYMMDD`. `v`: optional vehicle, one of `car`, `awd`, `hc`, `4x4`.
 - Vehicle words for the person: `car` Ordinary car; `awd` SUV or crossover with all-wheel drive; `hc` High-clearance truck or SUV; `4x4` 4x4 with low range.
 - Keep the whole link under 1,900 characters. If it runs over, drop third backups first, then second backups, then first backups, and say so. Never drop a night's camp.
@@ -86,7 +125,7 @@ https://davelalande.com/trip/?camps=<slug>,<slug>&start=YYYY-MM-DD
 
 The planner link holds one forest at a time with backups for each night. This one holds just the camps the person settled on, from any forest or BLM land, and it prints. Hand it over at the end, when they want the trip on a phone or on paper.
 
-- Up to 12 camp slugs, in the order of the nights, one night each. `start` is the first night. `&end=` is optional: leave it out. More than 12 are dropped without a word: make two links.
+- Up to 12 camp slugs, in the order of the nights, one night each. `start` is the first night. `&end=` is optional: leave it out. More than 12: the page shows the first 12 and a link that opens the rest, starting on the next date.
 - It opens on the trip: each night with its date, a small map, cost and season.
 - Each night shows the camp's permit or closure for its date: "Closed", "Road closed", "No camping" or "Permit needed, not free". The printed page and the GPX file say it too.
 - **Still read each `access_note` yourself and say it.** Never put in a camp whose note says closed on that night: the page shows it as closed, but the person needs another camp.

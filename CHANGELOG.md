@@ -1,8 +1,12 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.2`, `trip-kit-v1.1.3`, `near-town-v1.1.1`, `play-dispersed-3d-v1.3.3`, `forest-trip-planner-v1.1.3`, and `plugin-v1.7.2` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.3`, `trip-kit-v1.1.3`, `near-town-v1.1.2`, `play-dispersed-3d-v1.3.4`, `forest-trip-planner-v1.1.4`, and `plugin-v1.7.3` for the plugin.
 
 ## Forest Trip Planner
+
+### 1.1.4 (2026-12-23)
+- **Travel style and hop distance.** Ask how much time the person has and send it as `style` (`hop`, `hop_stay` or `season`). `hop_mi` says how far apart the stops are. The planner link carries both (`y` and `h`).
+- The trip page no longer drops camps past 12 without a word: it says how many the link holds and links to the rest.
 
 ### 1.1.3 (2026-12-23)
 - The trip page now shows a permit or a closure for each night's date, so the skill no longer says it does not. It needs only `start`; `end` is optional.
@@ -19,6 +23,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.7.3 (2026-12-23)
+- The Field Guide moves to 1.7.3, the Forest Trip Planner to 1.1.4, Free Camping Near a Town to 1.1.2 and Play Dispersed 3D to 1.3.4 (below). The Trip Kit stays at 1.1.3.
 
 ### 1.7.2 (2026-12-23)
 - The Field Guide moves to 1.7.2, the Forest Trip Planner to 1.1.3 and the Trip Kit to 1.1.3 (below). Free Camping Near a Town stays at 1.1.1 and Play Dispersed 3D at 1.3.3.
@@ -73,6 +80,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Free Camping Near a Town
 
+### 1.1.2 (2026-12-23)
+- 2,493 towns in 40 states have their own page. The skill hands it over.
+- In Montana it points to free camps near recorded fish.
+
 ### 1.1.1 (2026-12-23)
 - **Fixed:** the script listed closed camps among the free ones. Near Pasadena, California four of its five nearest were closed after the Eaton Fire. A camp that is closed now is no longer counted or listed; it is named in a line of its own.
 - 13 live checks, up from 12.
@@ -95,6 +106,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - A town written with its state is now found ("Bozeman, MT", "Sisters OR", "Moab, Utah", "West Yellowstone, Montana"). It used to answer "town not found" and ask for the state you had already given. A whole name that is itself a town, or a separate `--state`, still wins. 10 live checks (2 new).
 
 ## Play Dispersed 3D
+
+### 1.3.4 (2026-12-23)
+- Seats, watch links, the Call and Week challenges are called retired, not "still paused": they ended with the original game.
 
 ### 1.3.3 (2026-12-19)
 - Five roads, not three. The game has five real public-land roads and the skill named three. `SKILL.md` and `references/ways-in.md` now list all five with their real ids: Moser Road meadow, Spur Off Hwy 212D and Forest Rd 132 (Custer Gallatin National Forest, Montana), Desert camp near Virgin (BLM land, Utah) and Scaddan Wash (BLM land near Quartzsite, Arizona). They are called public-land roads, because two are on BLM land.
@@ -132,6 +146,12 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.3 (2026-12-23)
+- **Trips by how much time you have.** `plan_forest_trip` takes `style` (a few days, a week or two, out for the season) and `hop_mi` (how far apart the stops are).
+- **Bird calls.** The bird pages of all 130 forests and grasslands have a "Hear it" button on some birds: real National Park Service recordings.
+- **Town pages.** 2,493 towns in 40 states, each with a count of the free camps within 25 miles and a list of the closest.
+- **Trips past 12 camps.** The trip page shows the first 12 and links to the rest. 1.7.2 said the rest were dropped without a word, which was true until December 23.
 
 ### 1.7.2 (2026-12-23)
 - **Birds from the connector.** `forest_weather` with a `month` answers with the birds people report in a forest (connector 1.7.0). The page is still there for anyone without the connector.

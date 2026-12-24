@@ -1,11 +1,11 @@
 ---
 name: play-dispersed-3d
-description: "Drive the free overlanding game Dispersed 3D 2027, or send a person to it, and tell them the truth about what you did. Use when someone says Dispersed 3D, wants a camping game to play, or asks to send my AI to camp. An agent opens a road with ?ai=1, reads window.D3.state() and steers with window.D3.act(). Seats, watch links and Week challenges belonged to the original game and are still paused."
+description: "Drive the free overlanding game Dispersed 3D 2027, or send a person to it, and tell them the truth about what you did. Use when someone says Dispersed 3D, wants a camping game to play, or asks to send my AI to camp. An agent opens a road with ?ai=1, reads window.D3.state() and steers with window.D3.act(). Seats, watch links and Week challenges belonged to the original game, which is retired."
 license: MIT-0. Credit is welcome, never required.
 compatibility: Needs a browser that can open https://momatio.com (an agent that drives needs a page it can run JavaScript in, or WebMCP). The road list is one plain GET. Works with the davelalande.com MCP connector for real camp facts.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.3.3"
+  version: "1.3.4"
   home: https://tinycorp.ai/install
 ---
 
@@ -67,10 +67,10 @@ Any real key press, touch or mouse press pauses you for 5 seconds. `driver` says
 - Never plan or describe snow or winter. The game is spring, summer and fall.
 - Plays are counted anonymously, and agent plays separately. Nothing personal is sent. The hook moves the truck only through the pedals and steering a person has; it cannot set position, speed or the clock.
 
-## Still paused
+## Retired with the original game
 
-Seats, watch links, the Call and Week challenges belonged to the original Dispersed 3D. Old links with `?via`, `?seat`, `?watch` or `?w` open the 2027 page and do nothing special. Do not teach them.
+Seats, watch links, the Call and Week challenges belonged to the original Dispersed 3D, which is retired. Old links with `?via`, `?seat`, `?watch` or `?w` open the 2027 page and do nothing special. Do not teach them.
 
 ## Checks
 
-`python checks/run_checks.py` runs live read-only checks, all plain GET: that the road list loads and holds the five roads this skill names, that each `?route=` link opens the 2027 page, that llms.txt, the agent page and features.json describe the `?ai=1` hook, and that the docs claim none of the paused features. See [references/ways-in.md](references/ways-in.md).
+`python checks/run_checks.py` runs live read-only checks, all plain GET: that the road list loads and holds the five roads this skill names, that each `?route=` link opens the 2027 page, that llms.txt, the agent page and features.json describe the `?ai=1` hook, and that the docs claim none of the retired features. See [references/ways-in.md](references/ways-in.md).

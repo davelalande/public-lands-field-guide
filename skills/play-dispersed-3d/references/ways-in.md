@@ -9,7 +9,7 @@ Read `https://momatio.com/dispersed3d/llms.txt` first. This page is the short ve
 3. **Ask the connector** at `https://davelalande.com/mcp` for facts about real camps, never memory.
 
 The five public-land roads (three in a National Forest, two on BLM land). These are the plain links, right for a person; an agent that drives adds `&ai=1`, and never hands a person a link with `ai=1` in it:
-- Moser Road meadow (Montana): `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w`
+- Moser Road Meadow (Montana): `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w`
 - Spur Off Hwy 212D (Montana): `https://momatio.com/dispersed3d/?route=spur-off-hwy-212d-mt-45568n106137w`
 - Forest Rd 132 (Montana): `https://momatio.com/dispersed3d/?route=forest-rd-132-mt-45436n111169w`
 - Desert camp near Virgin (Utah): `https://momatio.com/dispersed3d/?route=blm-dispersed-camping-ut-37220n113162w`

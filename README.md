@@ -35,10 +35,10 @@ Anything bigger than that (dates, water, the road, a four-night plan) is handed 
 
 ## A 30-second look: Play Dispersed 3D
 
-You say: *"Send me to Dispersed 3D."* Your AI sends you a link to one of the five live free public-land roads, Moser Road meadow, Spur Off Hwy 212D or Forest Rd 132 (Montana), Desert camp near Virgin (Utah) or Scaddan Wash near Quartzsite (Arizona), and tells you plainly what it did (illustrative):
+You say: *"Send me to Dispersed 3D."* Your AI sends you a link to one of the five live free public-land roads, Moser Road Meadow, Spur Off Hwy 212D or Forest Rd 132 (Montana), Desert camp near Virgin (Utah) or Scaddan Wash near Quartzsite (Arizona), and tells you plainly what it did (illustrative):
 
 ```
-Moser Road meadow, a free camp in Hyalite Canyon, Montana, is a good first drive.
+Moser Road Meadow, a free camp in Hyalite Canyon, Montana, is a good first drive.
 https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w
 ```
 
@@ -101,7 +101,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.1.6`, Public Lands Field Guide `1.7.8`, Overland Trip Kit `1.1.5`, Play Dispersed 3D `1.3.6`, Forest Trip Planner `1.1.6`. Plugin `1.7.8`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.1.6`, Public Lands Field Guide `1.7.8`, Overland Trip Kit `1.1.5`, Play Dispersed 3D `1.3.7`, Forest Trip Planner `1.1.6`. Plugin `1.7.9`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 

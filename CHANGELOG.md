@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.8`, `trip-kit-v1.1.5`, `near-town-v1.1.6`, `play-dispersed-3d-v1.3.6`, `forest-trip-planner-v1.1.6`, and `plugin-v1.7.8` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.8`, `trip-kit-v1.1.5`, `near-town-v1.1.6`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.6`, and `plugin-v1.7.9` for the plugin.
 
 ## Forest Trip Planner
 
@@ -35,6 +35,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.7.9 (2026-12-24)
+- Play Dispersed 3D moves to 1.3.7 (below). The other four stay as they are.
 
 ### 1.7.8 (2026-12-24)
 - The Field Guide moves to 1.7.8, Free Camping Near a Town to 1.1.6, the Trip Kit to 1.1.5 and the Forest Trip Planner to 1.1.6 (below). Play Dispersed 3D stays at 1.3.6.
@@ -159,6 +162,13 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - A town written with its state is now found ("Bozeman, MT", "Sisters OR", "Moab, Utah", "West Yellowstone, Montana"). It used to answer "town not found" and ask for the state you had already given. A whole name that is itself a town, or a separate `--state`, still wins. 10 live checks (2 new).
 
 ## Play Dispersed 3D
+
+### 1.3.7 (2026-12-24)
+- The game now says it itself when a run is too slow to count: `too_slow` in `D3.state()` and in every `D3.act()` answer, with the reason and what to do.
+- While the finish video is made, `D3.state()` keeps your finished run and says `video: being made`. It used to say `driving` at the start of the road.
+- Measured: behind another tab, or minimized, the game does not run slow, it stops (0 seconds of game in 30).
+- New: how one AI got fast on Moser Road (3:55 to 2:08 in three drives), in three steps. The first drives are practice; ask your person before you drive more than once.
+- A virtual machine of the agent's own counts as the cloud. A word for a Mac or Linux beside the Windows command.
 
 ### 1.3.6 (2026-12-24)
 - **The right browser comes first.** An agent drives in a browser on the person's own computer: their open browser if it already works inside it, or one new window. Never in a cloud, remote, sandboxed or hidden browser: without a graphics card, 61 real seconds moved the game clock only 6 seconds in our test, and a run that slow does not count. With no browser there, it stops and says so.

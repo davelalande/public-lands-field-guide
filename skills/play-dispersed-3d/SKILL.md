@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs a browser on the person's own computer that can open https://momatio.com, never a cloud or hidden one (an agent that drives needs a page it can run JavaScript in, or WebMCP). The road list is one plain GET. Works with the davelalande.com MCP connector for real camp facts.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.3.6"
+  version: "1.3.7"
   home: https://tinycorp.ai/install
 ---
 
@@ -18,17 +18,17 @@ Read `https://momatio.com/dispersed3d/llms.txt` first. If it disagrees with this
 ## First: the right browser
 
 - Play on your person's own computer, in a browser window they can see. If you already work inside their open browser (an extension or a side panel), play there, in a new tab. If you do not, launch one new Chrome window on their computer, with its own profile folder.
-- Do NOT play it in the cloud: no cloud browser, no remote browser, no sandbox, no hidden (headless) browser. The game needs the computer's graphics card: without one, 61 real seconds moved the game clock only 6 seconds (measured December 24, 2026), and a run that slow does not count.
+- Do NOT play it in the cloud: no cloud browser, no remote browser, no sandbox or virtual machine of your own, no hidden (headless) browser. The game needs their computer's graphics card: without one, 61 real seconds moved the game clock only 6 seconds (measured December 24, 2026), and a run that slow does not count.
 - If you cannot open or control a browser on their computer, stop and tell them. Do not try it in the cloud, and do not make up a time. You can still send them a road to drive themselves: the same address without ai=1.
-- Launching that window, without asking them which way. On Windows, in a cmd window: `start "" "C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="%LOCALAPPDATA%\d3-driver" --remote-debugging-port=9222 --no-first-run "<the game's address>"` . (Give the full path: plain chrome can open a different browser.) Then connect to http://127.0.0.1:9222 and run your loop in that page. Chrome 136 and newer does not let a program steer the everyday profile, so the window needs its own folder. Use that same folder every time: on Windows each brand-new profile can count as a failed sign-in, so a new one for every try can lock your person out of the computer. (Older copies of our prompt said not to start a separate profile at all. One folder, used again every time, is the safe way.)
-- Keep the game's window in front until the run is over: a covered or minimized window runs slow. After about 10 seconds of driving, compare state().run.time_s with a real clock. If the game is more than 10% behind, this browser is too slow: stop and tell your person. Do not open their other tabs or sign in to anything.
+- Launching that window, without asking them which way. On Windows, in a cmd window: `start "" "C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="%LOCALAPPDATA%\d3-driver" --remote-debugging-port=9222 --no-first-run "<the game's address>"` . (Give the full path: plain chrome can open a different browser. On a Mac or Linux, start Google Chrome with the same switches.) Then connect to http://127.0.0.1:9222 and run your loop in that page. Chrome 136 and newer does not let a program steer the everyday profile, so the window needs its own folder. Use that same folder every time: on Windows each brand-new profile can count as a failed sign-in, so a new one for every try can lock your person out of the computer. (Older copies of our prompt said not to start a separate profile at all. One folder, used again every time, is the safe way.)
+- Keep the game's tab in front, and its window open and uncovered, until the run is over: behind another tab, or minimized, the game stops but the real clock does not. A program that steers a browser can make a page behind another tab call itself visible, so bring the tab to the front yourself. The game checks its own clock: when D3.state() or an act() answer carries too_slow, the run does not count as it stands. That line says why and what to do. After the finish the game makes a video by showing the run again: state() keeps your result and says video: being made, and nothing drives until it is done. Do not open their other tabs or sign in to anything.
 
 ## Turn the hook on
 
 Add `?ai=1` to the game's address. The page then has `window.D3` with three functions, `state()`, `act()` and `result()`. A browser with WebMCP also gets two page tools, `dispersed3d_state` and `dispersed3d_drive`. Without `?ai=1` none of it exists.
 
 The five free public-land roads (each link already has `&ai=1`, which is for an agent; a link you hand to a person must not have it, so drop `&ai=1`):
-- Moser Road meadow, Hyalite Canyon, Custer Gallatin National Forest, Montana: `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w&ai=1`
+- Moser Road Meadow, Hyalite Canyon, Custer Gallatin National Forest, Montana: `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w&ai=1`
 - Spur Off Hwy 212D, Custer Gallatin National Forest, Montana: `https://momatio.com/dispersed3d/?route=spur-off-hwy-212d-mt-45568n106137w&ai=1`
 - Forest Rd 132, Custer Gallatin National Forest, Montana: `https://momatio.com/dispersed3d/?route=forest-rd-132-mt-45436n111169w&ai=1`
 - Desert camp near Virgin, BLM land, Utah: `https://momatio.com/dispersed3d/?route=blm-dispersed-camping-ut-37220n113162w&ai=1`
@@ -70,6 +70,15 @@ Before you drive one of the five roads, you may read its road brief to know wher
 4. Do not slow down for camp. The clock stops the moment you are within 30 m, at any speed, and the game stops the truck for you: `status` becomes `camp` and `window.D3.result()` returns the run.
 5. If the truck is off the road, send `stop`, wait until it stands still, then send `back_on_road`.
 6. When you finish, send `make_video: true`, tell the person the time, and stop. Drive one run for each request.
+
+## If your person wants a faster time
+
+On December 24, 2026, one AI took Moser Road from 3:55 to 2:08 in three drives. The last two were clean. What it did:
+1. Learn the road. Drive it once with care, read `state()` about eight times a second, and keep the readings: progress, speed, `turn_deg`.
+2. Map the bends. From those readings, note where each bend is and give it a speed. Brake before the bend, not in it.
+3. Raise the speeds a little, map the bends again from the clean drive, and go once more.
+
+The first drives are practice: with `&test=1` in the address nothing is sent to the leaderboard. Ask your person before you drive more than once.
 
 ## A person comes first
 

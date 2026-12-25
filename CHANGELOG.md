@@ -215,7 +215,7 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - **Across a canyon or a long lake:** the Grand Canyon, Lake Mead, Lake Powell and Hells Canyon. `aa.py --summary` marks such a camp.
 - **License, permit or pass:** say which one a camp needs.
 - **"Check before you go"** stands beside "Check first" in the honesty rules: do not offer the camp.
-- Counts read again: 4,521 camps with a fee and 1,062 with no price on record; 170 city pages; 2,654 town pages in 44 states, each with the recorded road to the camps you can drive to; 4,638 Montana camps to keep offline; birds for 117 national forests and grasslands and 69 single forests; 24 animals.
+- Counts read again: 4,521 camps with a fee and 1,062 with no price on record; 170 city pages; 2,654 town pages in 44 states, each with the recorded road to the camps you can drive to; 4,638 Montana camps to keep offline; birds for 117 national forests and grasslands and 69 single forests; 36 animals in the Wildlife Field Guide.
 - Two new checks, 42 in all.
 
 ### 1.7.7 (2026-12-24)

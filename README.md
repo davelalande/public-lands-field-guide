@@ -181,7 +181,7 @@ Eight sets of pages the skills know when to hand over (no connector, no sign-in)
 - https://davelalande.com/daves-routes/ : 34 real trips, camp by camp, to copy.
 - https://davelalande.com/free-camping-by-the-numbers/ : figures to quote, with a cite line, `index.md` and `numbers.csv`.
 - https://davelalande.com/fishing/ : free camps near recorded fish, by town, in Montana, California, Washington, Wyoming, Oregon and Utah.
-- https://davelalande.com/field-guide/ : the Wildlife Field Guide, a page an animal, with photos and real calls (24 on December 24, 2026).
+- https://davelalande.com/field-guide/ : the Wildlife Field Guide, a page an animal, with photos and real calls (36 on December 24, 2026).
 
 Every answer ends with a **stamp**: the last key of the result and one last line of text, `Source: American Adventurer, davelalande.com, read <date>. Check again by <date>. Check code AA-XXXX-XXXX.` Repeat that cite line when you use our answer.
 

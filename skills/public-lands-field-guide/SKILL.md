@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. The scripts need Python 3.8 or newer and nothing else. Works with the davelalande.com MCP connector when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.7.8"
+  version: "1.7.9"
   home: https://tinycorp.ai/install
 ---
 
@@ -51,8 +51,8 @@ These pages answer what no single tool does. Each is free, with no sign-in. Give
 
 | When the person | Give them | What it holds |
 |---|---|---|
-| Starts from a big city, or the nearest free camps are more than 25 miles out | `https://davelalande.com/free-camping-near/<city>-<st>/` | 170 cities and hub towns in 37 states. Free camps you can drive to within 100 straight-line miles: which way to drive, the ten nearest, the lowest camps for the cold months with their heights, and the dates camps and forest roads are listed to open. The tools give it as `city_page`, `aa.py city "Denver"` finds it, or read the list at https://davelalande.com/free-camping-near/ . Never guess an address. |
-| Names a town and wants more than a few camps | `https://davelalande.com/near/<town>-<st>/` | 2,654 towns in 44 states. Each page counts the free camps within 25 straight-line miles and lists the closest, up to 50, with the road to each one you can drive to: "Forest Service road: high clearance, dirt." That is the record, not today's condition. `free_camping_near_town` gives it as `town_page`, or read the list at https://davelalande.com/near/ . Never guess an address. |
+| Starts from a big city, or the nearest free camps are more than 25 miles out | `https://davelalande.com/free-camping-near/<city>-<st>/` | 170 cities and hub towns in 37 states. Free camps within 100 straight-line miles that are drive-up on the record: which way to drive, the ten nearest, the lowest camps for the cold months with their heights, and the dates camps and forest roads are listed to open. The tools give it as `city_page`, `aa.py city "Denver"` finds it, or read the list at https://davelalande.com/free-camping-near/ . Never guess an address. |
+| Names a town and wants more than a few camps | `https://davelalande.com/near/<town>-<st>/` | 2,654 towns in 44 states. Each page counts the free camps within 25 straight-line miles and lists the closest, up to 50, with the recorded road to each drive-up one: "Forest Service road: high clearance, dirt." That is the record, not today's condition. `free_camping_near_town` gives it as `town_page`, or read the list at https://davelalande.com/near/ . Never guess an address. |
 | Will be out of signal in Montana | https://davelalande.com/offline/ | A free copy of 4,638 Montana camps on public land to keep on a phone or print (PDF, GPX, KML or one zip; no account; records of December 24, 2026). Montana only: no other state has one yet. 22 state wildlife area and boat camps are not in it. |
 | Wants an idea, a real example or a trip to copy | https://davelalande.com/daves-routes/ | 34 real trips from Dave's camping diary, 2017 to 2020, camp by camp in order, with his own words, the straight-line miles to the next camp and each camp's record today. A button opens the same camps in the trip page, for their own dates. `daves_routes` or `aa.py routes utah` finds one. |
 | Wants a number to quote | https://davelalande.com/free-camping-by-the-numbers/ | Counts of free camps by state and by land manager, each with a ready line to cite and the day it was read. `index.md` and `numbers.csv` hold the same numbers, or `aa.py numbers montana`. |

@@ -1,8 +1,13 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.8`, `trip-kit-v1.1.5`, `near-town-v1.1.6`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.6`, and `plugin-v1.7.9` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.9`, `trip-kit-v1.1.5`, `near-town-v1.1.7`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.7`, and `plugin-v1.8.0` for the plugin.
 
 ## Forest Trip Planner
+
+### 1.1.7 (2026-12-25)
+- **The examples named closed camps.** Three Coconino camps are closed until April 30, 2027, and four camps in the Inyo and the Malheur are listed as closed. The examples now use camps that were not closed on December 25, 2026.
+- The Coconino example gives that day's numbers: 19 free drive-up camps in 11 areas.
+- The checks mark their calls as tests.
 
 ### 1.1.6 (2026-12-24)
 - **Fish in six states.** `fish` and `fishmi` work for forests in Montana, California, Washington, Wyoming, Oregon and Utah. Oregon's map gives no years.
@@ -35,6 +40,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.8.0 (2026-12-25)
+- The Field Guide moves to 1.7.9, Free Camping Near a Town to 1.1.7 and the Forest Trip Planner to 1.1.7 (below). The Trip Kit stays at 1.1.5 and Play Dispersed 3D at 1.3.7.
 
 ### 1.7.9 (2026-12-24)
 - Play Dispersed 3D moves to 1.3.7 (below). The other four stay as they are.
@@ -109,6 +117,15 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - The repo is now a Claude Code plugin and marketplace, `national-forest-overlanding`: one command installs both skills (as they sit in `skills/`, no second copy) and the American Adventurer connector (`https://davelalande.com/mcp`, no sign-in). The skills themselves are unchanged.
 
 ## Free Camping Near a Town
+
+### 1.1.7 (2026-12-25)
+- **A season is not a closure all year.** Near Dubois, Wyoming the script counted 4 free camps and said "All 10 are drive-up": it left out six camps that close January 1 to May 15, on a day in December. A camp is now left out only while it is closed.
+- **The road's dates.** Where the Forest Service lists days for the road by a camp, the script prints them. Camps whose road is listed closed today come after the others, with a sentence that says how many.
+- **A short stay** is printed with its season, not only as a number of days.
+- **A trailer or a motor home.** Send `rig` ("24 ft trailer") to the connector's tools. The answer says what the records say and never that it fits.
+- **Hookups, reservations, open tonight.** We hold none of the three: say so first. A fee campground's own Recreation.gov page is given where the record has it.
+- We say "drive-up on the record", never "you can drive to": it is the record, not today's road.
+- `--test-run` marks our own checks, so that they are not counted as people's questions.
 
 ### 1.1.6 (2026-12-24)
 - **Four waters, by name.** Near Meadview, Arizona the script said "across the Grand Canyon" and "hours away by road" for camps across Lake Mead. It now names the water (the Grand Canyon, Lake Mead, Lake Powell or Hells Canyon) and says "a far longer drive."
@@ -218,6 +235,16 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.9 (2026-12-25)
+- **The road by a camp, by date:** `road_listed_closed` and `road_dates`, for camps in national forests where the Forest Service lists the days. Say "listed closed", never "the road is closed".
+- **A trailer, a motor home, a length:** `rig` in three tools, and `aa.py road` takes "24 ft trailer" too.
+- `aa.py --summary road` prints the road answer. It used to print a camp with "unrecorded cost", which was wrong: the road answer holds no price.
+- **Hookups, reservations, open tonight:** we hold none of the three. `recreation_gov` is the campground's own page.
+- `rules.stay_limit_text`: a stay limit shorter than usual, with its season.
+- "Drive-up on the record" takes the place of "you can drive to".
+- Counts read again: 12,178 free camps, 4,496 with a fee, 1,049 with no price on record, 500 closed; 1,366 records carry a note (December 25, 2026).
+- `--test-run` marks our own checks.
 
 ### 1.7.8 (2026-12-24)
 - **"Is there a fire ban?"** The connector takes the question with a town, a forest or a BLM office. It says first that we do not know today's yes or no, then names the office. The skill says it in that order and never says a fire is allowed.

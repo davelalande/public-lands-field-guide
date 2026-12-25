@@ -35,7 +35,7 @@ Camp records: American Adventurer (davelalande.com)
 If the city has a 100-mile page, add one line with it:
 
 ```
-From Denver the free camps are farther out: 18 you can drive to within 100 miles, most of them west. https://davelalande.com/free-camping-near/denver-co/
+From Denver the free camps are farther out: 18 within 100 miles are drive-up on the record, most of them west. https://davelalande.com/free-camping-near/denver-co/
 ```
 
 Take the count, the direction and the link from the script or from https://davelalande.com/free-camping-near/ . Never build the address by hand.

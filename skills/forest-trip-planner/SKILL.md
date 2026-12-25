@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts are not needed: plain web fetches of the public forest files are enough. Works with the davelalande.com MCP connector when present (https://davelalande.com/mcp, no sign-in).
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.6"
+  version: "1.1.7"
   home: https://tinycorp.ai/install
 ---
 
@@ -109,13 +109,13 @@ Three real examples (Coconino and Inyo, vehicle `hc`):
 
 ```
 A 3-night loop, a new area each night:
-https://davelalande.com/planner/?forest=coconino-national-forest&n=angel-valley-dispersed-camping-area-az-34805n111881w~javalina-dispersed-camping-area-az-34812n111894w~surprise-dispersed-camping-area-az-34823n111906w,coconino-national-forest-az-35160n111689w~coconino-national-forest-az-35163n111694w~coconino-national-forest-az-35162n111700w,usfs-dispersed-camp-az-2-az-34759n111654w&v=hc
+https://davelalande.com/planner/?forest=coconino-national-forest&n=angel-valley-dispersed-camping-area-az-34805n111881w~javalina-dispersed-camping-area-az-34812n111894w~surprise-dispersed-camping-area-az-34823n111906w,long-lake-dispersed-camping-az-34780n111205w~soldier-long-lakes-az-34788n111217w,usfs-dispersed-camp-az-2-az-34759n111654w&v=hc
 
 A 7-night stay (3 + 2 + 2 nights, `x` and `s=s`):
-https://davelalande.com/planner/?forest=coconino-national-forest&n=angel-valley-dispersed-camping-area-az-34805n111881w~javalina-dispersed-camping-area-az-34812n111894w~surprise-dispersed-camping-area-az-34823n111906w,coconino-national-forest-az-35160n111689w~coconino-national-forest-az-35163n111694w~coconino-national-forest-az-35162n111700w,usfs-dispersed-camp-az-2-az-34759n111654w&x=3.2.2&s=s&d=20270610&v=hc
+https://davelalande.com/planner/?forest=coconino-national-forest&n=angel-valley-dispersed-camping-area-az-34805n111881w~javalina-dispersed-camping-area-az-34812n111894w~surprise-dispersed-camping-area-az-34823n111906w,long-lake-dispersed-camping-az-34780n111205w~soldier-long-lakes-az-34788n111217w,usfs-dispersed-camp-az-2-az-34759n111654w&x=3.2.2&s=s&d=20270610&v=hc
 
 Two forests (Inyo, then Sierra, then Inyo again; `f2`, `n2`, `o=121`):
-https://davelalande.com/planner/?forest=inyo-national-forest&n=glass-creek-cg-ca-37752n118990w~lower-deadman-cg-ca-37721n119009w~upper-deadman-cg-ca-37721n119011w~big-springs-cg-ca-37749n118940w,casa-diablo-ca-37598n118595w&f2=sierra-national-forest&n2=d-spur-ca-37504n119453w~grizzly-creek-ca-37526n119465w~quartz-mountain-ca-37532n119449w~grizzly-pass-ca-37505n119493w&o=121&d=20270610&v=hc
+https://davelalande.com/planner/?forest=inyo-national-forest&n=glass-creek-cg-ca-37752n118990w~big-springs-cg-ca-37749n118940w~hartley-springs-cg-ca-37772n119037w,casa-diablo-ca-37598n118595w&f2=sierra-national-forest&n2=d-spur-ca-37504n119453w~grizzly-creek-ca-37526n119465w~quartz-mountain-ca-37532n119449w~grizzly-pass-ca-37505n119493w&o=121&d=20270610&v=hc
 ```
 
 ## The other link: the trip on one page
@@ -237,18 +237,18 @@ You tell the person: three possible nights a day's move apart, the link, that tw
 
 ### 2. "Three nights in the Coconino in an ordinary car." (by hand)
 
-Pack `coconino-national-forest.json`: 18 free drive-up camps, in 11 areas. Night 1 is the area near Angel Valley (3 camps, backups at 0.8 and 1.9 mi). Move 27 mi northeast to night 2 (3 camps, backups at 0.4 and 0.7 mi). Move 28 mi south to night 3 (a camp alone: "No other free drive-up camp within 3 miles (straight line)."). Back to night 1's area: 13 mi (straight line). Some camp records are named for the forest itself, so two camps in one area can share a name; give each its camp page link.
+Pack `coconino-national-forest.json`: 19 free drive-up camps, in 11 areas (December 25, 2026). Night 1 is the area near Angel Valley (3 camps, backups at 0.8 and 1.9 mi). Move 38 mi east to night 2, Long Lake (a camp alone in an ordinary car: Soldier / Long Lakes, 0.9 mi away, is by a road kept for high clearance). Move 26 mi west to night 3 (a camp alone: "No other free drive-up camp within 3 miles (straight line)."). Back to night 1's area: 13 mi (straight line). Some camp records are named for the forest itself, so two camps in one area can share a name; give each its camp page link.
 
 ```
-Link: https://davelalande.com/planner/?forest=coconino-national-forest&n=angel-valley-dispersed-camping-area-az-34805n111881w~javalina-dispersed-camping-area-az-34812n111894w~surprise-dispersed-camping-area-az-34823n111906w,coconino-national-forest-az-35160n111689w~coconino-national-forest-az-35163n111694w~coconino-national-forest-az-35162n111700w,usfs-dispersed-camp-az-2-az-34759n111654w&v=car
+Link: https://davelalande.com/planner/?forest=coconino-national-forest&n=angel-valley-dispersed-camping-area-az-34805n111881w~javalina-dispersed-camping-area-az-34812n111894w~surprise-dispersed-camping-area-az-34823n111906w,long-lake-dispersed-camping-az-34780n111205w,usfs-dispersed-camp-az-2-az-34759n111654w&v=car
 ```
 
 The nearest-camp rule would have put all three nights within 1.0 and 0.6 mi of each other. That is not a trip.
 
 ### 3. A forest with no road data (Malheur, 3 nights, if your connector lists `plan_forest_trip`)
 
-`plan_forest_trip(forest="Malheur", nights=3)` answers each stop with: "The Forest Service road map holds no data for this forest, so we cannot say what the road is like." and the vehicle line: "For all 3 camps we hold no road record, so we cannot say." Malheur's areas are mostly single camps, so most stops say "No other free drive-up camp within 3 miles (straight line)." The link opens the plan as normal:
-`https://davelalande.com/planner/?forest=malheur-national-forest&n=mcnaughton-spring-or-44347n118653w~slide-creek-or-44342n118657w,raddue-forest-camp-or-44560n119084w,head-o-boulder-forest-camp-or-44755n118692w`
+`plan_forest_trip(forest="Malheur", nights=3)` answers each stop with: "The Forest Service road map holds no data for this forest, so we cannot say what the road is like." and the vehicle line: "For all 3 camps we hold no road record, so we cannot say." Each of Malheur's areas is a single camp, so each stop says "No other free drive-up camp within 3 miles (straight line)." The link opens the plan as normal:
+`https://davelalande.com/planner/?forest=malheur-national-forest&n=slide-creek-or-44342n118657w,head-o-boulder-forest-camp-or-44755n118692w,elk-creek-or-44246n118398w`
 Pass that on: the plan is possible camps with no road record behind them, and the ranger district is the next call.
 
 ## Check a link a person gives you

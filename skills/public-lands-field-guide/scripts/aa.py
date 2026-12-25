@@ -25,7 +25,7 @@ inside a small envelope.
                    [--pump-paved-mi N] [--pump-unpaved-mi N]
   aa.py rig WATER_GAL GAS_GAL PEOPLE [--nights N] [--mpg N] [--water-gal-per-person-per-day N]
   aa.py orders FOREST
-  aa.py road SLUG RIG [--date YYYY-MM-DD]       (RIG: car, SUV, high-clearance, van, truck)
+  aa.py road SLUG RIG [--date YYYY-MM-DD]       (RIG: car, SUV, high-clearance, van, truck, motor home, or "24 ft trailer")
   aa.py land-at LAT LON                         (national forests and BLM land)
   aa.py changes CAMP [CAMP ...] --since YYYY-MM-DD   (one to three camps)
   aa.py coverage [--job WORD]
@@ -34,7 +34,7 @@ inside a small envelope.
   aa.py numbers [WORD]                          (figures to quote, each with its day and its link)
 
 Add --summary BEFORE the command (aa.py --summary camp SLUG) for a short plain-text
-summary instead of JSON.
+summary instead of JSON. --test-run, also before the command, is for our own checks: it marks the calls as tests.
 All distances are straight-line miles. A null or missing field means UNRECORDED.
 """
 import argparse
@@ -53,6 +53,7 @@ import urllib.request
 BASE = "https://davelalande.com"
 MCP = BASE + "/mcp"
 UA = "aa-skill/1 (+https://davelalande.com/skill/)"
+TEST = {}       # --test-run puts {"X-AA-Test": "1"} here: our own checks, so that the site does not count them as people's questions
 CREDIT = "Camp records: American Adventurer (davelalande.com)"
 OSM = "Where a record's source names OpenStreetMap, also credit: (c) OpenStreetMap contributors (ODbL)."
 PACE = 0.5  # seconds between calls: the site asks for about two requests a second
@@ -80,7 +81,7 @@ def get(path, params=None, parse=json.loads):
     last_err = None
     for attempt in range(2):
         _pace()
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json", **TEST})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return url, parse(r.read().decode("utf-8"))
@@ -193,6 +194,7 @@ def _mcp_post(method, params=None, notify=False):
             "User-Agent": UA,
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
+            **TEST,
         }
         if _mcp_session[0]:
             headers["Mcp-Session-Id"] = _mcp_session[0]
@@ -231,7 +233,7 @@ def _mcp_ready_session():
     msg = _mcp_post("initialize", {
         "protocolVersion": "2025-03-26",
         "capabilities": {},
-        "clientInfo": {"name": "aa-skill", "version": "1.4.0"},
+        "clientInfo": {"name": "aa-skill", "version": "1.7.9"},
     })
     if not isinstance(msg, dict) or msg.get("error") or "result" not in msg:
         detail = msg.get("error") if isinstance(msg, dict) else msg
@@ -461,7 +463,7 @@ def fmt_camp(c):
 def summarize(env):
     d = env["data"]
     out = []
-    if "camp" in d:
+    if isinstance(d.get("camp"), dict) and "cost" in d["camp"]:          # a camp record; the road answer names its camp too, and has its own summary
         out.append(fmt_camp(d["camp"]))
         s = d["camp"].get("season")
         if s:
@@ -624,6 +626,7 @@ def main(argv=None):
         sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description="Read-only calls to the American Adventurer API and its MCP connector.")
     p.add_argument("--summary", action="store_true", help="short plain-text summary instead of JSON")
+    p.add_argument("--test-run", action="store_true", help="for our own checks: marks the calls as tests, so that they are not counted as people's questions")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("root")
     s = sub.add_parser("find"); s.add_argument("q"); s.add_argument("--state"); s.add_argument("--cost", choices=["free", "fee", "unpriced", "license", "closed"])
@@ -653,7 +656,7 @@ def main(argv=None):
     s.add_argument("--water-gal-per-person-per-day", type=float, dest="water_gal_per_person_per_day")
     s = sub.add_parser("orders"); s.add_argument("forest")
     s = sub.add_parser("road"); s.add_argument("camp")
-    s.add_argument("rig", choices=["car", "SUV", "high-clearance", "van", "truck"]); s.add_argument("--date")
+    s.add_argument("rig", help='car, SUV, high-clearance, van, truck, motor home, or what you pull and its length: "24 ft trailer"'); s.add_argument("--date")
     s = sub.add_parser("land-at"); s.add_argument("lat", type=float); s.add_argument("lon", type=float)
     s = sub.add_parser("changes"); s.add_argument("camps", nargs="+"); s.add_argument("--since", required=True)
     s = sub.add_parser("coverage"); s.add_argument("--job")
@@ -661,6 +664,8 @@ def main(argv=None):
     s = sub.add_parser("routes"); s.add_argument("word", nargs="?", default="")
     s = sub.add_parser("numbers"); s.add_argument("word", nargs="?", default="")
     a = p.parse_args(argv)
+    if a.test_run:
+        TEST["X-AA-Test"] = "1"
 
     source = None
     if a.cmd == "root":

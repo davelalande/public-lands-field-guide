@@ -23,6 +23,7 @@ ENVELOPE_KEYS = ("request_url", "source", "record_date", "fetched_at", "credit")
 _spec = importlib.util.spec_from_file_location("aa", AA)
 _aa = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_aa)       # scripts/aa.py, loaded in this process (no subprocess, no environment)
+_aa.TEST["X-AA-Test"] = "1"         # a check, not a person's question
 
 
 def run(cmd):

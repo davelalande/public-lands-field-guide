@@ -26,6 +26,7 @@ ENVELOPE_KEYS = ("request_url", "source", "record_date", "fetched_at", "credit")
 _spec = importlib.util.spec_from_file_location("near_town", NT)
 nt = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(nt)
+nt.TEST["X-AA-Test"] = "1"          # a check, not a person's question
 
 
 def run(args):
@@ -50,7 +51,7 @@ def run(args):
 def status_of(url):
     """The HTTP status of a record page (one GET, paced)."""
     time.sleep(0.5)
-    req = urllib.request.Request(url, headers={"User-Agent": nt.UA})
+    req = urllib.request.Request(url, headers={"User-Agent": nt.UA, **nt.TEST})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.status

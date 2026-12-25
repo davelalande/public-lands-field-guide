@@ -29,11 +29,12 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://davelalande.com"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.6"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.7"
+TEST = {}       # --test-run puts {"X-AA-Test": "1"} here: our own checks, so that the site does not count them as people's questions
 CREDIT = "Camp records: American Adventurer (davelalande.com)"
 OSM = "Where a record's source names OpenStreetMap, also credit: (c) OpenStreetMap contributors (ODbL)."
 WIDE = 50
-SHUT = re.compile(r"^(?:closed|listed as closed|road closed|no camping)\b|\bcloses (?:this area|the land)\b", re.I)
+SHUT = re.compile(r"^(?:closed|listed as closed|road closed|no camping)\b", re.I)
 CHECK = re.compile(r"^check (?:first|before you go)\b", re.I)               # the land manager's record says closed with no reason, or two sources disagree
 NOT_A_CAMP = re.compile(r"^(?:no camping found|not a public camp|not a camp)\b", re.I)     # the note says the place is no public camp
 PACE = 0.5
@@ -58,7 +59,7 @@ def get(path, params=None, parse=json.loads):
         if wait > 0:
             time.sleep(wait)
         _last[0] = time.time()
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json", **TEST})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return url, parse(r.read().decode("utf-8"))
@@ -186,12 +187,13 @@ def find_town(name, state):
 
 
 def stay_of(slug):
-    """The record's own stay-limit number, read from the camp record. None = unrecorded; "?" = could not read."""
+    """The record's own stay limit, read from the camp record: a number of days, or a sentence with its season. None = unrecorded; "?" = could not read."""
     try:
         url, d = get("/api/camps/" + urllib.parse.quote(slug))
     except CouldNotRead:
         return "?"
-    return ((d.get("camp") or {}).get("rules") or {}).get("stay_limit_days")
+    rules = (d.get("camp") or {}).get("rules") or {}
+    return rules.get("stay_limit_text") or rules.get("stay_limit_days")
 
 
 def city_page(name, state):
@@ -212,7 +214,7 @@ def trim(c):
     if stay == "?":
         stay_text, stay = "could not read the record", None
     else:
-        stay_text = ("%s days" % stay) if stay is not None else "unrecorded"
+        stay_text = stay.rstrip(".") if isinstance(stay, str) else ("%s days" % stay) if stay is not None else "unrecorded"
     return {
         "name": c.get("name"),
         "slug": c.get("slug"),
@@ -227,14 +229,15 @@ def trim(c):
         "site_details": c.get("site_details") or None,
         "stay_limit_days": stay,
         "stay_limit": stay_text,
+        "road_dates": c.get("road_dates"),
         "record_url": c.get("url"),
     }
 
 
 def shut(c):
-    """True when the record says closed, or the camp's own note says it is closed or allows no camping today."""
+    """True when the record says closed, the camp is in its closed season today (the API marks it), or its own note says it is closed or allows no camping."""
     note = c.get("access_note") or ""
-    return c.get("cost") == "closed" or (bool(SHUT.search(note)) and "; not closed on" not in note)
+    return c.get("cost") == "closed" or bool(c.get("in_closed_season")) or (bool(SHUT.search(note)) and "; not closed on" not in note)
 
 
 def near(lat, lon, radius):
@@ -277,7 +280,8 @@ def answer(name, state, radius, limit):
     if t:                                                 # the whole count, and how you get there, as on the town's page
         rows = t.get("camps") or []
         url, free, least = town_url, [c for c in rows if c.get("cost") == "free" and not shut(c)], False
-        count, how = t["total"] - sum(1 for c in rows if shut(c)), (t.get("how_you_get_there") or {}).get("in_words")
+        out_now = sum(1 for c in rows if shut(c))
+        count, how = t["total"] - out_now, None if out_now else (t.get("how_you_get_there") or {}).get("in_words")
     doubt, free = [c for c in free if CHECK.search(c.get("access_note") or "")], [c for c in free if not CHECK.search(c.get("access_note") or "")]
     brief = lambda rows: [{"name": c.get("name"), "slug": c.get("slug"), "miles": c.get("miles"), "access_note": c.get("access_note"), "record_url": c.get("url")} for c in rows[:limit]]
     out = {
@@ -299,6 +303,7 @@ def answer(name, state, radius, limit):
         "free_count_note": ("the town page's own count" if t else "counted among the nearest 100 camps the API returned (any cost), so a busy area may hold more"
                             if least else "counted among all camps the API returned inside the radius"),
         "how_you_get_there": how,
+        "road_listed_closed": (t or data).get("road_listed_closed") or None,
         "camps": [trim(c) for c in free[:limit]],
         "closed_now_count": len(closed),
         "closed_now": brief(closed),
@@ -334,7 +339,7 @@ def line(c):
     if c["water"]:
         bits.append("water: %s" % (c["water"] if isinstance(c["water"], str) else json.dumps(c["water"])))
     bits.append("stay limit: %s" % c["stay_limit"])
-    return ", ".join(bits) + ". " + (c["record_url"] or "record link unrecorded")
+    return ", ".join(bits) + ". " + (c["road_dates"] + " " if c.get("road_dates") else "") + (c["record_url"] or "record link unrecorded")
 
 
 def said(rows):
@@ -345,9 +350,10 @@ def text(o):
     t = o["town"]
     out = []
     if o["camps"]:
-        out.append("%s%d free camp%s on record within %g miles of %s, %s.%s The %d nearest:"
+        out.append("%s%d free camp%s on record within %g miles of %s, %s.%s %s:"
                    % ("At least " if o["free_count_is_minimum"] else "", o["free_count"], " is" if o["free_count"] == 1 else "s are", o["radius_miles"], t["name"], t["state"],
-                      " " + o["how_you_get_there"] if o["how_you_get_there"] else "", len(o["camps"])))
+                      " " + o["how_you_get_there"] if o["how_you_get_there"] else "",
+                      "%s%s The first %d" % (o["road_listed_closed"]["in_words"], " They come after the others." if o["road_listed_closed"]["count"] < o["free_count"] else "", len(o["camps"])) if o["road_listed_closed"] else "The %d nearest" % len(o["camps"])))
         out += ["%d. %s" % (i, line(c)) for i, c in enumerate(o["camps"], 1)]
         out.append("Each is free on its record's evidence. Miles are straight-line, not drive miles.")
     else:
@@ -384,7 +390,10 @@ def main(argv=None):
     p.add_argument("--limit", type=int, default=5)
     p.add_argument("--radius", type=float, default=25)
     p.add_argument("--json", action="store_true", help="print the JSON envelope instead of plain text")
+    p.add_argument("--test-run", action="store_true", help="for our own checks: marks the calls as tests, so that they are not counted as people's questions")
     a = p.parse_args(argv)
+    if a.test_run:
+        TEST["X-AA-Test"] = "1"
     try:
         o = answer(a.town, a.state, a.radius, max(1, a.limit))
     except NotFound as e:

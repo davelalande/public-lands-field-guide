@@ -20,7 +20,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.join(HERE, "..", "SKILL.md")
 SITE = "https://davelalande.com"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) forest-trip-planner-checks/1.1.6"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) forest-trip-planner-checks/1.1.7"
 TEXT = open(SKILL, encoding="utf-8").read()
 BODY = TEXT.split("---", 2)[2] if TEXT.startswith("---") else TEXT
 STANDING = [
@@ -45,7 +45,7 @@ def get(path):
     if wait > 0:
         time.sleep(wait)
     _last[0] = time.time()
-    req = urllib.request.Request(path if path.startswith("http") else SITE + path, headers={"User-Agent": UA})
+    req = urllib.request.Request(path if path.startswith("http") else SITE + path, headers={"User-Agent": UA, "X-AA-Test": "1"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.status, r.read()
 
@@ -192,7 +192,7 @@ def n5():
 def n6():
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}).encode()
     req = urllib.request.Request(SITE + "/mcp", body, {"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
-                                                         "MCP-Protocol-Version": "2025-11-25", "User-Agent": UA})
+                                                         "MCP-Protocol-Version": "2025-11-25", "User-Agent": UA, "X-AA-Test": "1"})
     with urllib.request.urlopen(req, timeout=30) as r:
         raw = r.read().decode("utf-8")
     m = re.search(r"data: (.*)", raw)

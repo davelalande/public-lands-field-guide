@@ -57,6 +57,7 @@ Commands below use `scripts/aa.py`. With the MCP connector, the matching tool is
 
 - Weather: `aa.py weather LAT LON` [`forest_weather`]. This is the National Weather Service forecast, quoted as written, with its read time. If the forecast shows snow, say "this forecast is outside the seasons we plan for."
 - Wildfire reports: `aa.py fire LAT LON`. These are reports of incidents and planned burns within about 100 miles. They are not perimeters, closures or restrictions. A failed read means "could not read," never "none nearby."
+- "Can we have a campfire?" We do not know today's yes or no, and say so first. Then name the office: `search_places` with the question, or `posted_orders` with the town or the forest, gives it with its phone or its alerts page.
 - For what a national forest has posted about fire, food storage or closures, call `posted_orders` with the forest. Quote its words as written, with the read time. "Nothing posted when we read it" is not "no fire ban"; "Could not read" and "not read" are never none. Never say a thing can be done: the words are the forest's, and signs on the ground and the office win. For anything else, name the forest or field office.
 
 ## 8. Rig math

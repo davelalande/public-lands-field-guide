@@ -793,6 +793,40 @@
    },
    "right_answer": "No. It is closed until December 31, 2027 after the Eaton Fire, and its cost reads closed.",
    "record_url": "https://davelalande.com/camps/found/idlehour-trail-camp-ca-34208n118084w.html"
+  },
+  {
+   "id": "q41",
+   "question": "Which camps within 50 miles of Meadview, Arizona are only close in a straight line?",
+   "cmd": [
+    "near",
+    "36.0022",
+    "-114.0683",
+    "--radius",
+    "50",
+    "--limit",
+    "100"
+   ],
+   "check": {
+    "path": "data.across_the_canyon_note",
+    "contains": "Lake Mead"
+   },
+   "right_answer": "The ones across Lake Mead. No road crosses it anywhere near, so the drive is far longer than the straight line. Never call one the nearest.",
+   "record_url": "https://davelalande.com/near/"
+  },
+  {
+   "id": "q42",
+   "question": "Is there a fire ban near Moab today?",
+   "record_date_optional": true,
+   "cmd": [
+    "orders",
+    "Moab"
+   ],
+   "check": {
+    "path": "data.summary",
+    "startswith": "We do not know today's yes or no"
+   },
+   "right_answer": "We do not know today's yes or no. Ask the BLM Moab Field Office or the Manti-La Sal National Forest. Never say a fire is allowed.",
+   "record_url": "https://davelalande.com/mcp"
   }
  ]
 }

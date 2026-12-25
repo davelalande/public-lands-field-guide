@@ -84,14 +84,14 @@ It never says "enough," and it never says a trip is safe.
 | `skills/free-camping-near-a-town/SKILL.md` | The town skill's instructions |
 | `.../scripts/near_town.py` | Free camps on record near a town, nearest first. Python 3.8+, standard library only |
 | `.../references/` | The answer shape, honesty rules |
-| `.../checks/` | 19 live checks of the data path (needs internet) and 1 offline |
+| `.../checks/` | 21 live checks of the data path (needs internet) and 1 offline |
 | `skills/play-dispersed-3d/SKILL.md` | The game skill's instructions |
 | `.../references/` | What an agent can do today (send a road link, read the road list), how a careful overlander plays |
 | `.../checks/` | Live read-only checks (plain GET) that the road list and the docs match the live game |
 | `skills/public-lands-field-guide/SKILL.md` | The Field Guide's instructions |
 | `.../scripts/aa.py` | Read-only helper for the API and seven connector tools (trip check, rig math, posted orders, the recorded road, whose land, what changed, coverage). Python 3.8+, standard library only. Camps, forests, weather, fire, water near a point (springs, waterfalls, hot springs, lakes, reservoirs, rivers, creeks, fill points), the nearest recorded toilets (20,621), and resupply near a point: drinking water, showers, dump stations, fuel, groceries, propane |
 | `.../references/` | Order of work, honesty rules, tools, a before-you-go list, trip sheet, what you can ask, coverage, sources |
-| `.../checks/` | 40 questions that test the data path (needs internet) |
+| `.../checks/` | 42 questions that test the data path (needs internet) |
 | `skills/forest-trip-planner/SKILL.md` | The planner skill's instructions: possible free camps for several nights, each night an area with up to three backups within 3 miles (straight line), a move of about 10 to 45 miles between areas, the Forest Service road sentence for each camp, and a link that opens the same plan in the trip planner on davelalande.com/planner |
 | `.../checks/` | 10 offline checks of the skill text and the link shape, and 6 live read-only checks (run with `--live`; needs internet) |
 | `skills/overland-trip-kit/SKILL.md` | The Kit's instructions |
@@ -101,7 +101,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.1.5`, Public Lands Field Guide `1.7.7`, Overland Trip Kit `1.1.4`, Play Dispersed 3D `1.3.6`, Forest Trip Planner `1.1.5`. Plugin `1.7.7`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.1.6`, Public Lands Field Guide `1.7.8`, Overland Trip Kit `1.1.5`, Play Dispersed 3D `1.3.6`, Forest Trip Planner `1.1.6`. Plugin `1.7.8`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
@@ -168,25 +168,26 @@ Without the connector, the Field Guide falls back to `scripts/aa.py` (run `pytho
 
 ## What is live, and what is not
 
-Live today (25 tools, listed in the order people ask): `free_camping_near_town`, `camps_near` (up to 25 camps, with `elevation_ft`), `find_camps`, `camp_detail` (with `elevation_ft`), `camp_now` (everything around a spot, in one call, with a `spoken` line), `water_near` (springs, lakes, creeks and fill points near a point), `nearby` (toilets, drinking water, showers, dump stations, fuel, groceries, propane, laundry, chargers, and coffee within 25 miles of a camp), `land_at`, `posted_orders`, `forest_weather` (the forecast; with `month`, the birds people report in that forest), `road_to_camp`, `plan_route` (town to town, 1 to 14 nights), `plan_four_nights`, `trip_check`, `changes_since`, `rig_math`, `what_we_cover`, `four_by_four_trails` (national forest trails the Forest Service lists for full-size 4x4s), `mountains` (ranges and passes), `daves_routes` (a real past trip to copy, camp by camp: 34 trips, 2017 to 2020), `search_places` (start here when you have only a name or a few words: the same search as the box on davelalande.com), `plan_forest_trip` (several nights in one national forest, each night a free camp area with backups), `trip_plan` (saves a trip plan when your person asks, with a private edit link and a read-only share link; it also answers "anything new for my trip?" for every night of a saved plan, and gives a packing list), `fish_near_camps` (Montana, California and Washington: free camps near water where the state recorded or stocked a fish), and `game` for the driving game Dispersed 3D 2027 (`action` `road`: the road brief of one of its five roads). All of them only read, except `trip_plan`.
+Live today (25 tools, listed in the order people ask): `free_camping_near_town`, `camps_near` (up to 25 camps, with `elevation_ft`), `find_camps`, `camp_detail` (with `elevation_ft`), `camp_now` (everything around a spot, in one call, with a `spoken` line), `water_near` (springs, lakes, creeks and fill points near a point), `nearby` (toilets, drinking water, showers, dump stations, fuel, groceries, propane, laundry, chargers, and coffee within 25 miles of a camp), `land_at`, `posted_orders`, `forest_weather` (the forecast; with `month`, the birds people report in that forest), `road_to_camp`, `plan_route` (town to town, 1 to 14 nights), `plan_four_nights`, `trip_check`, `changes_since`, `rig_math`, `what_we_cover`, `four_by_four_trails` (national forest trails the Forest Service lists for full-size 4x4s), `mountains` (ranges and passes), `daves_routes` (a real past trip to copy, camp by camp: 34 trips, 2017 to 2020), `search_places` (start here when you have only a name or a few words: the same search as the box on davelalande.com), `plan_forest_trip` (several nights in one national forest, each night a free camp area with backups), `trip_plan` (saves a trip plan when your person asks, with a private edit link and a read-only share link; it also answers "anything new for my trip?" for every night of a saved plan, and gives a packing list), `fish_near_camps` (Montana, California, Washington, Wyoming, Oregon and Utah: free camps near water where the state recorded or stocked a fish), and `game` for the driving game Dispersed 3D 2027 (`action` `road`: the road brief of one of its five roads). All of them only read, except `trip_plan`.
 
 The Forest Trip Planner skill needs no new tool. It works by hand from the public forest files, and it names two public data files that need no connector and no sign-in: https://davelalande.com/trip-plans/plans.json (a ready-made free trip for each of 75 national forests) and https://davelalande.com/spring-2027/roads.json (the dates the Forest Service lists for forest roads that reach our camps, 65 forests). Possible camps, not reservations. Every distance is a straight line.
 
 Eight sets of pages the skills know when to hand over (no connector, no sign-in):
 
-- https://davelalande.com/free-camping-near/ : free camps within 100 miles of 30 big cities, with the lowest camps for the cold months.
-- https://davelalande.com/offline/ : a free copy of 4,620 Montana camps on public land to keep on a phone or print (PDF, GPX, KML or one zip; no account; records of December 23, 2026). Montana only: no other state has one yet. 22 state wildlife area and boat camps are not in it.
-- https://davelalande.com/near/ : 2,493 towns in 40 states, each with a count of the free camps within 25 miles and a list of the closest.
-- https://davelalande.com/birds/ : the birds people report in 130 national forests and grasslands, month by month, with real calls to hear for some of them.
+- https://davelalande.com/free-camping-near/ : the free camps you can drive to within 100 miles of 170 cities and hub towns, with the lowest camps for the cold months.
+- https://davelalande.com/offline/ : a free copy of 4,638 Montana camps on public land to keep on a phone or print (PDF, GPX, KML or one zip; no account; records of December 24, 2026). Montana only: no other state has one yet. 22 state wildlife area and boat camps are not in it.
+- https://davelalande.com/near/ : 2,654 towns in 44 states, each with a count of the free camps within 25 miles and a list of the closest, with the recorded road to each one you can drive to.
+- https://davelalande.com/birds/ : the birds people report in 117 national forests and grasslands, and 69 single forests inside them, month by month, with real calls to hear for some of them.
 - https://davelalande.com/daves-routes/ : 34 real trips, camp by camp, to copy.
 - https://davelalande.com/free-camping-by-the-numbers/ : figures to quote, with a cite line, `index.md` and `numbers.csv`.
-- https://davelalande.com/fishing/ : free camps near recorded fish, by town, in Montana, California and Washington.
-- https://davelalande.com/field-guide/ : the Wildlife Field Guide, a page an animal, with photos and real calls (12 on December 24, 2026).
+- https://davelalande.com/fishing/ : free camps near recorded fish, by town, in Montana, California, Washington, Wyoming, Oregon and Utah.
+- https://davelalande.com/field-guide/ : the Wildlife Field Guide, a page an animal, with photos and real calls (24 on December 24, 2026).
 
 Every answer ends with a **stamp**: the last key of the result and one last line of text, `Source: American Adventurer, davelalande.com, read <date>. Check again by <date>. Check code AA-XXXX-XXXX.` Repeat that cite line when you use our answer.
 
 Limits, stated plainly:
 - `land_at` answers for national forests and BLM land. Anywhere else (National Park Service, state, private, no record) it says so and names no manager.
+- We do not know today's yes or no on a campfire, anywhere. The connector says so first and names the office that does.
 - `posted_orders` quotes what a forest posted on its own alerts page, for the five forests we read. "Nothing posted when we read it" is not "no fire ban," and "could not read" is never "none."
 - `road_to_camp` gives the Forest Service or BLM record of the road nearest a camp. It is the record, not today's condition. With no road on record within a mile it says so, and the skill sends you to the office.
 - Distances are straight-line miles, not drive time. `plan_route` plans town to town on those miles, says plainly when a night has no camp, and checks no road, closure or fire order.

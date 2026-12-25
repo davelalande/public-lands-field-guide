@@ -29,7 +29,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://davelalande.com"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.4"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.6"
 CREDIT = "Camp records: American Adventurer (davelalande.com)"
 OSM = "Where a record's source names OpenStreetMap, also credit: (c) OpenStreetMap contributors (ODbL)."
 WIDE = 50
@@ -238,7 +238,7 @@ def shut(c):
 
 
 def near(lat, lon, radius):
-    """-> (url, the API's answer, the free camps nearest first, the camps that are closed). A camp across the Grand Canyon is in neither list: near in a line, hours by road."""
+    """-> (url, the API's answer, the free camps nearest first, the camps that are closed). A camp across the Grand Canyon, Lake Mead, Lake Powell or Hells Canyon is in neither list: near in a line, a far longer drive."""
     url, data = get("/api/near", {"lat": lat, "lon": lon, "radius": radius, "limit": 100})
     rows = [c for c in data.get("camps", []) if c.get("cost") in ("free", "closed") and not c.get("across_the_canyon") and not NOT_A_CAMP.search(c.get("access_note") or "")]
     closed = [c for c in rows if shut(c)]
@@ -249,6 +249,12 @@ def near(lat, lon, radius):
         except CouldNotRead:
             pass
     return url, data, [c for c in rows if not shut(c)], closed
+
+
+def across(data):
+    """the free camps on the far side of a canyon or a long lake -> (how many, the names of the waters)"""
+    rows = [c for c in data.get("camps", []) if c.get("across_the_canyon") and c.get("cost") == "free"]
+    return len(rows), sorted({c.get("across") or "the canyon" for c in rows})
 
 
 def town_answer(name, state, lat, lon):
@@ -298,13 +304,14 @@ def answer(name, state, radius, limit):
         "closed_now": brief(closed),
         "check_first_count": len(doubt),
         "check_first": brief(doubt),
-        "across_the_canyon": sum(1 for c in data.get("camps", []) if c.get("across_the_canyon") and c.get("cost") == "free"),
+        "across_the_canyon": across(data)[0],
+        "across": across(data)[1],
         "zero_result": None,
     }
     if not free:
         url2, data2, free2, _ = near(lat, lon, WIDE)
         free2 = [c for c in free2 if not CHECK.search(c.get("access_note") or "")]
-        out["across_the_canyon"] = sum(1 for c in data2.get("camps", []) if c.get("across_the_canyon") and c.get("cost") == "free")
+        out["across_the_canyon"], out["across"] = across(data2)
         far = (t or {}).get("nearest_camp") if not free2 and not doubt else None      # past 50 miles the town's own answer knows the nearest one
         if isinstance(far, dict) and far.get("slug"):
             try:
@@ -351,7 +358,7 @@ def text(o):
                    else "None within %d miles either." % WIDE)
     if o["across_the_canyon"]:
         k = o["across_the_canyon"]
-        out.append("%d free camp%s across the Grand Canyon %s hours away by road, so %s not counted here." % (k, "" if k == 1 else "s", "is" if k == 1 else "are", "it is" if k == 1 else "they are"))
+        out.append("%d free camp%s across %s %s a far longer drive, so %s not counted here." % (k, "" if k == 1 else "s", " or ".join(o["across"]), "is" if k == 1 else "are", "it is" if k == 1 else "they are"))
     if o["town_also_in_states"]:
         out.insert(0, "Assumed %s, %s. There is also one in %s: add the state if you meant another." % (t["name"], t["state"], ", ".join(o["town_also_in_states"])))
     if o["closed_now"]:

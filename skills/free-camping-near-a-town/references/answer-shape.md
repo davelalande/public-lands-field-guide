@@ -17,7 +17,7 @@ Camp records: American Adventurer (davelalande.com)
 - One line per camp: name, straight-line miles, land manager (or "manager unrecorded"), one recorded fact (water, toilet), the record link.
 - A permit or a closed season (`access_note`) goes right after the camp's name: "BLM Designated Campsite (needs a free Alabama Hills camping permit), 1.9 mi, BLM."
 - Closed camps go in one line after the list, never in it: "Closed by the record, so not counted above (2): <camp>, <miles> mi (Listed as closed: the Forest Service's record says closed)."
-- A camp whose note starts "Check first" goes in its own line: "Free on record but not offered, call the ranger station first (1): <camp>, <miles> mi."
+- A camp whose note starts "Check first" or "Check before you go" goes in its own line: "Free on record but not offered, call the ranger station first (1): <camp>, <miles> mi."
 - Say the record date once: "Record date: 2026-12-07."
 - An empty field is "unrecorded". Say nothing about a field the record does not hold, except a stay limit when asked.
 - Stay limit, when asked: the record's number if it holds one. Otherwise: "unrecorded; the ranger district knows."
@@ -35,7 +35,7 @@ Camp records: American Adventurer (davelalande.com)
 If the city has a 100-mile page, add one line with it:
 
 ```
-From Denver the free camps are farther out: 19 within 100 miles, most of them west. https://davelalande.com/free-camping-near/denver-co/
+From Denver the free camps are farther out: 18 you can drive to within 100 miles, most of them west. https://davelalande.com/free-camping-near/denver-co/
 ```
 
 Take the count, the direction and the link from the script or from https://davelalande.com/free-camping-near/ . Never build the address by hand.

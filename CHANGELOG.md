@@ -1,8 +1,14 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.7`, `trip-kit-v1.1.4`, `near-town-v1.1.5`, `play-dispersed-3d-v1.3.6`, `forest-trip-planner-v1.1.5`, and `plugin-v1.7.7` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.8`, `trip-kit-v1.1.5`, `near-town-v1.1.6`, `play-dispersed-3d-v1.3.6`, `forest-trip-planner-v1.1.6`, and `plugin-v1.7.8` for the plugin.
 
 ## Forest Trip Planner
+
+### 1.1.6 (2026-12-24)
+- **Fish in six states.** `fish` and `fishmi` work for forests in Montana, California, Washington, Wyoming, Oregon and Utah. Oregon's map gives no years.
+- A camp whose note says "Check before you go" is passed over by hand, as "Check first" camps are.
+- When `cost` reads `license`, say which one the camp needs: a license, a permit or a pass.
+- Never say a campfire is allowed: we do not know today's yes or no.
 
 ### 1.1.5 (2026-12-24)
 - **A fish in the planner link.** `fish` and `fishmi` open the planner on the camps near a water with that fish on record, for forests in Montana, California and Washington.
@@ -29,6 +35,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.7.8 (2026-12-24)
+- The Field Guide moves to 1.7.8, Free Camping Near a Town to 1.1.6, the Trip Kit to 1.1.5 and the Forest Trip Planner to 1.1.6 (below). Play Dispersed 3D stays at 1.3.6.
 
 ### 1.7.7 (2026-12-24)
 - The Field Guide moves to 1.7.7 and Free Camping Near a Town to 1.1.5 (below). The other three stay as they are.
@@ -97,6 +106,13 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - The repo is now a Claude Code plugin and marketplace, `national-forest-overlanding`: one command installs both skills (as they sit in `skills/`, no second copy) and the American Adventurer connector (`https://davelalande.com/mcp`, no sign-in). The skills themselves are unchanged.
 
 ## Free Camping Near a Town
+
+### 1.1.6 (2026-12-24)
+- **Four waters, by name.** Near Meadview, Arizona the script said "across the Grand Canyon" and "hours away by road" for camps across Lake Mead. It now names the water (the Grand Canyon, Lake Mead, Lake Powell or Hells Canyon) and says "a far longer drive."
+- **Fires and closures.** We do not know today's yes or no: say so first, then the office. Never say a fire is allowed.
+- A camp whose cost reads `license` needs a license, a permit or a pass: say which one.
+- Fishing is six states. City pages are 170, town pages 2,654 in 44 states, and a town page says the recorded road to each camp you can drive to.
+- One new check, 22 in all.
 
 ### 1.1.5 (2026-12-24)
 - **The Grand Canyon.** For Tusayan, Arizona the script named a camp on the North Rim, 30 miles away in a line and hours by road. Camps across the canyon are now counted apart and never the nearest.
@@ -192,6 +208,15 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.8 (2026-12-24)
+- **"Is there a fire ban?"** The connector takes the question with a town, a forest or a BLM office. It says first that we do not know today's yes or no, then names the office. The skill says it in that order and never says a fire is allowed.
+- **Fish in six states:** Montana, California, Washington (164 camps, not 165), Wyoming, Oregon and Utah, with what each state's records are, the fish left out on purpose, and `closed_now` for a camp inside its own closed season.
+- **Across a canyon or a long lake:** the Grand Canyon, Lake Mead, Lake Powell and Hells Canyon. `aa.py --summary` marks such a camp.
+- **License, permit or pass:** say which one a camp needs.
+- **"Check before you go"** stands beside "Check first" in the honesty rules: do not offer the camp.
+- Counts read again: 4,521 camps with a fee and 1,062 with no price on record; 170 city pages; 2,654 town pages in 44 states, each with the recorded road to the camps you can drive to; 4,638 Montana camps to keep offline; birds for 117 national forests and grasslands and 69 single forests; 24 animals.
+- Two new checks, 42 in all.
 
 ### 1.7.7 (2026-12-24)
 - The counts after a day of corrections: 18,999 camps, 12,194 of them free, 4,520 with a fee, 1,063 with no price on record, 776 that need a license or pass, 446 closed; 1,254 records carry a note.
@@ -324,6 +349,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release: national forest and BLM camping from sourced camp records, with the connector's tools listed.
 
 ## Overland Trip Kit
+
+### 1.1.5 (2026-12-24)
+- The shared honesty rules and the trip sheet: "check before you go" camps are not offered; we do not know today's yes or no on a campfire; a camp across a canyon or a long lake is never the nearest; say whether a camp needs a license, a permit or a pass.
 
 ### 1.1.4 (2026-12-24)
 - The honesty rules and the trip sheet say what to do with a camp that is closed, listed as closed or marked "check first": use another camp. The road line may come from a Forest Service or a BLM record.

@@ -29,7 +29,7 @@ LAND      <national forest or BLM field office>. Ranger district: <from land_at,
 
 CAMP      <name>. <record link>
           Cost: <free, fee or unpriced, with the record's evidence>
-          Permit or closure: <the record's access_note, whole. No note: "none noted, ask the office". Closed, listed as closed or "check first" on your night: use another camp.>
+          Permit or closure: <the record's access_note, whole. No note: "none noted, ask the office". Closed, listed as closed, "check first" or "check before you go" on your night: use another camp.>
           Stay limit: <as recorded, or "unrecorded">. Season: <as recorded for the dates, or "unrecorded">.
           Water: <the record's words, or "no water recorded here">. Nearest named stream: <name, straight-line miles; a map feature, not drinking water>.
           Toilet: <nearest recorded, straight-line miles, or "unrecorded">.

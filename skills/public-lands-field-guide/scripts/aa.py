@@ -447,6 +447,8 @@ def fmt_camp(c):
     else:
         bits.append("stay limit unrecorded")
     bits.append("water on record" if c.get("water") else "no water recorded")
+    if c.get("across_the_canyon"):                           # near in a line, a far longer drive: never the nearest
+        bits.insert(1, "ACROSS %s, A FAR LONGER DRIVE, NEVER THE NEAREST" % str(c.get("across") or "THE CANYON").upper())
     if c.get("access_note"):                                 # a permit it needs, or a season when the public is shut out: right after the name
         said = c["access_note"].split(" Source, read ")[0]
         none = re.search(r"^(?:no camping found|not a public camp|not a camp)\b", said, re.I)

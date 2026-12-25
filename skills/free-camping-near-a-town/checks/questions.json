@@ -133,7 +133,17 @@
       "id": "t21",
       "kind": "canyon",
       "town": "Tusayan",
-      "state": "AZ"
+      "state": "AZ",
+      "across": "the Grand Canyon",
+      "nearest_over": 50
+    },
+    {
+      "id": "t22",
+      "kind": "canyon",
+      "town": "Meadview",
+      "state": "AZ",
+      "across": "Lake Mead",
+      "nearest_over": 35
     },
     {
       "id": "t18",

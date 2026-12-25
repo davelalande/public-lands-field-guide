@@ -7,7 +7,7 @@ These are not records and they do not say a place is open, legal, passable or sa
 1. [ ] **Camp and a backup camp** picked, each with its record link and record date.
 2. [ ] **The dates, with the year** asked for or confirmed, and said out loud, before any weather or season answer. A winter date gets "this guide plans spring, summer and fall trips" and an offer of a later date.
 3. [ ] **The recorded rules** read: stay limit, season, and fire rules as dated records. Unrecorded means unrecorded.
-4. [ ] **The forest's posted orders** read (`posted_orders`, for the forests it reads), quoted with the read time. "Nothing posted when we read it" is not "no fire ban." Then name the office to confirm with.
+4. [ ] **The forest's posted orders** read (`posted_orders`, for the forests it reads), quoted with the read time. "Nothing posted when we read it" is not "no fire ban." We never know today's yes or no on a campfire. Name the office that does.
 5. [ ] **The recorded road** looked up (`road_to_camp`, for the camps it covers). It is the record, not today's condition. Ask the office about the road, and read every sign and gate on the way in.
 6. [ ] **The forecast** read for the trip dates (`forest_weather` or `trip_check`). It reaches about a week. A later date has no forecast yet.
 7. [ ] **Wildfire reports** read for the area. They are reports, not closures.

@@ -5,7 +5,7 @@ This checks OUR DATA PATH (the live API and the script), not a language model.
 Python standard library only; it runs near_town.py in this same process (no subprocess).
 Read-only. About 60 paced calls (it asks each camp record's page for a 200). Usage:
 
-  python run_checks.py            run all 21
+  python run_checks.py            run all 22
   python run_checks.py t4 t6      run only those
 Exit code 0 = all passed, 1 = at least one failed.
 """
@@ -137,14 +137,14 @@ def check(c):
             bad.append("expected the town page's whole count and how you get there, got %r" % o["free_count"])
         if o["town_page"] != c["page"]:
             bad.append("expected the page %s, got %r" % (c["page"], o["town_page"]))
-    elif kind == "canyon":      # the other rim is 30 miles away in a line and hours by road: told apart, never the nearest
+    elif kind == "canyon":      # the far side of a canyon or a long lake is close in a line and a far longer drive: told apart by name, never the nearest
         c2 = (o.get("zero_result") or {}).get("nearest_free_camp") or {}
         if not o["across_the_canyon"]:
             bad.append("the camps across the canyon are not told apart")
-        if (c2.get("miles") or 0) <= 50:
+        if (c2.get("miles") or 0) <= c["nearest_over"]:
             bad.append("the nearest camp given is %s, %s miles" % (c2.get("name"), c2.get("miles")))
-        if "across the Grand Canyon" not in nt.text(o):
-            bad.append("the canyon is in the data but not in the plain answer")
+        if o["across"] != [c["across"]] or "across %s " % c["across"] not in nt.text(o):
+            bad.append("expected across %s, got %r" % (c["across"], o["across"]))
     elif kind == "city_page":
         if (o.get("city_page") or {}).get("url") != c["url"]:
             bad.append("expected the page %s, got %r" % (c["url"], o.get("city_page")))

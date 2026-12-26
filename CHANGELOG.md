@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.9`, `trip-kit-v1.1.5`, `near-town-v1.1.7`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.7`, and `plugin-v1.8.0` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.10`, `trip-kit-v1.1.5`, `near-town-v1.1.7`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.7`, and `plugin-v1.8.1` for the plugin.
 
 ## Forest Trip Planner
 
@@ -40,6 +40,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.8.1 (2026-12-26)
+- The Field Guide moves to 1.7.10 (below). The other four stay as they are.
 
 ### 1.8.0 (2026-12-25)
 - The Field Guide moves to 1.7.9, Free Camping Near a Town to 1.1.7 and the Forest Trip Planner to 1.1.7 (below). The Trip Kit stays at 1.1.5 and Play Dispersed 3D at 1.3.7.
@@ -235,6 +238,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.10 (2026-12-26)
+- **Fire maps in five states.** For Utah, Arizona, New Mexico, Colorado and Wyoming `posted_orders` and a camp's record also say what a public map of fire orders or restriction levels shows, with the day we read it and what the map does not cover. None found there is never "no fire ban".
+- **Fourteen records with a wrong position** are no longer counted as camps: 18,985 camps, 12,164 of them free. The fishing counts follow: Montana 2,941, California 302, Oregon 291, Washington 159, Utah 83, Wyoming 156 as before.
 
 ### 1.7.9 (2026-12-25)
 - **The road by a camp, by date:** `road_listed_closed` and `road_dates`, for camps in national forests where the Forest Service lists the days. Say "listed closed", never "the road is closed".

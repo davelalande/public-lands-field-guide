@@ -41,6 +41,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Claude Code plugin
 
+### 1.8.2 (2026-12-26)
+- Public Lands Field Guide 1.7.11. No other skill changed.
+
 ### 1.8.1 (2026-12-26)
 - The Field Guide moves to 1.7.10 (below). The other four stay as they are.
 
@@ -242,6 +245,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 ### 1.7.11 (2026-12-26)
 - **Costs read again.** 12,173 of the 18,985 camps are free, 4,501 charge a fee and 1,035 have no price on record. Thirteen camps without a price are free by BLM's own page or map; five camps charge now.
 - **River camps.** 25 more river camps say which permit or pass a boater needs. 1,437 records carry a note.
+- **If somebody is hurt:** say "call 911" first, then the nearest hospital from the camp's record with its phone number, and tell them to call ahead. Never say that an emergency room is open. `aa.py camp` and `aa.py poi LAT LON hospital` print it.
+- **Things to do near a camp:** `nearby` with kind `things_to_do`, and `aa.py things LAT LON`. 10,654 places and 4,467 trails from Forest Service and BLM records, read December 26, 2026.
+- **Forest roads** near Flagstaff, Sedona, Williams, Jacob Lake and Fredonia, Arizona, and in the Coconino and Kaibab forests: when to hand over those pages. Roads, not campsites.
 
 ### 1.7.10 (2026-12-26)
 - **Fire maps in five states.** For Utah, Arizona, New Mexico, Colorado and Wyoming `posted_orders` and a camp's record also say what a public map of fire orders or restriction levels shows, with the day we read it and what the map does not cover. None found there is never "no fire ban".

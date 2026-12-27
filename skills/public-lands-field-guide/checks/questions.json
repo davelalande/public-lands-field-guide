@@ -827,6 +827,53 @@
    },
    "right_answer": "We do not know today's yes or no. Ask the BLM Moab Field Office or the Manti-La Sal National Forest. Never say a fire is allowed.",
    "record_url": "https://davelalande.com/mcp"
+  },
+  {
+   "id": "q43",
+   "question": "Somebody is hurt near Moab, Utah. Where is the nearest hospital?",
+   "cmd": [
+    "poi",
+    "38.5733",
+    "-109.5498",
+    "hospital"
+   ],
+   "check": {
+    "path": "data.note",
+    "startswith": "Call 911 first.",
+    "also": {
+     "path": "data.poi",
+     "min_len": 1,
+     "also": {
+      "path": "data.poi.0.phone",
+      "contains": "-"
+     }
+    }
+   },
+   "right_answer": "Call 911 first. Then the hospital the record names, with its phone number: call ahead. Never say that its emergency room is open.",
+   "record_url": "https://davelalande.com/api/near?lat=38.5733&lon=-109.5498&radius=25&type=poi&cat=hospital"
+  },
+  {
+   "id": "q44",
+   "question": "What is there to do near Baby Doe Campground, Colorado?",
+   "cmd": [
+    "things",
+    "39.271",
+    "-106.353"
+   ],
+   "check": {
+    "path": "data.kind",
+    "equals": "things_to_do",
+    "also": {
+     "path": "data.records",
+     "min_len": 3,
+     "also": {
+      "path": "data.note",
+      "contains": "never proof that a place is open today"
+     }
+    }
+   },
+   "right_answer": "The places the Forest Service and BLM records name, nearest first, in straight-line miles, with what each is for. Whether one is open today is the ranger district's to say.",
+   "record_url": "https://davelalande.com/mcp"
   }
  ]
 }

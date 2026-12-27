@@ -18,6 +18,19 @@ Its "today" is the UTC date, so late in a US evening "today" may already be refu
 
 One call for "where can I camp right now near me." Give `lat` and `lon` (or a `town`, with `state` for a shared name); optional `date` (YYYY-MM-DD, within the next week; default tonight). It returns a headline from each of: whose land it is and the office (`land_at`); the nearest free camp with miles and direction (`camps_near`); the nearest named water, "untested: filter or boil it"; the nearest toilet, fuel and grocery (`nearby`); the forest's posted-order count and any fire order, with the read date, or "not read is not the same as none" (`posted_orders`); and tonight's forecast (`forest_weather`). It also carries `spoken` (25 to 40 words, read it whole) and a short `summary`. It is a headline: for detail call the full tool. Straight-line miles. It never says a place or road can be used or is open.
 
+## nearby: toilets, supplies, things to do, the nearest hospital
+
+One kind a call, up to 25 records within 50 straight-line miles of a point or a town. Send `kind`; without it you get toilets.
+
+- **`things_to_do`** (live December 26, 2026): 10,654 trailheads, boat ramps, swimming and fishing places, lookouts, picnic places and cabins from Forest Service and BLM records, and 4,467 trails that come within 2 miles of a camp and can be reached on foot as far as our records can tell. A word works as the kind too: `hiking`, `boat ramp`, `swimming`, `fishing`, `lookouts`, `cabins`.
+  - Give the name, what it is `for` and the miles. Say `check` when it is there ("our records do not show the road to it: look at a map before you drive"), and `season_on_record`. With `out_of_season_on_that_day`, do not offer it for that day.
+  - It is a floor, not a survey, and it does not know whether a place is open today: the ranger district or the BLM field office does. State, city and national parks are not in it.
+  - Fishing rules are those of the state the water lies in, which can differ from the camp's state.
+- **`hospital`** (live December 26, 2026): the nearest general hospital with its town and phone, from the USGS National Map and OpenStreetMap. Say "call 911" first, then the hospital and its phone, then "call ahead". No list says for sure which emergency rooms are open, so never say that one is. The nearest is named even when it is farther than the radius you sent.
+  - In `camp_detail` and `camp_now` the same hospital is under `if_someone_is_hurt`. `next_hospital` stands beside it when only one of the two maps shows the first: give both. A `clinic` is named when it is at least 2 miles nearer: its days and hours need a call first.
+  - `hospital` null means that we do not trust the camp's position enough to name one. Say "call 911" and stop there.
+- **Toilets** come from agency records. **Fuel, groceries, water, dump stations and the like** come from OpenStreetMap, a floor and sometimes out of date: say "OpenStreetMap lists".
+
 ## Answers meant to be spoken
 
 Answers carry a short `spoken` field (25 to 40 words) to be read aloud by a voice assistant; `posted_orders` carries `say` (two sentences) and `tiny` (under 160 characters, for a satellite text). Read `spoken` whole and add nothing the record does not hold.

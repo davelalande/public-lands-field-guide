@@ -410,7 +410,7 @@ def record_date(data):
         m = re.search(r"data built (\S+)", pub.get("cite", ""))
         if m:
             return m.group(1)
-    for k in ("updated", "generated", "data_built_at"):
+    for k in ("updated", "generated", "data_built_at", "record_date"):
         if isinstance(data, dict) and data.get(k):
             return data[k]
     src = data.get("source") if isinstance(data, dict) else None
@@ -460,6 +460,11 @@ def fmt_camp(c):
     return " | ".join(str(b) for b in bits) + "\n    url: " + str(c.get("url"))
 
 
+def fmt_hospital(h):
+    """name, town, miles, phone. A number that is missing is said to be missing."""
+    return "%s | %s mi straight-line | phone %s" % (", ".join(str(h[k]) for k in ("name", "town", "state") if h.get(k)), h.get("miles", "?"), h.get("phone") or "not on record, never guess one")
+
+
 def summarize(env):
     d = env["data"]
     out = []
@@ -470,6 +475,8 @@ def summarize(env):
             out.append("  season on %s: %s. %s" % (s.get("state_on"), s.get("state"), s.get("why")))
         else:
             out.append("  season: unrecorded")
+        if d["camp"].get("hospital"):
+            out.append("  if somebody is hurt, call 911 first. Nearest hospital, call ahead: " + fmt_hospital(d["camp"]["hospital"]))
     elif "camps" in d:
         out.append("%s camps match (showing %d)" % (d.get("total", "?"), len(d["camps"])))
         out += ["  " + fmt_camp(c) for c in d["camps"]]
@@ -496,6 +503,9 @@ def summarize(env):
         out.append("%s wildfire reports, %s planned burns. Reports only: not perimeters, closures or restrictions." % (d.get("fire_count"), d.get("rx_count")))
         for f in d["fires"][:5]:
             out.append("  %s | %s acres | %s mi %s%s" % (f["name"], f["acres"], f["mi"], f["dir"], " | planned burn" if f.get("rx") else ""))
+    elif d.get("type") == "poi" and d.get("category") == "hospital":
+        out.append(d.get("note") or "Call 911 first.")
+        out += ["  " + fmt_hospital(h) for h in d.get("poi") or []] or ["  no hospital in this answer"]
     elif d.get("type") == "poi":
         out.append("%s %s points within %s mi (a floor, never a survey)" % (d.get("total"), d.get("category"), d.get("radius_miles")))
     elif d.get("type") == "pages":
@@ -636,6 +646,7 @@ def main(argv=None):
     s = sub.add_parser("near"); s.add_argument("lat"); s.add_argument("lon"); s.add_argument("--radius", default="25")
     s.add_argument("--cost", choices=["free", "fee", "unpriced", "license", "closed"]); s.add_argument("--limit", type=int, default=10)
     s = sub.add_parser("poi"); s.add_argument("lat"); s.add_argument("lon"); s.add_argument("category"); s.add_argument("--radius", default="25")
+    s = sub.add_parser("things", help="things to do near a point: trails, boat ramps, swimming, fishing, lookouts, cabins"); s.add_argument("lat", type=float); s.add_argument("lon", type=float); s.add_argument("--radius", type=float, default=25); s.add_argument("--limit", type=int, default=10)
     s = sub.add_parser("toilets"); s.add_argument("lat"); s.add_argument("lon"); s.add_argument("--radius", default="25"); s.add_argument("--limit", type=int, default=5)
     s = sub.add_parser("water"); s.add_argument("lat"); s.add_argument("lon"); s.add_argument("--radius", default="10"); s.add_argument("--type", help="spring, hot_spring, waterfall, lake, reservoir, river, creek or fill_point"); s.add_argument("--limit", type=int, default=10)
     s = sub.add_parser("town"); s.add_argument("name"); s.add_argument("--state"); s.add_argument("--radius", default="25"); s.add_argument("--limit", type=int, default=5)
@@ -721,6 +732,9 @@ def main(argv=None):
         url, data = mcp_call("posted_orders", {"forest": a.forest})
     elif a.cmd == "road":
         url, data = mcp_call("road_to_camp", present([("camp", a.camp), ("rig", a.rig), ("date", a.date)]))
+    elif a.cmd == "things":
+        url, data = mcp_call("nearby", {"kind": "things_to_do", "lat": a.lat, "lon": a.lon, "radius_miles": a.radius, "limit": a.limit})
+        source = data.get("source_credit")
     elif a.cmd == "land-at":
         url, data = mcp_call("land_at", {"lat": a.lat, "lon": a.lon})
     elif a.cmd == "changes":

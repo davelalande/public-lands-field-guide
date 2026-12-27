@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.10`, `trip-kit-v1.1.5`, `near-town-v1.1.7`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.7`, and `plugin-v1.8.1` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.11`, `trip-kit-v1.1.5`, `near-town-v1.1.7`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.7`, and `plugin-v1.8.2` for the plugin.
 
 ## Forest Trip Planner
 
@@ -238,6 +238,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.11 (2026-12-26)
+- **Costs read again.** 12,173 of the 18,985 camps are free, 4,501 charge a fee and 1,035 have no price on record. Thirteen camps without a price are free by BLM's own page or map; five camps charge now.
+- **River camps.** 25 more river camps say which permit or pass a boater needs. 1,437 records carry a note.
 
 ### 1.7.10 (2026-12-26)
 - **Fire maps in five states.** For Utah, Arizona, New Mexico, Colorado and Wyoming `posted_orders` and a camp's record also say what a public map of fire orders or restriction levels shows, with the day we read it and what the map does not cover. None found there is never "no fire ban".

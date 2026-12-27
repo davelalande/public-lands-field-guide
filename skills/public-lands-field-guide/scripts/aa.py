@@ -233,7 +233,7 @@ def _mcp_ready_session():
     msg = _mcp_post("initialize", {
         "protocolVersion": "2025-03-26",
         "capabilities": {},
-        "clientInfo": {"name": "aa-skill", "version": "1.7.10"},
+        "clientInfo": {"name": "aa-skill", "version": "1.7.11"},
     })
     if not isinstance(msg, dict) or msg.get("error") or "result" not in msg:
         detail = msg.get("error") if isinstance(msg, dict) else msg

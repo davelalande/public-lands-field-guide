@@ -1,5 +1,5 @@
 {
- "about": "39 questions about our records, the seven connector tools aa.py calls, and the city, route and number pages. 'right_answer' is what the live record held when the question was written (camp data built 2026-09-24; connector tools read 2026-11-20). 'check' says how run_checks.py tests it against the output of scripts/aa.py. This tests our data path, not a model. If a record is rebuilt, a changed answer is a finding to read, not always a bug. A 'behavior' key is for a model test and is not run by run_checks.py. changes_since accepts a since date at most 30 days back: q33 uses {14_DAYS_AGO}, which run_checks.py fills with the date two weeks before today.",
+ "about": "46 questions about our records, the seven connector tools aa.py calls, and the city, route and number pages. 'right_answer' is what the live record held when the question was written (camp data built 2026-09-24; connector tools read 2026-11-20). 'check' says how run_checks.py tests it against the output of scripts/aa.py. This tests our data path, not a model. If a record is rebuilt, a changed answer is a finding to read, not always a bug. A 'behavior' key is for a model test and is not run by run_checks.py. changes_since accepts a since date at most 30 days back: q33 uses {14_DAYS_AGO}, which run_checks.py fills with the date two weeks before today.",
  "written": "2026-11-20",
  "questions": [
   {
@@ -874,6 +874,45 @@
    },
    "right_answer": "The places the Forest Service and BLM records name, nearest first, in straight-line miles, with what each is for. Whether one is open today is the ranger district's to say.",
    "record_url": "https://davelalande.com/mcp"
+  },
+  {
+   "id": "q45",
+   "question": "Are there free camps near Monture Creek, Montana, a camping spot of ours that is no town?",
+   "cmd": [
+    "town",
+    "Monture Creek, MT",
+    "--limit",
+    "5"
+   ],
+   "check": {
+    "path": "data.town.page",
+    "equals": "https://davelalande.com/near-camp/monture-creek-mt/",
+    "also": {
+     "path": "data.camps[].cost",
+     "all_equal": "free",
+     "min_len": 3
+    }
+   },
+   "right_answer": "Yes. The spot is found by its name with its state, with its page and the free camps near it.",
+   "record_url": "https://davelalande.com/near-camp/monture-creek-mt/"
+  },
+  {
+   "id": "q46",
+   "question": "When does the Forest Service close Curtis Canyon, Wyoming?",
+   "cmd": [
+    "town",
+    "Curtis Canyon",
+    "--state",
+    "WY",
+    "--limit",
+    "3"
+   ],
+   "check": {
+    "path": "data.town.say",
+    "contains": "from December 1 to May 1"
+   },
+   "right_answer": "To everyone from December 1 to May 1, except on its designated routes. Say it before the camps.",
+   "record_url": "https://davelalande.com/near-camp/curtis-canyon-wy/"
   }
  ]
 }

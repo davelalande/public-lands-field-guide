@@ -15,7 +15,7 @@ inside a small envelope.
   aa.py camp SLUG [--date YYYY-MM-DD]
   aa.py near LAT LON [--radius 25] [--cost free|fee] [--limit 10]
   aa.py poi LAT LON CATEGORY [--radius 25]      (fuel, grocery, potable_water, dump_station, coffee, ...)
-  aa.py town "Bozeman" [--state MT] [--radius 25] [--limit 5]   (free camps near a town)
+  aa.py town "Bozeman" [--state MT] [--radius 25] [--limit 5]   (free camps near a town, or near one of our 50 camping spots: "Monture Creek" --state MT)
   aa.py forest "gallatin"                       (search; or give a slug for the record)
   aa.py land "adirondack"                       (named state lands that are not national forests)
   aa.py weather LAT LON                         (National Weather Service forecast, via the API)
@@ -233,7 +233,7 @@ def _mcp_ready_session():
     msg = _mcp_post("initialize", {
         "protocolVersion": "2025-03-26",
         "capabilities": {},
-        "clientInfo": {"name": "aa-skill", "version": "1.7.12"},
+        "clientInfo": {"name": "aa-skill", "version": "1.7.13"},
     })
     if not isinstance(msg, dict) or msg.get("error") or "result" not in msg:
         detail = msg.get("error") if isinstance(msg, dict) else msg
@@ -449,6 +449,8 @@ def fmt_camp(c):
     else:
         bits.append("stay limit unrecorded")
     bits.append("water on record" if c.get("water") else "no water recorded")
+    if c.get("road_listed_closed") and c.get("road_dates"):  # outside the dates the Forest Service lists for the road: the sentence as it was sent
+        bits.append(c["road_dates"].rstrip("."))
     if c.get("across_the_canyon"):                           # near in a line, a far longer drive: never the nearest
         bits.insert(1, "ACROSS %s, A FAR LONGER DRIVE, NEVER THE NEAREST" % str(c.get("across") or "THE CANYON").upper())
     if c.get("access_note"):                                 # a permit it needs, or a season when the public is shut out: right after the name
@@ -483,6 +485,8 @@ def summarize(env):
                 k = d["camp"]["clinic"]
                 out.append("  a clinic is nearer, it is not a hospital: %s | %s mi straight-line | check its days and hours first" % (k.get("name", "?"), k.get("miles", "?")))
     elif "camps" in d:
+        if isinstance(d.get("town"), dict) and d["town"].get("page"):      # one of our 50 camping spots: its own sentence first, it can hold a closing
+            out.append("%s%s" % (d["town"]["say"] + " " if d["town"].get("say") else "", d["town"]["page"]))
         out.append("%s camps match (showing %d)" % (d.get("total", "?"), len(d["camps"])))
         out += ["  " + fmt_camp(c) for c in d["camps"]]
     elif "forests" in d:
@@ -632,8 +636,26 @@ def look_up(name, state):
     return name, hits, state
 
 
+PLACES = [(36.7147, -112.2166, "Jacob Lake", "AZ", {"page": BASE + "/near/jacob-lake-az/"})]      # a page of ours, and in no town list
+
+
+def spots_named(name):
+    """Places of our own pages that are no towns: the 50 camping spots of /near-camp/ and PLACES. Read only when no town has the name. -> rows like the town list's, with the page and what it says at the end"""
+    try:
+        listed = get("/near-camp/spots.json")[1].get("spots") or []
+    except SystemExit:                                # the town answer must not hang on this list
+        listed = []
+    rows = PLACES + [(s["lat"], s["lon"], s["name"], s["slug"][-2:].upper(), {"page": s["url"], "say": s.get("say")}) for s in listed if s.get("name") and s.get("slug") and s.get("url") and isinstance(s.get("lat"), (int, float)) and isinstance(s.get("lon"), (int, float))]
+    return [(r[0], r[1], r[2], r[3], 0, r[2], r[4]) for r in rows if plain(r[2]) == plain(name)]
+
+
 def find_town(name, state):
     name, hits, state = look_up(name, state)
+    if not hits:
+        ours = spots_named(name)
+        hits = [t for t in ours if state and t[3] == state.upper()]
+        if ours and not hits:                         # there is more than one Silver Creek: never taken without its state
+            sys.exit("ERROR: no town named %r%s in the town list. We have a page for %s: send that state if it is the one meant." % (name, " in " + state.upper() if state else "", " and ".join("%s, %s" % (t[2], t[3]) for t in ours)))
     if not hits:
         sys.exit("ERROR: no town named %r%s in the town list. Try find, or near with coordinates." % (name, " in " + state.upper() if state else ""))
     return hits[0], sorted({t[3] for t in hits[1:] if t[3] != hits[0][3]})
@@ -704,13 +726,15 @@ def main(argv=None):
     elif a.cmd == "toilets":      # 11/17 (Dave: "Does our skill help you with finding a toilet?"): the 20,621 recorded toilets, nearest first
         url, data = get("/api/near", {"lat": a.lat, "lon": a.lon, "radius": a.radius, "type": "toilets", "limit": a.limit})
     elif a.cmd == "town":
-        (lat, lon, name, st, *_), also = find_town(a.name, a.state)
+        (lat, lon, name, st, *more), also = find_town(a.name, a.state)
         url, data = get("/api/camps", {"q": "%s, %s" % (name, st), "limit": 100}) if float(a.radius) == 25 else (None, {})      # the town's own answer: the same count as its page
         f = data.get("focus") or {}
         if data.get("matched") != "town" or abs((f.get("lat") or 0) - lat) > 0.001 or abs((f.get("lon") or 0) - lon) > 0.001:
             url, data = get("/api/near", {"lat": lat, "lon": lon, "radius": a.radius, "limit": 100})
         keep_cost(data, "free", a.limit, "/api/near" if "/api/near" in url else None)
         data["town"] = {"name": name, "state": st, "lat": lat, "lon": lon, "source": "davelalande.com/towns.json", "also_in_states": also}
+        if len(more) > 2:                             # one of our own pages, no town: when the spot closes for a part of the year, `say` has the dates
+            data["town"].update({k: v for k, v in more[2].items() if v}, source=more[2]["page"].replace("https://", ""))
     elif a.cmd == "forest":
         if "-" in a.q and re.fullmatch(r"[a-z0-9-]+", a.q):
             url, data = get("/api/forests/" + a.q)

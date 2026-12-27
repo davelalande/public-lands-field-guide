@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.12`, `trip-kit-v1.1.6`, `near-town-v1.1.8`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.8`, and `plugin-v1.8.3` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.13`, `trip-kit-v1.1.6`, `near-town-v1.1.8`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.8`, and `plugin-v1.8.4` for the plugin.
 
 ## Forest Trip Planner
 
@@ -44,6 +44,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.8.4 (2026-12-27)
+- Public Lands Field Guide 1.7.13 (below). No other skill changed.
 
 ### 1.8.3 (2026-12-27)
 - Public Lands Field Guide 1.7.12, Free Camping Near a Town 1.1.8, Forest Trip Planner 1.1.8 and Overland Trip Kit 1.1.6 (below). Play Dispersed 3D stays at 1.3.7.
@@ -251,6 +254,12 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.13 (2026-12-27)
+- **A camping spot by its name.** `nearby`, `camps_near` and `free_camping_near_town` take the 50 spots of /near-camp/ with their state ("Monture Creek, MT"). A spot that closes for part of the year says so first. `aa.py town` finds the spots too, and Jacob Lake, Arizona.
+- **Where one may not camp, in Arizona.** `forest_roads` in three answers: the no-camping and closed areas near Flagstaff, Sedona and Williams and in the Coconino, each with its last day, and the miles of forest road outside them. Also Jacob Lake, Fredonia and the Kaibab. Roads, not campsites.
+- **"So not today."** The sentence with a road's listed dates now says when the day asked about is outside them. `aa.py --summary` prints it.
+- Two more checks: 46 questions.
 
 ### 1.7.12 (2026-12-27)
 - **209 more free BLM camps.** 19,194 camps now, 12,382 of them free; the API holds 19,518 records, and 1,446 carry a note.

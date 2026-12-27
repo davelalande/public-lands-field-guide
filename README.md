@@ -91,7 +91,7 @@ It never says "enough," and it never says a trip is safe.
 | `skills/public-lands-field-guide/SKILL.md` | The Field Guide's instructions |
 | `.../scripts/aa.py` | Read-only helper for the API and seven connector tools (trip check, rig math, posted orders, the recorded road, whose land, what changed, coverage). Python 3.8+, standard library only. Camps, forests, weather, fire, water near a point (springs, waterfalls, hot springs, lakes, reservoirs, rivers, creeks, fill points), the nearest recorded toilets (20,621), and resupply near a point: drinking water, showers, dump stations, fuel, groceries, propane |
 | `.../references/` | Order of work, honesty rules, tools, a before-you-go list, trip sheet, what you can ask, coverage, sources |
-| `.../checks/` | 44 questions that test the data path (needs internet) |
+| `.../checks/` | 46 questions that test the data path (needs internet) |
 | `skills/forest-trip-planner/SKILL.md` | The planner skill's instructions: possible free camps for several nights, each night an area with up to three backups within 3 miles (straight line), a move of about 10 to 45 miles between areas, the Forest Service road sentence for each camp, and a link that opens the same plan in the trip planner on davelalande.com/planner |
 | `.../checks/` | 10 offline checks of the skill text and the link shape, and 6 live read-only checks (run with `--live`; needs internet) |
 | `skills/overland-trip-kit/SKILL.md` | The Kit's instructions |
@@ -101,7 +101,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.1.8`, Public Lands Field Guide `1.7.12`, Overland Trip Kit `1.1.6`, Play Dispersed 3D `1.3.7`, Forest Trip Planner `1.1.8`. Plugin `1.8.3`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.1.8`, Public Lands Field Guide `1.7.13`, Overland Trip Kit `1.1.6`, Play Dispersed 3D `1.3.7`, Forest Trip Planner `1.1.8`. Plugin `1.8.4`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
@@ -181,8 +181,8 @@ Ten sets of pages the skills know when to hand over (no connector, no sign-in):
 - https://davelalande.com/daves-routes/ : 34 real trips, camp by camp, to copy.
 - https://davelalande.com/free-camping-by-the-numbers/ : figures to quote, with a cite line, `index.md` and `numbers.csv`.
 - https://davelalande.com/fishing/ : free camps near recorded fish, by town, in Montana, California, Washington, Wyoming, Oregon and Utah.
-- https://davelalande.com/near-camp/ : 50 camping spots in 13 states, each with the trails, fishing, boat ramps, swimming and cabins around it. `spots.json` is the list.
-- https://davelalande.com/near/flagstaff-az/#fr-roads : forest roads near Flagstaff, Sedona, Williams, Jacob Lake and Fredonia, Arizona, and in the Coconino and Kaibab forests, outside the no-camping and closed areas on the Forest Service's order map. Roads, not campsites.
+- https://davelalande.com/near-camp/ : 50 camping spots in 13 states, each with the trails, fishing, boat ramps, swimming and cabins around it. `spots.json` is the list. The connector takes a spot by its name with its state: "Monture Creek, MT".
+- https://davelalande.com/near/flagstaff-az/#fr-roads : forest roads near Flagstaff, Sedona, Williams, Jacob Lake and Fredonia, Arizona, and in the Coconino and Kaibab forests, outside the no-camping and closed areas on the Forest Service's order map. Roads, not campsites. Ask the connector "where can I not camp near Sedona" for the areas by name.
 - https://davelalande.com/field-guide/ : the Wildlife Field Guide, a page an animal, with photos and real calls (36 on December 24, 2026).
 
 Every answer ends with a **stamp**: the last key of the result and one last line of text, `Source: American Adventurer, davelalande.com, read <date>. Check again by <date>. Check code AA-XXXX-XXXX.` Repeat that cite line when you use our answer.

@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.11`, `trip-kit-v1.1.5`, `near-town-v1.1.7`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.7`, and `plugin-v1.8.2` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.12`, `trip-kit-v1.1.5`, `near-town-v1.1.8`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.7`, and `plugin-v1.8.3` for the plugin.
 
 ## Forest Trip Planner
 
@@ -40,6 +40,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.8.3 (2026-12-26)
+- Public Lands Field Guide 1.7.12 and Free Camping Near a Town 1.1.8. No other skill changed.
 
 ### 1.8.2 (2026-12-26)
 - Public Lands Field Guide 1.7.11. No other skill changed.
@@ -123,6 +126,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - The repo is now a Claude Code plugin and marketplace, `national-forest-overlanding`: one command installs both skills (as they sit in `skills/`, no second copy) and the American Adventurer connector (`https://davelalande.com/mcp`, no sign-in). The skills themselves are unchanged.
 
 ## Free Camping Near a Town
+
+### 1.1.8 (2026-12-26)
+- **Montana with no signal:** the free copy holds 4,632 camps, 4,382 of them free, from the records of December 26, 2026, each with the nearest hospital, fuel and stores on record. On an iPhone, take the PDF. A saved copy cannot know today's closures or fire bans.
 
 ### 1.1.7 (2026-12-25)
 - **A season is not a closure all year.** Near Dubois, Wyoming the script counted 4 free camps and said "All 10 are drive-up": it left out six camps that close January 1 to May 15, on a day in December. A camp is now left out only while it is closed.
@@ -241,6 +247,11 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.12 (2026-12-26)
+- **What can you do near camp?** When to hand over the 50 pages at https://davelalande.com/near-camp/ .
+- **Mule deer or white-tailed deer:** the marks in words, and the page with our own 3D deer to turn. It is a model, not a photograph.
+- **Montana with no signal:** the free copy holds 4,632 camps, 4,382 of them free, from the records of December 26, 2026, each with the nearest hospital, fuel and stores on record. On an iPhone, take the PDF. A saved copy cannot know today's closures or fire bans.
 
 ### 1.7.11 (2026-12-26)
 - **Costs read again.** 12,173 of the 18,985 camps are free, 4,501 charge a fee and 1,035 have no price on record. Thirteen camps without a price are free by BLM's own page or map; five camps charge now.

@@ -236,7 +236,7 @@ Read them with a plain fetch, or with `aa.py city`, `aa.py routes` and `aa.py nu
 
 **Free camping near a town** (2,654 towns in 44 states): `https://davelalande.com/near/<town>-<st>/`, such as https://davelalande.com/near/bozeman-mt/ . It counts the free camps within 25 straight-line miles and lists the closest, up to 50. Each drive-up camp has a line on its road, such as "Forest Service road: high clearance, dirt", "Forest Service road: kept for cars, gravel" or "Road surface: not on record". It is the record of the nearest road, not today's condition, and never "your rig can make it." `free_camping_near_town` gives the page as `town_page`; its own answer does not carry the road line, so call `road_to_camp` for one camp. The list is at https://davelalande.com/near/ : give a page only when the list or the tool has it.
 
-**Montana with no signal**: https://davelalande.com/offline/ is a free copy of 4,638 Montana camps on public land to keep on a phone or print (PDF, GPX, KML or one zip; no account; records of December 24, 2026). Montana only: no other state has one yet. 22 state wildlife area and boat camps are not in it.
+**Montana with no signal**: https://davelalande.com/offline/ is a free copy of 4,632 Montana camps on public land, 4,382 of them free, to keep on a phone (PDF, GPX, KML or one zip; no account; records of December 26, 2026). Each camp has the nearest hospital, fuel and stores on record, in a straight line. On an iPhone, take the PDF. A saved copy cannot know today's closures or fire bans. Montana only: no other state has one yet. 22 state wildlife area and boat camps are not in it.
 
 **`daves_routes`** is the tool for the same 34 trips. Send `q` (a town, a state, a forest or a trip's name), or `lat` and `lon`, and `days` for about how long. With nothing it lists all 34. It gives one trip, why it fits, and others. Each camp has its date, his words then, the cost on record now, and its `access_note` when it has one. Three camps have no name and no link on purpose: never guess them. Not every night of a trip is listed.
 
@@ -261,6 +261,8 @@ Read them with a plain fetch, or with `aa.py city`, `aa.py routes` and `aa.py nu
 - Use it when someone asks what an animal looks or sounds like, or which month and forest to look for a bird. A bird's page has a credited photo, the marks to check, a real National Park Service call, and the forests that report it most each month with a free camp near.
 - "Reported" is how many birders' lists name the bird, never a chance of seeing it. Never help anyone find a nest.
 - It is not the Public Lands Field Guide, which is this skill. Say "the Wildlife Field Guide" when you give the link.
+
+**Mule deer or white-tailed deer?** https://davelalande.com/field-guide/mule-deer/#walk is the page to give. A person turns our own 3D model, a buck or a doe, taps the ears, antlers, tail or forehead, and puts a white-tailed deer beside it. The marks in words: a mule deer has very large ears, antlers that fork twice, a small tail with a black tip on a white rump, and bounds with all four feet together, tail down. A white-tailed deer has smaller ears, one main beam with points standing up from it, a broad tail that is brown on top and white underneath, and runs with the tail up. Only bucks have antlers, and they are shed each year. Say that it is a model, not a photograph. The marks help to name a deer; they do not decide what a hunter may take: that is the state's rule book.
 
 ## The game tool
 

@@ -101,7 +101,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.1.7`, Public Lands Field Guide `1.7.11`, Overland Trip Kit `1.1.5`, Play Dispersed 3D `1.3.7`, Forest Trip Planner `1.1.7`. Plugin `1.8.2`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.1.8`, Public Lands Field Guide `1.7.12`, Overland Trip Kit `1.1.5`, Play Dispersed 3D `1.3.7`, Forest Trip Planner `1.1.7`. Plugin `1.8.3`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
@@ -172,15 +172,16 @@ Live today (25 tools, listed in the order people ask): `free_camping_near_town`,
 
 The Forest Trip Planner skill needs no new tool. It works by hand from the public forest files, and it names two public data files that need no connector and no sign-in: https://davelalande.com/trip-plans/plans.json (a ready-made free trip for each of 75 national forests) and https://davelalande.com/spring-2027/roads.json (the dates the Forest Service lists for forest roads that reach our camps, 65 forests). Possible camps, not reservations. Every distance is a straight line.
 
-Nine sets of pages the skills know when to hand over (no connector, no sign-in):
+Ten sets of pages the skills know when to hand over (no connector, no sign-in):
 
 - https://davelalande.com/free-camping-near/ : the free camps within 100 miles of 170 cities and hub towns that are drive-up on the record, with the lowest camps for the cold months.
-- https://davelalande.com/offline/ : a free copy of 4,638 Montana camps on public land to keep on a phone or print (PDF, GPX, KML or one zip; no account; records of December 24, 2026). Montana only: no other state has one yet. 22 state wildlife area and boat camps are not in it.
+- https://davelalande.com/offline/ : a free copy of 4,632 Montana camps on public land, 4,382 of them free, to keep on a phone (PDF, GPX, KML or one zip; no account; records of December 26, 2026). Each camp has the nearest hospital, fuel and stores on record, in a straight line. On an iPhone, take the PDF. A saved copy cannot know today's closures or fire bans. Montana only: no other state has one yet. 22 state wildlife area and boat camps are not in it.
 - https://davelalande.com/near/ : 2,654 towns in 44 states, each with a count of the free camps within 25 miles and a list of the closest, with the recorded road to each drive-up one.
 - https://davelalande.com/birds/ : the birds people report in 117 national forests and grasslands, and 69 single forests inside them, month by month, with real calls to hear for some of them.
 - https://davelalande.com/daves-routes/ : 34 real trips, camp by camp, to copy.
 - https://davelalande.com/free-camping-by-the-numbers/ : figures to quote, with a cite line, `index.md` and `numbers.csv`.
 - https://davelalande.com/fishing/ : free camps near recorded fish, by town, in Montana, California, Washington, Wyoming, Oregon and Utah.
+- https://davelalande.com/near-camp/ : 50 camping spots in 13 states, each with the trails, fishing, boat ramps, swimming and cabins around it. `spots.json` is the list.
 - https://davelalande.com/near/flagstaff-az/#fr-roads : forest roads near Flagstaff, Sedona, Williams, Jacob Lake and Fredonia, Arizona, and in the Coconino and Kaibab forests, outside the no-camping and closed areas on the Forest Service's order map. Roads, not campsites.
 - https://davelalande.com/field-guide/ : the Wildlife Field Guide, a page an animal, with photos and real calls (36 on December 24, 2026).
 

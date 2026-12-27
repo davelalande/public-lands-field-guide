@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts/near_town.py needs Python 3.8 or newer and nothing else. Works with the davelalande.com MCP connector when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.7"
+  version: "1.1.8"
   home: https://tinycorp.ai/install
 ---
 
@@ -44,7 +44,7 @@ Lead with the count. Then up to five camps, nearest first, each with its record 
 - If a camp has an `access_note` (a permit it needs, or a season when the public is shut out), say it right after the name. A free permit is "free, with a permit," never only "free." A camp whose `cost` reads `license` is not free: it needs a license, a permit or a pass. Say which one.
 - **A city.** 170 cities and hub towns have a page of the free camps within 100 straight-line miles that are drive-up on the record, with which way to drive and the lowest camps for the cold months. Give it when the person starts from a city, or when nothing is on record within 25 miles. The script prints it. Without the script, take the link from the list at https://davelalande.com/free-camping-near/ .
 - **The town's page.** 2,654 towns in 44 states have one: it counts the free camps within 25 straight-line miles and lists the closest, up to 50, with the recorded road to each drive-up one ("Forest Service road: high clearance, dirt"). That is the record, not today's condition. Show the link when the tool returned it (`town_page`), or take it from the list at https://davelalande.com/near/ . Never build a URL by hand.
-- **No signal, Montana only.** https://davelalande.com/offline/ is a free copy of 4,638 Montana camps on public land to keep on a phone or print (PDF, GPX, KML or one zip; no account; records of December 24, 2026). Montana only: no other state has one yet. 22 state wildlife area and boat camps are not in it.
+- **No signal, Montana only.** https://davelalande.com/offline/ is a free copy of 4,632 Montana camps on public land, 4,382 of them free, to keep on a phone (PDF, GPX, KML or one zip; no account; records of December 26, 2026). Each camp has the nearest hospital, fuel and stores on record, in a straight line. On an iPhone, take the PDF. A saved copy cannot know today's closures or fire bans. Montana only: no other state has one yet. 22 state wildlife area and boat camps are not in it.
 - **Fishing: Montana, California, Washington, Wyoming, Oregon and Utah only.** For free camps near recorded fish, use `fish_near_camps`, or give https://davelalande.com/fishing/ . Say "recorded" or "stocked" with the years: a record is not a promise of fish. Oregon's map gives no years: say so. For a protected fish give the answer's rules line and no place.
 - Miles are straight-line. Never call them drive miles or drive time.
 - If the tool says the count is "at least", say "at least".

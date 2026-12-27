@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts are not needed: plain web fetches of the public forest files are enough. Works with the davelalande.com MCP connector when present (https://davelalande.com/mcp, no sign-in).
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.7"
+  version: "1.1.8"
   home: https://tinycorp.ai/install
 ---
 
@@ -207,7 +207,20 @@ Say each of these, near the link:
 - These are possible camps, not reservations. Some will be taken, and you will find others.
 - Every distance is a straight line, not the road. The drive is longer.
 - The nearest mapped road is not always the way in. This is the record, not today's condition. Check with the ranger district.
-- Credit, asked and never required: "Camp records: American Adventurer (davelalande.com)".
+- Credit: "Camp records: American Adventurer (davelalande.com)". In an answer to a person we ask for it and never require it. If you publish the records (a page, an app, a data file), credit is required, with "© OpenStreetMap contributors": https://davelalande.com/terms/ .
+
+## If somebody is hurt
+
+Say "call 911 first". Then the nearest hospital from the camp's record, with its phone, and tell them to call ahead. The record is `hospital` in `https://davelalande.com/api/camps/<slug>`, or `if_someone_is_hurt` in `camp_detail`.
+
+Put one line for each area on the trip sheet, or in your answer when there is no sheet. The planner page and the trip page do not print it:
+
+```
+If somebody is hurt: call 911 first. Nearest hospital: <name, town>, <miles> mi (straight line), <phone>. Call ahead.
+```
+
+- A clinic is never called the hospital. When the record names a nearer `clinic`, say "clinic" and "check its days and hours first", and still give the hospital.
+- The drive is longer than the straight line. No phone on the record: say so. No hospital on the record: say "call 911" and stop there. Never say that an emergency room is open.
 
 ## Never say
 

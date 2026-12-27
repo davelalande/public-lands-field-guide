@@ -1,8 +1,12 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.12`, `trip-kit-v1.1.5`, `near-town-v1.1.8`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.7`, and `plugin-v1.8.3` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.12`, `trip-kit-v1.1.6`, `near-town-v1.1.8`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.8`, and `plugin-v1.8.3` for the plugin.
 
 ## Forest Trip Planner
+
+### 1.1.8 (2026-12-27)
+- **If somebody is hurt.** Call 911 first, then the nearest hospital from the camp's record with its phone: one line for each area on the trip sheet. A clinic is never called the hospital.
+- **Credit, said right.** In an answer we ask for it and never require it. If you publish the records, it is required, with OpenStreetMap's.
 
 ### 1.1.7 (2026-12-25)
 - **The examples named closed camps.** Three Coconino camps are closed until April 30, 2027, and four camps in the Inyo and the Malheur are listed as closed. The examples now use camps that were not closed on December 25, 2026.
@@ -41,8 +45,8 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Claude Code plugin
 
-### 1.8.3 (2026-12-26)
-- Public Lands Field Guide 1.7.12 and Free Camping Near a Town 1.1.8. No other skill changed.
+### 1.8.3 (2026-12-27)
+- Public Lands Field Guide 1.7.12, Free Camping Near a Town 1.1.8, Forest Trip Planner 1.1.8 and Overland Trip Kit 1.1.6 (below). Play Dispersed 3D stays at 1.3.7.
 
 ### 1.8.2 (2026-12-26)
 - Public Lands Field Guide 1.7.11. No other skill changed.
@@ -127,8 +131,8 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Free Camping Near a Town
 
-### 1.1.8 (2026-12-26)
-- **Montana with no signal:** the free copy holds 4,632 camps, 4,382 of them free, from the records of December 26, 2026, each with the nearest hospital, fuel and stores on record. On an iPhone, take the PDF. A saved copy cannot know today's closures or fire bans.
+### 1.1.8 (2026-12-27)
+- **Montana with no signal:** the free copy holds 4,639 camps, 4,389 of them free, from the records of December 26, 2026, each with the nearest hospital, fuel and stores on record. On an iPhone, take the PDF. A saved copy cannot know today's closures or fire bans.
 
 ### 1.1.7 (2026-12-25)
 - **A season is not a closure all year.** Near Dubois, Wyoming the script counted 4 free camps and said "All 10 are drive-up": it left out six camps that close January 1 to May 15, on a day in December. A camp is now left out only while it is closed.
@@ -248,10 +252,14 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Public Lands Field Guide
 
-### 1.7.12 (2026-12-26)
+### 1.7.12 (2026-12-27)
+- **209 more free BLM camps.** 19,194 camps now, 12,382 of them free; the API holds 19,518 records, and 1,446 carry a note.
+- **A safety warning comes first.** A place near camp can carry a warning from the agency's own record. The skill says it before anything nice about the place, and `aa.py things` prints it first.
+- **A clinic is never called the hospital.** `aa.py camp` names a nearer clinic on its own line, and the trip sheet has an "If hurt" line: call 911 first, then the hospital and its phone.
+- **A fish to turn.** The channel catfish and the rainbow trout pages have our own 3D models.
 - **What can you do near camp?** When to hand over the 50 pages at https://davelalande.com/near-camp/ .
 - **Mule deer or white-tailed deer:** the marks in words, and the page with our own 3D deer to turn. It is a model, not a photograph.
-- **Montana with no signal:** the free copy holds 4,632 camps, 4,382 of them free, from the records of December 26, 2026, each with the nearest hospital, fuel and stores on record. On an iPhone, take the PDF. A saved copy cannot know today's closures or fire bans.
+- **Montana with no signal:** the free copy holds 4,639 camps, 4,389 of them free, from the records of December 26, 2026, each with the nearest hospital, fuel and stores on record. On an iPhone, take the PDF. A saved copy cannot know today's closures or fire bans.
 
 ### 1.7.11 (2026-12-26)
 - **Costs read again.** 12,173 of the 18,985 camps are free, 4,501 charge a fee and 1,035 have no price on record. Thirteen camps without a price are free by BLM's own page or map; five camps charge now.
@@ -414,6 +422,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release: national forest and BLM camping from sourced camp records, with the connector's tools listed.
 
 ## Overland Trip Kit
+
+### 1.1.6 (2026-12-27)
+- The trip sheet has an "If hurt" line: call 911 first, then the nearest hospital and its phone. A clinic is never called the hospital.
 
 ### 1.1.5 (2026-12-24)
 - The shared honesty rules and the trip sheet: "check before you go" camps are not offered; we do not know today's yes or no on a campfire; a camp across a canyon or a long lake is never the nearest; say whether a camp needs a license, a permit or a pass.

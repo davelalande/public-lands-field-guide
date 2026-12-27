@@ -477,6 +477,11 @@ def summarize(env):
             out.append("  season: unrecorded")
         if d["camp"].get("hospital"):
             out.append("  if somebody is hurt, call 911 first. Nearest hospital, call ahead: " + fmt_hospital(d["camp"]["hospital"]))
+            if d["camp"].get("next_hospital"):              # only one of the two maps shows the first
+                out.append("  next hospital: " + fmt_hospital(d["camp"]["next_hospital"]))
+            if d["camp"].get("clinic"):
+                k = d["camp"]["clinic"]
+                out.append("  a clinic is nearer, it is not a hospital: %s | %s mi straight-line | check its days and hours first" % (k.get("name", "?"), k.get("miles", "?")))
     elif "camps" in d:
         out.append("%s camps match (showing %d)" % (d.get("total", "?"), len(d["camps"])))
         out += ["  " + fmt_camp(c) for c in d["camps"]]
@@ -514,6 +519,9 @@ def summarize(env):
         if d.get("note"):
             out.append("  " + d["note"])
     elif isinstance(d.get("summary"), str):
+        warned = [r for r in d.get("records") or [] if isinstance(r, dict) and r.get("warning")]
+        for r in sorted(warned, key=lambda r: not r.get("warning_is_about_safety")):      # a danger is said before anything nice about the place
+            out.append("%s %s: %s" % ("SAFETY WARNING, SAY THIS FIRST," if r.get("warning_is_about_safety") else "note on the record of", r.get("name", "?"), r.get("warning_to_say") or r["warning"]))
         out.append(d["summary"])
     else:
         out.append(json.dumps(d)[:400])

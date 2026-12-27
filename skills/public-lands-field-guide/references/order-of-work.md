@@ -49,8 +49,8 @@ Commands below use `scripts/aa.py`. With the MCP connector, the matching tool is
 ## 6. Town run
 
 - `services_mi` lists the nearest fuel, groceries, water, dump, propane, pharmacy, hospital and hardware with names and straight-line miles. Null entries are unrecorded.
-- The hospital goes on the plan by name, with its phone number: `hospital` on the camp's record. If somebody is hurt: call 911 first, then call the hospital ahead. Never say that an emergency room is open.
-- Things to do near the camp: `nearby` with kind `things_to_do`, or `aa.py things LAT LON`.
+- The hospital goes on the plan by name, with its phone number: `hospital` on the camp's record. If somebody is hurt: call 911 first, then call the hospital ahead. A nearer `clinic` is named as a clinic, never as the hospital. Never say that an emergency room is open.
+- Things to do near the camp: `nearby` with kind `things_to_do`, or `aa.py things LAT LON`. A safety warning on a place is said before anything nice about it.
 - `town_name` and `town_mi` give the nearest town. Say straight-line, and that the drive is longer.
 - Toilets: `aa.py toilets LAT LON --radius 25` gives the nearest recorded toilets (vault toilets, restrooms; 20,621 on public land), straight-line miles, with the agency. A recorded toilet can be closed for the season: say the record, not that it is open.
 - More points: `aa.py poi LAT LON fuel --radius 25`. Categories: potable_water, shower, dump_station, fuel, grocery, laundry, propane, air, mechanic, pharmacy, urgent_care, hospital, hardware, mail, outfitter, coffee (cafes within 25 straight-line miles of a camp record only). Those come from OpenStreetMap: floor, never a survey, and they need the OpenStreetMap credit.

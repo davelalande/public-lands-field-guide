@@ -51,6 +51,9 @@ TOWN RUN  <town>, <straight-line miles>; the drive is longer. Planned for day <n
           Fuel: <name, miles>. Groceries: <name, miles>. Water: <name, miles, or "unrecorded">. Dump: <name, miles, or "unrecorded">.
           Road miles to the pump, one way, read off a map by you: <paved> paved, <unpaved> unpaved.
 
+IF HURT   Call 911 first. Nearest hospital: <name, town>, <straight-line miles>; the drive is longer. Phone: <from the camp's record, or "not on record">. Call ahead.
+          <A nearer clinic, only when the record names one: "Clinic: <name, miles>. Check its days and hours first.">
+
 RIG       <the person's rig card in short: tank, miles per gallon loaded on dirt, water aboard, battery watt-hours, solar watts>.
 GAS       <the rig.py, trip_check or rig_math line as returned>
           Assumed: <tank gallons, miles per gallon, miles counted>. Your own numbers are better.
@@ -81,7 +84,7 @@ Camp records: American Adventurer (davelalande.com). <record links>
 
 ## When a half is missing
 
-- **No Field Guide and no connector** (the Kit alone): put one line under the title: "Place facts: not from this kit. Use the Public Lands Field Guide and its connector, or ask the land manager's office." Leave out LAND through TOWN RUN, FORECAST and POSTED ORDERS. Do not fill any of them from memory.
+- **No Field Guide and no connector** (the Kit alone): put one line under the title: "Place facts: not from this kit. Use the Public Lands Field Guide and its connector, or ask the land manager's office." Leave out LAND through TOWN RUN, FORECAST and POSTED ORDERS. Do not fill any of them from memory. Keep IF HURT as: "Call 911 first. Nearest hospital and its phone: look them up before you leave."
 - **No Kit** (the Field Guide alone): fill RIG, GAS and WATER from `trip_check` or `rig_math` where they answer, or do the arithmetic by hand with the sum shown. Those two tools cover gas and water, not power, so write "POWER: not worked out" unless you did the sum. For BEFORE YOU GO use the Field Guide's `before-you-go.md`.
 
 ## Notes on filling it in
@@ -91,6 +94,7 @@ Camp records: American Adventurer (davelalande.com). <record links>
 - **Camps.** Small, free and rustic first. If a camp is unpriced or paid, the sheet says so. Never put a paid group site on top.
 - **Road.** `road_to_camp` gives the record of one road: the one nearest the pin. It is not a route from town and not turn-by-turn directions. The record has no SUV, van or truck class, so show those against both classes as the tool does. Never write that the rig can make it.
 - **Town run.** Use the names and miles the record gives. A null entry is "unrecorded". The person reads the road miles off a map and you pass them to `trip_check` as `pump_paved_mi` and `pump_unpaved_mi`.
+- **If hurt.** The hospital comes from the camp's record: `if_someone_is_hurt` in `camp_detail`, `hospital` in the API. A clinic is never called the hospital. No hospital on the record: write "Call 911 first" and stop there. Never write that an emergency room is open.
 - **Gas and water.** Copy the tool's own lines and its assumptions. If the person gave their own tank, water or mileage, use those and say so.
 - **Forecast.** Only what the forecast holds for the dates inside its window. Never an average, never "typical weather for that month".
 - **Without the connector.** `scripts/aa.py` (Field Guide 1.4 or newer) calls the same tools: `trip-check`, `rig`, `orders`, `road`, `land-at` and `changes`. With neither, fill what you can read from the record pages, do the arithmetic by hand or with the Overland Trip Kit's rig script (rig.py, in the Kit), and write "not read: ask <office>" on the ROAD and POSTED ORDERS lines.

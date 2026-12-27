@@ -29,7 +29,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://davelalande.com"
-UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.7"
+UA = "aa-skill/1 (+https://davelalande.com/skill/) near-town/1.1.8"
 TEST = {}       # --test-run puts {"X-AA-Test": "1"} here: our own checks, so that the site does not count them as people's questions
 CREDIT = "Camp records: American Adventurer (davelalande.com)"
 OSM = "Where a record's source names OpenStreetMap, also credit: (c) OpenStreetMap contributors (ODbL)."

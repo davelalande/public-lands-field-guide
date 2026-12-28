@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.13`, `trip-kit-v1.1.6`, `near-town-v1.1.8`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.8`, and `plugin-v1.8.4` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.14`, `trip-kit-v1.1.6`, `near-town-v1.1.9`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.8`, and `plugin-v1.8.5` for the plugin.
 
 ## Forest Trip Planner
 
@@ -44,6 +44,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.8.5 (2026-12-28)
+- Field Guide 1.7.14 and Free Camping Near a Town 1.1.9: fishing in New York.
 
 ### 1.8.4 (2026-12-27)
 - Public Lands Field Guide 1.7.13 (below). No other skill changed.
@@ -133,6 +136,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - The repo is now a Claude Code plugin and marketplace, `national-forest-overlanding`: one command installs both skills (as they sit in `skills/`, no second copy) and the American Adventurer connector (`https://davelalande.com/mcp`, no sign-in). The skills themselves are unchanged.
 
 ## Free Camping Near a Town
+
+### 1.1.9 (2026-12-28)
+- **Fishing in New York.** `fish_near_camps` now covers seven states. New York: 640 free camps within 5 straight-line miles of a water where the state caught the fish, 15 kinds, in surveys from 2000 to 2007 (USGS MARIS, public domain). Say the years: the surveys are old.
 
 ### 1.1.8 (2026-12-27)
 - **Montana with no signal:** the free copy holds 4,639 camps, 4,389 of them free, from the records of December 26, 2026, each with the nearest hospital, fuel and stores on record. On an iPhone, take the PDF. A saved copy cannot know today's closures or fire bans.
@@ -254,6 +260,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.14 (2026-12-28)
+- **Fishing in New York.** `fish_near_camps` now covers seven states. New York: 640 free camps within 5 straight-line miles of a water where the state caught the fish, 15 kinds, in surveys from 2000 to 2007 (USGS MARIS, public domain). Say the years: the surveys are old.
+- Brook trout, lake trout and muskellunge in New York get the rules line only: the state lists the wild ones as fish in need of care, so no camp or water is named.
 
 ### 1.7.13 (2026-12-27)
 - **A camping spot by its name.** `nearby`, `camps_near` and `free_camping_near_town` take the 50 spots of /near-camp/ with their state ("Monture Creek, MT"). A spot that closes for part of the year says so first. `aa.py town` finds the spots too, and Jacob Lake, Arizona.

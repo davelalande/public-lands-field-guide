@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. The scripts need Python 3.8 or newer and nothing else. Works with the davelalande.com MCP connector when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.7.15"
+  version: "1.7.16"
   home: https://tinycorp.ai/install
 ---
 
@@ -44,7 +44,7 @@ Say "call 911" first. Then give the nearest hospital from the camp's record with
 What each tool reads, and the words to keep, are in [references/tools.md](references/tools.md). Read it before your first call. The short of it:
 
 - `camp_now`: "where can I camp right now near me." One call at a point (or a town): whose land it is, the nearest free camp, the nearest named water ("untested: filter or boil it"), the nearest toilet, fuel and grocery, the forest's posted-order count and tonight's forecast, each a headline. For the detail, call the full tool it names. Straight-line miles. It never says a place is open.
-- **"What is there to do near camp?" "Is there a trail, a boat ramp, a place to swim?"** `nearby` with kind `things_to_do`, or `aa.py things LAT LON`: Forest Service and BLM records of trailheads, boat ramps, swimming and fishing places, lookouts, picnic places and cabins. `camp_detail` names the nearest two or three. Straight-line miles; never "open today". **When a place carries `warning_is_about_safety`, say its warning (`warning_to_say`, or `warning`) before anything nice about the place.** Any other `warning` goes with the name.
+- **"What is there to do near camp?" "Is there a trail, a boat ramp, a place to swim?"** `nearby` with kind `things_to_do`, or `aa.py things LAT LON`: Forest Service and BLM records of trailheads, boat ramps, swimming and fishing places, lookouts, picnic places and cabins. `camp_detail` names the nearest two or three. Straight-line miles; never "open today". **When a place carries `warning_is_about_safety`, say its warning (`warning_to_say`, or `warning`) before anything nice about the place.** Any other `warning` goes with the name. Each record has its `direction` from the point you asked about. **Once your person has picked a camp, hand them the map:** `https://davelalande.com/map?camp=<slug>&do=1` (in `camp_detail`: `things_to_do.map_for_your_person`). It opens on that camp with the same places as signs and as a list within 25 miles, warnings first. A camp that is closed or has to be checked first has no list there. A record is no proof that a place is open today.
 - **One of our 50 camping spots by its name.** `nearby`, `camps_near` and `free_camping_near_town` take a spot of /near-camp/ with its state, as they take a town: "Monture Creek, MT". `page_for_this_place` is its page. When the spot closes for part of the year, the answer says so first: say it first too.
 - **"Where can I not camp near Sedona?" "Forest roads near Flagstaff?"** Arizona only so far. `search_places` with the question, `free_camping_near_town` for Flagstaff, Sedona, Williams, Jacob Lake or Fredonia, or `posted_orders` for the Coconino or the Kaibab. `forest_roads` holds the miles of listed road and each no-camping or closed area with its order and last day. Roads, not campsites. An area that is not in the list is not a yes: the ranger office and the signs win.
 - **"..., so not today."** A camp's road sentence ends so, or with a date ("so not on January 10"), when the day asked about is outside the dates the Forest Service lists. Pass it on whole. With no such words, never say that the road is open.

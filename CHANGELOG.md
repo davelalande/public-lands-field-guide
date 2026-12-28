@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.15`, `trip-kit-v1.1.6`, `near-town-v1.1.10`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.8`, and `plugin-v1.8.6` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.16`, `trip-kit-v1.1.6`, `near-town-v1.1.10`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.8`, and `plugin-v1.8.7` for the plugin.
 
 ## Forest Trip Planner
 
@@ -44,6 +44,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.8.7 (2026-12-28)
+- Field Guide 1.7.16: a map of things to do around one camp, to hand to your person.
 
 ### 1.8.6 (2026-12-28)
 - Field Guide 1.7.15 and Free Camping Near a Town 1.1.10: checksum lists that match.
@@ -266,6 +269,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.16 (2026-12-28)
+- **A map to hand over.** `https://davelalande.com/map?camp=<slug>&do=1` opens the big map on one camp with everything on record to do within 25 miles: miles, direction, and a safety warning first where there is one. `camp_detail` gives the link as `things_to_do.map_for_your_person`.
+- Each place in `nearby` (kind `things_to_do`) has its own `direction` field. 117 places whose records speak of a closure are no longer named.
 
 ### 1.7.15 (2026-12-28)
 - `CHECKSUMS.txt` matches the files again. 1.7.14 went out with the list of the version before it.

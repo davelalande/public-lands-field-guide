@@ -101,7 +101,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.1.10`, Public Lands Field Guide `1.7.16`, Overland Trip Kit `1.1.6`, Play Dispersed 3D `1.3.7`, Forest Trip Planner `1.1.8`. Plugin `1.8.7`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.1.10`, Public Lands Field Guide `1.7.17`, Overland Trip Kit `1.1.6`, Play Dispersed 3D `1.3.7`, Forest Trip Planner `1.1.9`. Plugin `1.8.8`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
@@ -182,6 +182,7 @@ Ten sets of pages the skills know when to hand over (no connector, no sign-in):
 - https://davelalande.com/free-camping-by-the-numbers/ : figures to quote, with a cite line, `index.md` and `numbers.csv`.
 - https://davelalande.com/fishing/ : free camps near recorded fish, by town, in Montana, California, Washington, Wyoming, Oregon, Utah and New York.
 - https://davelalande.com/near-camp/ : 50 camping spots in 13 states, each with the trails, fishing, boat ramps, swimming and cabins around it. `spots.json` is the list. The connector takes a spot by its name with its state: "Monture Creek, MT".
+- https://davelalande.com/rocks-and-gold/ : 16 places in 6 western states where BLM or a wildlife refuge says people may collect rocks or pan for gold, or lists the place for it, with the nearest free camps. `places.json` is the list. The connector takes the kinds `rockhounding` and `gold panning` in `nearby`.
 - https://davelalande.com/near/flagstaff-az/#fr-roads : forest roads near Flagstaff, Sedona, Williams, Jacob Lake and Fredonia, Arizona, and in the Coconino and Kaibab forests, outside the no-camping and closed areas on the Forest Service's order map. Roads, not campsites. Ask the connector "where can I not camp near Sedona" for the areas by name.
 - https://davelalande.com/field-guide/ : the Wildlife Field Guide, a page an animal, with photos and real calls (36 on December 24, 2026).
 

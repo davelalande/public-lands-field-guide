@@ -1,8 +1,11 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.16`, `trip-kit-v1.1.6`, `near-town-v1.1.10`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.8`, and `plugin-v1.8.7` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.17`, `trip-kit-v1.1.6`, `near-town-v1.1.10`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.9`, and `plugin-v1.8.8` for the plugin.
 
 ## Forest Trip Planner
+
+### 1.1.9 (2026-12-28)
+- **Rocks and gold on the trip.** `nearby` with kind `rockhounding` or `gold panning`: 16 places that BLM or a wildlife refuge names for it, with the warning, the limit and the office to call.
 
 ### 1.1.8 (2026-12-27)
 - **If somebody is hurt.** Call 911 first, then the nearest hospital from the camp's record with its phone: one line for each area on the trip sheet. A clinic is never called the hospital.
@@ -44,6 +47,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.8.8 (2026-12-28)
+- Field Guide 1.7.17 and Forest Trip Planner 1.1.9: where to collect rocks or pan for gold, and 16 more prices. No other skill changed.
 
 ### 1.8.7 (2026-12-28)
 - Field Guide 1.7.16: a map of things to do around one camp, to hand to your person.
@@ -269,6 +275,11 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.17 (2026-12-28)
+- **"Where can I look for rocks?" "Can I pan for gold?"** `nearby` with kind `rockhounding` or `gold panning`, and the page https://davelalande.com/rocks-and-gold/ : 16 places in 6 western states that BLM or a wildlife refuge names for it, with the warning first, the limit and the office to call.
+- **16 more prices, 2 more free camps.** 6 camps are free and 10 charge a fee by BLM's own pages, read December 28, 2026; Black Hills Rockhound Area (Arizona) and Garnet Hill (Nevada) are new. 19,196 camps now: 12,390 free, 4,511 with a fee, 1,019 without a price on record.
+- Lakes End in Oregon is reached by boat only. Our record had called it a drive-up camp.
 
 ### 1.7.16 (2026-12-28)
 - **A map to hand over.** `https://davelalande.com/map?camp=<slug>&do=1` opens the big map on one camp with everything on record to do within 25 miles: miles, direction, and a safety warning first where there is one. `camp_detail` gives the link as `things_to_do.map_for_your_person`.

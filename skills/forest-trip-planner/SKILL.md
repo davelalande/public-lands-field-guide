@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts are not needed: plain web fetches of the public forest files are enough. Works with the davelalande.com MCP connector when present (https://davelalande.com/mcp, no sign-in).
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.8"
+  version: "1.1.9"
   home: https://tinycorp.ai/install
 ---
 
@@ -74,6 +74,7 @@ It comes with a `leap`. Say the new area and its backups first. Then the miles a
 2. **`road_to_camp`** (connector). One camp's road record, in full. Use it when the person asks about one camp in a plan.
 3. **`camp_now`** (connector). On the day, at a lat/lon or a town: whose land, nearest free camp, nearest water, toilet, fuel, grocery, the forecast. Use it when the person is already there.
 4. **`search_places`** (connector, if your tool list has it). Use it when the person gives a place name and you do not know which forest it is in: it returns the page on davelalande.com and the kind of place. Then plan with the forest it names.
+5. **`nearby`** (connector), when somebody wants to look for rocks or pan for gold on the trip: kind `rockhounding` or `gold panning`, near the area you have in mind. By hand: https://davelalande.com/rocks-and-gold/places.json . 16 places in Arizona, California, Nevada, Oregon, Utah and Washington, read December 28, 2026. Say "BLM says" (or the refuge), the warning first, then the limit, then the office phone. Never say that a place is open, that there is gold, or that a person may collect at a camp. If none is near, say that our list is short.
 
 Without the connector: https://davelalande.com/api/ describes the keyless API (no sign-in). Camp pages are at `https://davelalande.com/camps/found/<camp-slug>.html`.
 

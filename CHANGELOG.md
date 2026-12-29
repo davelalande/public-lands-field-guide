@@ -1,8 +1,11 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.18`, `trip-kit-v1.1.6`, `near-town-v1.1.10`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.9`, and `plugin-v1.8.9` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.19`, `trip-kit-v1.1.6`, `near-town-v1.1.10`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.10`, and `plugin-v1.8.10` for the plugin.
 
 ## Forest Trip Planner
+
+### 1.1.10 (2026-12-29)
+- **Food and bears.** One line for each area on the trip sheet: what the forest's food storage order accepts, with the link to the order. "No order found" is never an all-clear.
 
 ### 1.1.9 (2026-12-28)
 - **Rocks and gold on the trip.** `nearby` with kind `rockhounding` or `gold panning`: 16 places that BLM or a wildlife refuge names for it, with the warning, the limit and the office to call.
@@ -47,6 +50,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.8.10 (2026-12-29)
+- Field Guide 1.7.19 and Forest Trip Planner 1.1.10: how to store food from bears, forest by forest.
 
 ### 1.8.9 (2026-12-28)
 - Field Guide 1.7.18: what each of the 50 states says about a night at a highway rest area. No other skill changed.
@@ -278,6 +284,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.19 (2026-12-29)
+- **"Can I keep food in my car in bear country?"** Each camp on a national forest now carries `food_storage`: whether a bear food storage order covers the spot, what it accepts, the season and the link. The page and data file: https://davelalande.com/bear-food-rules/ and `/bear-food-rules/orders.json`, 48 orders. `aa.py camp` prints it. Where no order was found it says so, and the assistant never turns that into "no rule".
+- The totals in coverage.md are those of December 28, 2026: 19,180 camps, 12,374 of them free.
 
 ### 1.7.18 (2026-12-28)
 - **"Can I sleep at a rest area?"** A new page and data file, https://davelalande.com/rest-areas/ and `/rest-areas/states.json`: how long each of the 50 states lets a person stay, the tent rule, the state's own words and the source. 14 states allow long enough for a night, 7 a short stop only, 5 no overnight stay. Where no rule was found it says so, and the assistant never turns that into "allowed".

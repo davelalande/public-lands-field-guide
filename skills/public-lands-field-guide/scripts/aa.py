@@ -233,7 +233,7 @@ def _mcp_ready_session():
     msg = _mcp_post("initialize", {
         "protocolVersion": "2025-03-26",
         "capabilities": {},
-        "clientInfo": {"name": "aa-skill", "version": "1.7.18"},
+        "clientInfo": {"name": "aa-skill", "version": "1.7.19"},
     })
     if not isinstance(msg, dict) or msg.get("error") or "result" not in msg:
         detail = msg.get("error") if isinstance(msg, dict) else msg
@@ -477,6 +477,9 @@ def summarize(env):
             out.append("  season on %s: %s. %s" % (s.get("state_on"), s.get("state"), s.get("why")))
         else:
             out.append("  season: unrecorded")
+        fs = d["camp"].get("food_storage")
+        if isinstance(fs, dict) and fs.get("text"):              # a bear food storage order over this camp, or none found (never an all-clear)
+            out.append("  food and bears: " + fs["text"])
         if d["camp"].get("hospital"):
             out.append("  if somebody is hurt, call 911 first. Nearest hospital, call ahead: " + fmt_hospital(d["camp"]["hospital"]))
             if d["camp"].get("next_hospital"):              # only one of the two maps shows the first

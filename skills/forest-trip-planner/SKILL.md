@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts are not needed: plain web fetches of the public forest files are enough. Works with the davelalande.com MCP connector when present (https://davelalande.com/mcp, no sign-in).
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.9"
+  version: "1.1.10"
   home: https://tinycorp.ai/install
 ---
 
@@ -222,6 +222,10 @@ If somebody is hurt: call 911 first. Nearest hospital: <name, town>, <miles> mi 
 
 - A clinic is never called the hospital. When the record names a nearer `clinic`, say "clinic" and "check its days and hours first", and still give the hospital.
 - The drive is longer than the straight line. No phone on the record: say so. No hospital on the record: say "call 911" and stop there. Never say that an emergency room is open.
+
+## Food and bears
+
+Many national forests have an order on how to store food, and it can decide what a person packs: a bear canister, a locked box, or a closed hard-sided vehicle. Each camp's record has it as `food_storage` (`camp_detail`, or `https://davelalande.com/api/camps/<slug>`). Put one line for each area on the trip sheet, in the words of its `text`, with the link to the order. Where the order does not list a car, never say that the car will do. "We found no order" is not an all-clear: lock up food, trash and anything with a smell, and ask the ranger office. All 48 orders: https://davelalande.com/bear-food-rules/
 
 ## Never say
 

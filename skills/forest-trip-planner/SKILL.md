@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts are not needed: plain web fetches of the public forest files are enough. Works with the davelalande.com MCP connector when present (https://davelalande.com/mcp, no sign-in).
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.10"
+  version: "1.1.11"
   home: https://tinycorp.ai/install
 ---
 
@@ -226,6 +226,14 @@ If somebody is hurt: call 911 first. Nearest hospital: <name, town>, <miles> mi 
 ## Food and bears
 
 Many national forests have an order on how to store food, and it can decide what a person packs: a bear canister, a locked box, or a closed hard-sided vehicle. Each camp's record has it as `food_storage` (`camp_detail`, or `https://davelalande.com/api/camps/<slug>`). Put one line for each area on the trip sheet, in the words of its `text`, with the link to the order. Where the order does not list a car, never say that the car will do. "We found no order" is not an all-clear: lock up food, trash and anything with a smell, and ask the ranger office. All 48 orders: https://davelalande.com/bear-food-rules/
+
+## Water near old mines
+
+When a camp's note or a water's `advisories` says "Bring your own water" or "Do not drink", put it on the trip sheet for that night and count that night's water as carried. Never write "filter or boil" for it: that does not take arsenic or lead out.
+
+## A night for stars
+
+When the dates are open, https://davelalande.com/night-sky/index.md has the 2027 meteor showers with their Moon and best hours, and free camps with few lights around them. Never promise a clear sky.
 
 ## Never say
 

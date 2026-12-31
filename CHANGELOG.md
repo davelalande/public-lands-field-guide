@@ -1,8 +1,12 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.19`, `trip-kit-v1.1.6`, `near-town-v1.1.10`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.10`, and `plugin-v1.8.10` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.20`, `trip-kit-v1.1.6`, `near-town-v1.1.11`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.11`, and `plugin-v1.8.11` for the plugin.
 
 ## Forest Trip Planner
+
+### 1.1.11 (2026-12-31)
+- **Water near old mines.** Where a camp or a creek carries "Bring your own water", the trip sheet says so and counts that night's water as carried. It never says filter or boil there.
+- A night for stars: the 2027 meteor showers with their Moon and best hours.
 
 ### 1.1.10 (2026-12-29)
 - **Food and bears.** One line for each area on the trip sheet: what the forest's food storage order accepts, with the link to the order. "No order found" is never an all-clear.
@@ -50,6 +54,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.8.11 (2026-12-31)
+- Field Guide 1.7.20, Near a Town 1.1.11 and Forest Trip Planner 1.1.11: water that a filter does not cure, a map of things to do, the night sky, waterfalls, hot springs and 49 plain answers.
 
 ### 1.8.10 (2026-12-29)
 - Field Guide 1.7.19 and Forest Trip Planner 1.1.10: how to store food from bears, forest by forest.
@@ -157,6 +164,11 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - The repo is now a Claude Code plugin and marketplace, `national-forest-overlanding`: one command installs both skills (as they sit in `skills/`, no second copy) and the American Adventurer connector (`https://davelalande.com/mcp`, no sign-in). The skills themselves are unchanged.
 
 ## Free Camping Near a Town
+
+### 1.1.11 (2026-12-31)
+- **A camp that burned in 2026 is no longer offered as an ordinary free camp.** It stands with the "check first" camps, named but not offered.
+- When a note says "Bring your own water" or "Do not drink", the answer says it and never adds "filter or boil".
+- `fee` null means that the price is not known. It is never said as free.
 
 ### 1.1.10 (2026-12-28)
 - `CHECKSUMS.txt` matches the files again. 1.1.9 went out with the list of the version before it.
@@ -284,6 +296,12 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.20 (2026-12-31)
+- **Water that a filter does not cure.** 83 waters and 167 camps carry a warning about old mines or a state's list for the EPA. The guide says "bring your own water" first and never adds "filter or boil".
+- **A map of things to do**, by kind and place, and around one camp. The night sky in 2027. Waterfalls and hot springs by state. 49 plain answers with their rules.
+- `fee` null means that the price is not known. It is never said as free.
+- 344 more camps since the last release, among them 206 in eastern Oregon, 105 in the Jemez Mountains of New Mexico, and places where Dave camped: 19,524 camps, 12,733 of them free. Camps inside a 2026 wildfire say "Burned in 2026: check before you go".
 
 ### 1.7.19 (2026-12-29)
 - **"Can I keep food in my car in bear country?"** Each camp on a national forest now carries `food_storage`: whether a bear food storage order covers the spot, what it accepts, the season and the link. The page and data file: https://davelalande.com/bear-food-rules/ and `/bear-food-rules/orders.json`, 48 orders. `aa.py camp` prints it. Where no order was found it says so, and the assistant never turns that into "no rule".

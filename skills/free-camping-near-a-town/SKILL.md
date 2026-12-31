@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs internet access to https://davelalande.com. scripts/near_town.py needs Python 3.8 or newer and nothing else. Works with the davelalande.com MCP connector when present.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.1.10"
+  version: "1.1.11"
   home: https://tinycorp.ai/install
 ---
 
@@ -41,6 +41,8 @@ Lead with the count. Then up to five camps, nearest first, each with its record 
 - **How you get there.** The tool and the script split the count in three: drive-up on the record, walk or boat, and no way in on the record. Pass that line on in those words. Never say "you can drive to all of them": it is the record, not today's road. On December 24, 2026 none of the 10 free camps near Pasadena, California was drive-up on the record.
 - **A trailer, a motor home, a length.** Send `rig` ("24 ft trailer") to `free_camping_near_town`, `camps_near` or `find_camps`. Pass on what the road record and the site record say, and "not recorded" where nothing is. Never say that it fits, and never read "not recorded" as yes or as no.
 - **Hookups, reservations, open tonight.** We hold none of the three: say so first. If the record has `recreation_gov` (fee campgrounds only), give that link for the price, the open dates and the reservation. Otherwise name the office.
+- When a note says "Bring your own water" or "Do not drink", say it, and never tell the person to filter or boil that water: a filter does not take arsenic or lead out.
+- `fee` null means the price is not known. Never say free.
 - If a camp has an `access_note` (a permit it needs, or a season when the public is shut out), say it right after the name. A free permit is "free, with a permit," never only "free." A camp whose `cost` reads `license` is not free: it needs a license, a permit or a pass. Say which one.
 - **A city.** 170 cities and hub towns have a page of the free camps within 100 straight-line miles that are drive-up on the record, with which way to drive and the lowest camps for the cold months. Give it when the person starts from a city, or when nothing is on record within 25 miles. The script prints it. Without the script, take the link from the list at https://davelalande.com/free-camping-near/ .
 - **The town's page.** 2,654 towns in 44 states have one: it counts the free camps within 25 straight-line miles and lists the closest, up to 50, with the recorded road to each drive-up one ("Forest Service road: high clearance, dirt"). That is the record, not today's condition. Show the link when the tool returned it (`town_page`), or take it from the list at https://davelalande.com/near/ . Never build a URL by hand.

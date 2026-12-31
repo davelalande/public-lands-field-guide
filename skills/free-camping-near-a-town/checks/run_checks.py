@@ -95,8 +95,8 @@ def check(c):
     if "also" in c and c["also"] != ("Assumed " in nt.text(o)):
         bad.append("the line that says which town was assumed is %s" % ("missing" if c["also"] else "there without need"))
     if kind == "town":
-        if not o["camps"]:
-            bad.append("no free camp listed")
+        if not o["camps"] and not ((o.get("zero_result") or {}).get("nearest_free_camp") or {}).get("miles"):
+            bad.append("no free camp listed, and no nearest one named")
         for cp in o["camps"]:
             if cp.get("cost") != "free":
                 bad.append("%s is listed but its cost is %r" % (cp.get("name"), cp.get("cost")))

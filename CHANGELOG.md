@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.20`, `trip-kit-v1.1.6`, `near-town-v1.1.11`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.11`, and `plugin-v1.8.11` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.21`, `trip-kit-v1.1.6`, `near-town-v1.1.11`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.11`, and `plugin-v1.8.12` for the plugin.
 
 ## Forest Trip Planner
 
@@ -54,6 +54,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.8.12 (2027-01-01)
+- Field Guide 1.7.21: the forest office's phone on about half the camps, lake facts, every camp as plain text, state maps and a page that names a bird by its song.
 
 ### 1.8.11 (2026-12-31)
 - Field Guide 1.7.20, Near a Town 1.1.11 and Forest Trip Planner 1.1.11: water that a filter does not cure, a map of things to do, the night sky, waterfalls, hot springs and 49 plain answers.
@@ -296,6 +299,14 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.21 (2027-01-01)
+- **Who to ask.** About half the camps carry `office`: the national forest's name and phone. An established campsite needs no call first, so the guide no longer suggests one as a habit.
+- **Lakes.** 2,312 lakes and reservoirs carry their size, islands and the walk around the shore.
+- Every camp page as plain text (`.md`), a map for each of 44 states, and a page that listens and names a bird.
+- `not_a_camp`: whole areas, trails and day use places say so, and are not offered as campsites.
+- 1,000 more camps, 684 of them free: 20,524 camps, 13,417 of them free. 19 places for rocks and gold.
+- The check on "what changed" no longer expects one fixed record date.
 
 ### 1.7.20 (2026-12-31)
 - **Water that a filter does not cure.** 83 waters and 167 camps carry a warning about old mines or a state's list for the EPA. The guide says "bring your own water" first and never adds "filter or boil".

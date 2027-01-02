@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.21`, `trip-kit-v1.1.6`, `near-town-v1.1.11`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.11`, and `plugin-v1.8.12` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.22`, `trip-kit-v1.1.6`, `near-town-v1.1.11`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.11`, and `plugin-v1.8.13` for the plugin.
 
 ## Forest Trip Planner
 
@@ -54,6 +54,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.8.13 (2027-01-02)
+- Field Guide 1.7.22: when the snow usually goes at 7,989 camps, a trail map for six ways to travel, camps on lakes, scenic drives, camp knots and fish in Minnesota.
 
 ### 1.8.12 (2027-01-01)
 - Field Guide 1.7.21: the forest office's phone on about half the camps, lake facts, every camp as plain text, state maps and a page that names a bird by its song.
@@ -299,6 +302,13 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.22 (2027-01-02)
+- **When the snow goes.** 7,989 open camps in the West carry `snow`: when the ground is usually bare and when snow is usually back, from USDA snow stations. The ground, not the road.
+- **New pages to hand over:** the trail map (foot, horse, bike, dirt bike, ATV, 4x4), camps on 826 lakes, thirteen scenic drives, camps outside Zion, Yellowstone and Yosemite, three camp knots in 3D, My Field Book, a short text list for each state, and what is new.
+- **Fish in Minnesota:** 352 lakes the state counted fish in from 2000 to 2008, with 353 free camps within 5 miles. Eight states now.
+- 52 plain answers (was 49): when the snow leaves the high mountains, where one can stay all winter, and which states have the most free camping.
+- 117 more camps: 20,641 camps, 13,469 of them free. 989 waterfalls in 38 states.
 
 ### 1.7.21 (2027-01-01)
 - **Who to ask.** About half the camps carry `office`: the national forest's name and phone. An established campsite needs no call first, so the guide no longer suggests one as a habit.

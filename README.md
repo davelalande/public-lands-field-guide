@@ -39,7 +39,7 @@ You say: *"Send me to Dispersed 3D."* Your AI sends you a link to one of the fiv
 
 ```
 Moser Road Meadow, a free camp in Hyalite Canyon, Montana, is a good first drive.
-https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w
+https://davelalande.com/drive/?route=moser-road-6212-g15-mt-45568n111038w
 ```
 
 Dispersed 3D 2027 is played by you, in a browser, on desktop or phone, from behind the truck or from the driver's seat, or driven by an agent in a browser on your own computer, never in the cloud: add `?ai=1` to a road's address and the page offers `window.D3.state()` and `window.D3.act()` (and, in a browser with WebMCP, the tools `dispersed3d_state` and `dispersed3d_drive`). A person's key or touch always pauses the agent for 5 seconds. Seats, watch links and Week challenges belonged to the original Dispersed 3D and are retired with it. The road list is at https://momatio.com/dispersed3d/2027/routes/index.json, and the connector answers real camp facts.
@@ -101,7 +101,7 @@ It never says "enough," and it never says a trip is safe.
 | `.../CHECKSUMS.txt` | SHA-256 of every file in that skill |
 | `_shared/` | The files both skills share, written once, and the script that copies them in |
 
-Skill versions: Free Camping Near a Town `1.1.11`, Public Lands Field Guide `1.7.22`, Overland Trip Kit `1.1.6`, Play Dispersed 3D `1.3.7`, Forest Trip Planner `1.1.11`. Plugin `1.8.13`. What changed: [CHANGELOG.md](CHANGELOG.md).
+Skill versions: Free Camping Near a Town `1.1.11`, Public Lands Field Guide `1.7.23`, Overland Trip Kit `1.1.6`, Play Dispersed 3D `1.3.8`, Forest Trip Planner `1.1.11`. Plugin `1.8.14`. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
@@ -183,7 +183,7 @@ Twelve sets of pages the skills know when to hand over (no connector, no sign-in
 - https://davelalande.com/fishing/ : free camps near recorded fish, by town, in Montana, California, Washington, Wyoming, Oregon, Utah, New York and Minnesota.
 - https://davelalande.com/near-camp/ : 50 camping spots in 13 states, each with the trails, fishing, boat ramps, swimming and cabins around it. `spots.json` is the list. The connector takes a spot by its name with its state: "Monture Creek, MT".
 - https://davelalande.com/rocks-and-gold/ : 19 places in 7 western states where BLM or a wildlife refuge says people may collect rocks or pan for gold, or lists the place for it, with the nearest free camps. `places.json` is the list. The connector takes the kinds `rockhounding` and `gold panning` in `nearby`.
-- https://davelalande.com/things-to-do/ : a map of 14,750 trails and places, 934 waterfalls, 147 hot springs, and lakes and creeks, each with the free camp beside it. `?kind=fish&near=Bozeman,%20MT` opens it there.
+- https://davelalande.com/things-to-do/ : a map of 14,753 trails and places, 989 waterfalls, 149 hot springs, and lakes and creeks, each with the free camp beside it. `?kind=fish&near=Bozeman,%20MT` opens it there.
 - https://davelalande.com/camps/states/montana.html (and 43 more states) : every free camp of the state on a map, then its towns.
 - https://davelalande.com/birds/listen/ : a phone listens and names the bird. The sound stays on the phone.
 - https://davelalande.com/night-sky/ : when to look up in 2027: meteor showers, their Moon and best hours, dark nights, and free camps with few lights around them. `index.md`, a data file and a calendar file.

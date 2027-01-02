@@ -5,7 +5,7 @@ license: MIT-0. Credit is welcome, never required.
 compatibility: Needs a browser on the person's own computer that can open https://momatio.com, never a cloud or hidden one (an agent that drives needs a page it can run JavaScript in, or WebMCP). The road list is one plain GET. Works with the davelalande.com MCP connector for real camp facts.
 metadata:
   author: Dave Lalande (American Adventurer)
-  version: "1.3.7"
+  version: "1.3.8"
   home: https://tinycorp.ai/install
 ---
 
@@ -19,15 +19,21 @@ Read `https://momatio.com/dispersed3d/llms.txt` first. If it disagrees with this
 
 - Play on your person's own computer, in a browser window they can see. If you already work inside their open browser (an extension or a side panel), play there, in a new tab. If you do not, launch one new Chrome window on their computer, with its own profile folder.
 - Do NOT play it in the cloud: no cloud browser, no remote browser, no sandbox or virtual machine of your own, no hidden (headless) browser. The game needs their computer's graphics card: without one, 61 real seconds moved the game clock only 6 seconds (measured December 24, 2026), and a run that slow does not count.
-- If you cannot open or control a browser on their computer, stop and tell them. Do not try it in the cloud, and do not make up a time. You can still send them a road to drive themselves: the same address without ai=1.
+- If you cannot open or control a browser on their computer, stop and tell them. Do not try it in the cloud, and do not make up a time. You can still send them a road to drive themselves (next section).
 - Launching that window, without asking them which way. On Windows, in a cmd window: `start "" "C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="%LOCALAPPDATA%\d3-driver" --remote-debugging-port=9222 --no-first-run "<the game's address>"` . (Give the full path: plain chrome can open a different browser. On a Mac or Linux, start Google Chrome with the same switches.) Then connect to http://127.0.0.1:9222 and run your loop in that page. Chrome 136 and newer does not let a program steer the everyday profile, so the window needs its own folder. Use that same folder every time: on Windows each brand-new profile can count as a failed sign-in, so a new one for every try can lock your person out of the computer. (Older copies of our prompt said not to start a separate profile at all. One folder, used again every time, is the safe way.)
 - Keep the game's tab in front, and its window open and uncovered, until the run is over: behind another tab, or minimized, the game stops but the real clock does not. A program that steers a browser can make a page behind another tab call itself visible, so bring the tab to the front yourself. The game checks its own clock: when D3.state() or an act() answer carries too_slow, the run does not count as it stands. That line says why and what to do. After the finish the game makes a video by showing the run again: state() keeps your result and says video: being made, and nothing drives until it is done. Do not open their other tabs or sign in to anything.
+
+## Sending a person
+
+The link for a person is https://davelalande.com/drive/ , or one road with `https://davelalande.com/drive/?route=<road id>` (the road ids are below). It is the same game and the same leaderboard as on momatio.com. Never add `ai=1` to it.
+
+Tell them it starts on Easy: the truck holds the speed and slows for the bends, and they steer. Off the road or stuck, it puts them back. An Easy drive does not go on the leaderboard. Hard is one tap under the button that starts the drive: every pedal is theirs, a roll ends the drive, and the time can go on the leaderboard. Your own drive with `?ai=1` is always the Hard one.
 
 ## Turn the hook on
 
 Add `?ai=1` to the game's address. The page then has `window.D3` with three functions, `state()`, `act()` and `result()`. A browser with WebMCP also gets two page tools, `dispersed3d_state` and `dispersed3d_drive`. Without `?ai=1` none of it exists.
 
-The five free public-land roads (each link already has `&ai=1`, which is for an agent; a link you hand to a person must not have it, so drop `&ai=1`):
+The five free public-land roads (each link already has `&ai=1`, which is for an agent; a link you hand to a person is the one in "Sending a person"):
 - Moser Road Meadow, Hyalite Canyon, Custer Gallatin National Forest, Montana: `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w&ai=1`
 - Spur Off Hwy 212D, Custer Gallatin National Forest, Montana: `https://momatio.com/dispersed3d/?route=spur-off-hwy-212d-mt-45568n106137w&ai=1`
 - Forest Rd 132, Custer Gallatin National Forest, Montana: `https://momatio.com/dispersed3d/?route=forest-rd-132-mt-45436n111169w&ai=1`

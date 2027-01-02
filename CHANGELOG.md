@@ -1,6 +1,6 @@
 # Changelog
 
-Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.22`, `trip-kit-v1.1.6`, `near-town-v1.1.11`, `play-dispersed-3d-v1.3.7`, `forest-trip-planner-v1.1.11`, and `plugin-v1.8.13` for the plugin.
+Five skills live in this repo, each with its own version (the `metadata.version` line in its `SKILL.md`). Each release is also a git tag: `field-guide-v1.7.23`, `trip-kit-v1.1.6`, `near-town-v1.1.11`, `play-dispersed-3d-v1.3.8`, `forest-trip-planner-v1.1.11`, and `plugin-v1.8.14` for the plugin.
 
 ## Forest Trip Planner
 
@@ -54,6 +54,9 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - First public release. Changed from an unpublished 1.0.0: the old rule (night 1 the farthest west camp, each next night the nearest unused camp, two backups within 15 miles) is gone. The skill teaches areas, moves, loop / one-way / stay, the new link parts (`x`, `s`, `f2`, `n2`, `o`) and Tomorrow's target. It still names `plan_forest_trip` only as "if your connector lists it". Old links still open.
 
 ## Claude Code plugin
+
+### 1.8.14 (2027-01-02)
+- Play Dispersed 3D 1.3.8 and Field Guide 1.7.23: the driving game at https://davelalande.com/drive/ , it starts on Easy, and newer counts for the map of things to do.
 
 ### 1.8.13 (2027-01-02)
 - Field Guide 1.7.22: when the snow usually goes at 7,989 camps, a trail map for six ways to travel, camps on lakes, scenic drives, camp knots and fish in Minnesota.
@@ -247,6 +250,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 
 ## Play Dispersed 3D
 
+### 1.3.8 (2027-01-02)
+- The link for a person is https://davelalande.com/drive/ : the same game and the same leaderboard. An agent keeps its links with `?ai=1`.
+- The game starts on Easy for a person, and Hard is the leaderboard drive. An agent always drives the Hard one.
+
 ### 1.3.7 (2026-12-24)
 - The game now says it itself when a run is too slow to count: `too_slow` in `D3.state()` and in every `D3.act()` answer, with the reason and what to do.
 - While the finish video is made, `D3.state()` keeps your finished run and says `video: being made`. It used to say `driving` at the start of the road.
@@ -302,6 +309,10 @@ Five skills live in this repo, each with its own version (the `metadata.version`
 - 9 live checks. They never make a seat, make a move or submit to the leaderboard.
 
 ## Public Lands Field Guide
+
+### 1.7.23 (2027-01-02)
+- The map of things to do: 14,753 trails and places, 989 waterfalls and 149 hot springs, each with the free camp beside it.
+- The link for a person who wants to drive a road in the game: https://davelalande.com/drive/ .
 
 ### 1.7.22 (2027-01-02)
 - **When the snow goes.** 7,989 open camps in the West carry `snow`: when the ground is usually bare and when snow is usually back, from USDA snow stations. The ground, not the road.

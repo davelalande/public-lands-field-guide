@@ -8,12 +8,12 @@ Read `https://momatio.com/dispersed3d/llms.txt` first. This page is the short ve
 2. **Send the person a road link** and let them drive. Without `?route=` they pick the road on the title screen.
 3. **Ask the connector** at `https://davelalande.com/mcp` for facts about real camps, never memory.
 
-The five public-land roads (three in a National Forest, two on BLM land). These are the plain links, right for a person; an agent that drives adds `&ai=1`, and never hands a person a link with `ai=1` in it:
-- Moser Road Meadow (Montana): `https://momatio.com/dispersed3d/?route=moser-road-6212-g15-mt-45568n111038w`
-- Spur Off Hwy 212D (Montana): `https://momatio.com/dispersed3d/?route=spur-off-hwy-212d-mt-45568n106137w`
-- Forest Rd 132 (Montana): `https://momatio.com/dispersed3d/?route=forest-rd-132-mt-45436n111169w`
-- Desert camp near Virgin (Utah): `https://momatio.com/dispersed3d/?route=blm-dispersed-camping-ut-37220n113162w`
-- Scaddan Wash near Quartzsite (Arizona): `https://momatio.com/dispersed3d/?route=scaddan-wash-camping-area-az-33661n114168w`
+The five public-land roads (three in a National Forest, two on BLM land). These are the plain links, right for a person (they start on Easy). An agent that drives uses the links in SKILL.md, on momatio.com with `&ai=1`, and never hands a person a link with `ai=1` in it:
+- Moser Road Meadow (Montana): `https://davelalande.com/drive/?route=moser-road-6212-g15-mt-45568n111038w`
+- Spur Off Hwy 212D (Montana): `https://davelalande.com/drive/?route=spur-off-hwy-212d-mt-45568n106137w`
+- Forest Rd 132 (Montana): `https://davelalande.com/drive/?route=forest-rd-132-mt-45436n111169w`
+- Desert camp near Virgin (Utah): `https://davelalande.com/drive/?route=blm-dispersed-camping-ut-37220n113162w`
+- Scaddan Wash near Quartzsite (Arizona): `https://davelalande.com/drive/?route=scaddan-wash-camping-area-az-33661n114168w`
 
 The road list: `https://momatio.com/dispersed3d/2027/routes/index.json`.
 
@@ -29,6 +29,6 @@ Seats, watch links, the Call and Week challenges. They are gone, not paused. The
 
 ## Looking around
 
-- The game: `https://momatio.com/dispersed3d/`
+- The game, for a person: `https://davelalande.com/drive/` (also `https://momatio.com/dispersed3d/`)
 - The agent page: `https://momatio.com/dispersed3d/agent/`
 - Everything the game does, as JSON: `https://momatio.com/dispersed3d/features.json`
